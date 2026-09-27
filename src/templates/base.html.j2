@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- AUTO-GENERATED. Edita content/ y src/, no este archivo. -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ title }}</title>
+  <style>{{ css|safe }}</style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <div>
+        <h1>{{ title }}</h1>
+        <p class="subtitle">{{ subtitle }}</p>
+      </div>
+      <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
+    </header>
+    {% block page_content %}{% endblock %}
+  </div>
+  <script>{{ js|safe }}</script>
+</body>
+</html>

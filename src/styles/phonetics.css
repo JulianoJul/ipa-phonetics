@@ -1,0 +1,38 @@
+.ph-short { color: var(--col-short); font-weight: 700; }
+.ph-long { color: var(--col-long); font-weight: 700; }
+.ph-me { color: var(--col-silent); font-weight: 400; }
+.ph-team { color: var(--col-team); font-weight: 700; }
+.ph-dip { color: var(--col-dip); font-weight: 700; }
+.ph-bossy { color: var(--col-bossy); font-weight: 700; }
+.ph-hard { color: var(--col-hard); font-weight: 700; }
+.ph-soft { color: var(--col-soft); font-weight: 700; }
+.ph-silent { color: var(--col-silent); }
+.ph-suffix { color: var(--col-suffix); font-weight: 700; }
+
+.sp-stress { color: var(--col-stress); font-weight: 800; }
+.sp-weak { color: var(--col-weak); font-size: .88em; }
+.sp-tense { color: var(--col-tense); font-weight: 700; text-decoration: underline solid var(--col-tense) 1.5px; text-underline-offset: 3px; }
+.sp-lax { color: var(--col-lax); font-weight: 700; text-decoration: underline dashed var(--col-lax) 1.5px; text-underline-offset: 3px; }
+.sp-rhotic { color: var(--col-rhotic); font-weight: 700; }
+.sp-yod { color: var(--col-yod); font-weight: 700; }
+.sp-flap { color: var(--col-flap); text-decoration: underline solid var(--col-flap) 1.5px; text-underline-offset: 3px; }
+.sp-glot { color: var(--col-glottal); }
+.sp-link { color: var(--col-link); margin: 0 1px; }
+.sp-elision { color: var(--col-elision); text-decoration: line-through; }
+.sp-assim { color: var(--col-assim); font-weight: 700; }
+.sp-comb { color: var(--col-comb); font-weight: 700; text-decoration: underline double var(--col-comb) 1.5px; text-underline-offset: 4px; }
+.int-fall { color: var(--col-fall); text-decoration: underline solid var(--col-fall) 2.5px; text-underline-offset: 4px; }
+.int-fall::after { content: " ↘"; font-size: .8em; }
+.int-rise { color: var(--col-rise); text-decoration: underline wavy var(--col-rise) 2px; text-underline-offset: 5px; }
+.int-rise::after { content: " ↗"; font-size: .8em; }
+.int-fr { color: var(--col-fr); text-decoration: underline double var(--col-fr) 2px; text-underline-offset: 5px; }
+.int-fr::after { content: " ↘↗"; font-size: .8em; }
+.int-lvl { color: var(--col-level); text-decoration: underline dotted var(--col-level) 2px; text-underline-offset: 4px; }
+.int-lvl::after { content: " →"; font-size: .8em; }
+.int-hr { color: var(--col-hrise); font-weight: 700; text-decoration: underline wavy var(--col-hrise) 2.5px; text-underline-offset: 5px; }
+.int-hr::after { content: " ↑↗"; font-size: .8em; }
+.int-nucleus { color: var(--col-nucleus); font-weight: 800; text-decoration: underline double var(--col-nucleus) 2px; text-underline-offset: 4px; }
+.mark-indicator { display: inline-block; margin-left: .08em; font-size: .68em; line-height: 1; vertical-align: super; }
+.yod-indicator { text-decoration: line-through; }
+.lex { white-space: nowrap; }
+.ipa { color: var(--accent); font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; }

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Práctica de Lectura Fonética — Inglés Americano</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- ══════════════════════════════════════════════════════
+     MARKUP SYSTEM — colores y clases semánticas
+     (idéntico al de guia_fonetica_ingles)
+══════════════════════════════════════════════════════ -->
+<style id="markup-system">
+:root {
+  --bg:          #f7f6f2;
+  --surface:     #ffffff;
+  --border:      #ddd9ce;
+  --text:        #1a1917;
+  --muted:       #7a756a;
+  --accent:      #1a3a6e;
+  --radius:      6px;
+  --radius-lg:   10px;
+
+  --col-short:   #1a7a3c;
+  --col-long:    #1060b8;
+  --col-team:    #7a0080;
+  --col-dip:     #c06000;
+  --col-bossy:   #b85a00;
+  --col-hard:    #8a0000;
+  --col-soft:    #c4006a;
+  --col-silent:  #aaaaaa;
+  --col-suffix:  #5a3000;
+
+  --col-stress:  #003090;
+  --col-weak:    #999999;
+  --col-tense:   #00308a;
+  --col-lax:     #006868;
+  --col-rhotic:  #b80000;
+  --col-yod:     #850055;
+  --col-flap:    #c86000;
+  --col-glottal: #b80000;
+  --col-link:    #0090b8;
+  --col-elision: #b80000;
+  --col-assim:   #620090;
+  --col-comb:    #786000;
+
+  --col-fall:    #0e2850;
+  --col-rise:    #0a7040;
+  --col-fr:      #b85000;
+  --col-level:   #777777;
+  --col-hrise:   #b80000;
+  --col-nucleus: #500080;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:      #111210; --surface: #1c1c1a; --border: #333;
+    --text:    #e8e4dc; --muted:   #888;    --accent: #4a80d8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:      #111210; --surface: #1c1c1a; --border: #333;
+  --text:    #e8e4dc; --muted:   #888;    --accent: #4a80d8;
+}
+
+/* ── Phonics ── */
+.ph-short  { color: var(--col-short);  font-weight: 700; }
+.ph-long   { color: var(--col-long);   font-weight: 700; }
+.ph-me     { color: var(--col-silent); font-weight: 400; }
+.ph-team   { color: var(--col-team);   font-weight: 700; }
+.ph-dip    { color: var(--col-dip);    font-weight: 700; }
+.ph-bossy  { color: var(--col-bossy);  font-weight: 700; }
+.ph-hard   { color: var(--col-hard);   font-weight: 700; }
+.ph-soft   { color: var(--col-soft);   font-weight: 700; }
+.ph-silent { color: var(--col-silent); }
+.ph-suffix { color: var(--col-suffix); font-weight: 700; }
+
+/* ── Habla americana ── */
+.sp-stress { color: var(--col-stress); font-weight: 800; }
+/* Segmento átono / reducido; puede contener schwa u otra vocal átona */
+.sp-weak   { color: var(--col-weak);   font-size: .88em; }
+.sp-tense  { color: var(--col-tense); font-weight: 700;
+             text-decoration: underline solid var(--col-tense) 1.5px;
+             text-underline-offset: 3px; }
+.sp-lax    { color: var(--col-lax); font-weight: 700;
+             text-decoration: underline dashed var(--col-lax) 1.5px;
+             text-underline-offset: 3px; }
+.sp-rhotic { color: var(--col-rhotic); font-weight: 700; }
+.sp-yod    { color: var(--col-yod); font-weight: 700; }
+.sp-yod::after { content:'ʲ'; font-size:.65em; text-decoration:line-through;
+                 vertical-align:super; margin-left:1px; }
+.sp-flap   { color: var(--col-flap);
+             text-decoration: underline solid var(--col-flap) 1.5px;
+             text-underline-offset: 3px; }
+.sp-glot   { color: var(--col-glottal); }
+.sp-glot::after { content:'ʔ'; font-size:.7em; vertical-align:super; margin-left:1px; }
+.sp-link   { color: var(--col-link); margin: 0 1px; }
+.sp-elision { color: var(--col-elision); text-decoration: line-through; }
+.sp-assim  { color: var(--col-assim); font-weight: 700; }
+.sp-comb   { color: var(--col-comb); font-weight: 700;
+             text-decoration: underline double var(--col-comb) 1.5px;
+             text-underline-offset: 4px; }
+
+/* ── Entonación ── */
+.int-fall { color:var(--col-fall); text-decoration:underline solid var(--col-fall) 2.5px; text-underline-offset:4px; }
+.int-fall::after { content:' ↘'; font-size:.8em; }
+.int-rise { color:var(--col-rise); text-decoration:underline wavy var(--col-rise) 2px; text-underline-offset:5px; }
+.int-rise::after { content:' ↗'; font-size:.8em; }
+.int-fr   { color:var(--col-fr); text-decoration:underline double var(--col-fr) 2px; text-underline-offset:5px; }
+.int-fr::after { content:' ↘↗'; font-size:.8em; }
+.int-lvl  { color:var(--col-level); text-decoration:underline dotted var(--col-level) 2px; text-underline-offset:4px; }
+.int-lvl::after { content:' →'; font-size:.8em; }
+.int-hr   { color:var(--col-hrise); font-weight:700;
+            text-decoration:underline wavy var(--col-hrise) 2.5px; text-underline-offset:5px; }
+.int-hr::after { content:' ↑↗'; font-size:.8em; }
+.int-nucleus { color:var(--col-nucleus); font-weight:800;
+               text-decoration:underline double var(--col-nucleus) 2px; text-underline-offset:4px; }
+</style>
+
+<!-- ══════════════════════════════════════════════════════
+     UI STYLES
+══════════════════════════════════════════════════════ -->
+<style id="ui-styles">
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:16px; line-height:1.75;
+  background:var(--bg); color:var(--text);
+  padding-top:env(safe-area-inset-top,0);
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+.page-wrap { max-width:860px; margin:0 auto; padding:28px 22px 80px; }
+
+/* Header */
+.site-header { border-bottom:2.5px solid var(--accent); padding-bottom:14px; margin-bottom:28px;
+               display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; }
+.site-header h1 { font-size:1.45rem; font-weight:700; color:var(--accent); line-height:1.2; }
+.site-header .subtitle { font-size:.82rem; color:var(--muted); font-style:italic; margin-top:3px; }
+.theme-btn { background:none; border:1px solid var(--border); border-radius:20px;
+             padding:4px 12px; font-size:.78rem; color:var(--muted); cursor:pointer; font-family:inherit; }
+.theme-btn:hover { color:var(--accent); border-color:var(--accent); }
+
+/* Tabs */
+.tab-nav { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:28px; border-bottom:2px solid var(--border); }
+.tab-btn { background:none; border:none; border-bottom:3px solid transparent; margin-bottom:-2px;
+           padding:7px 14px; font-family:inherit; font-size:.84rem; font-weight:600;
+           color:var(--muted); cursor:pointer; transition:color .15s,border-color .15s; white-space:nowrap; }
+.tab-btn:hover { color:var(--accent); }
+.tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Controls */
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:22px;
+            background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; }
+.controls label { font-size:.82rem; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer; }
+.controls input[type=checkbox] { accent-color:var(--accent); width:15px; height:15px; }
+.controls-sep { width:1px; height:20px; background:var(--border); }
+
+/* Legend */
+.legend { margin-bottom:24px; }
+.legend-title { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+                color:var(--accent); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border);
+                cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+                user-select:none; }
+.legend-title::-webkit-details-marker { display:none; }
+.legend-title::after {
+  content:"▾"; font-size:.9rem; color:var(--muted); transition:transform .18s ease; margin-left:8px;
+}
+.legend[open] > .legend-title::after { transform:rotate(180deg); }
+.legend > .legend-title { margin-bottom:0; }
+.legend[open] > .legend-title { margin-bottom:10px; }
+.legend-grid { display:grid; grid-template-columns:1fr 1fr; }
+@media(max-width:560px){ .legend-grid { grid-template-columns:1fr; } }
+.legend-group { background:var(--surface); border:1px solid var(--border); padding:13px 15px; }
+.legend-group:nth-child(1) { border-radius:var(--radius-lg) 0 0 0; }
+.legend-group:nth-child(2) { border-radius:0 var(--radius-lg) 0 0; border-left:none; }
+.legend-group:nth-child(3) { border-radius:0 0 0 var(--radius-lg); border-top:none; }
+.legend-group:nth-child(4) { border-radius:0 0 var(--radius-lg) 0; border-left:none; border-top:none; }
+@media(max-width:560px){
+  .legend-group:nth-child(1){ border-radius:var(--radius-lg) var(--radius-lg) 0 0; }
+  .legend-group:nth-child(2){ border-radius:0; border-left:1px solid var(--border); border-top:none; }
+  .legend-group:nth-child(3){ border-radius:0; border-top:none; }
+  .legend-group:nth-child(4){ border-radius:0 0 var(--radius-lg) var(--radius-lg); border-left:1px solid var(--border); border-top:none; }
+}
+.legend-group-title { font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+                      color:var(--muted); margin-bottom:8px; }
+.lg-row { display:flex; align-items:baseline; gap:8px; font-size:.8rem; line-height:1.65; }
+.lg-row + .lg-row { margin-top:2px; }
+.lg-sym { font-family:'Source Code Pro',monospace; min-width:54px; flex-shrink:0; }
+.lg-desc { color:var(--muted); font-size:.78rem; }
+
+/* Reading area */
+.reading-meta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+.meta-badge { font-size:.72rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+              color:var(--muted); background:var(--bg); border:1px solid var(--border);
+              border-radius:4px; padding:3px 10px; }
+.reading-section { margin-bottom:36px; }
+.reading-section h2 { font-size:1.05rem; font-weight:700; color:var(--accent);
+                      margin-bottom:14px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+.info-box { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+            border-radius:var(--radius); padding:12px 16px; margin-bottom:18px; font-size:.84rem; color:var(--muted); }
+.info-box strong { color:var(--accent); }
+
+/* ═══════════════════════════════════════════
+   BLOQUE DE LECTURA: .read-block
+   Dos líneas alineadas columna a columna:
+     línea 1 (.eng-line)  — inglés escrito
+     línea 2 (.ipa-line)  — fonética coloreada
+═══════════════════════════════════════════ */
+.read-block {
+  margin-bottom: 1.6em;
+  overflow-x: auto;
+}
+
+/* Cada párrafo o turno es un .rp (reading paragraph).
+   Usa display:inline → las palabras fluyen en línea,
+   pero cada .rp salta de línea antes de empezar. */
+.rp {
+  display: block;
+  margin-bottom: 0.15em;
+}
+
+/* Cada palabra es un .wt (word token).
+   Apila verticalmente la línea inglesa y la IPA. */
+.wt {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: bottom;
+  margin: 0 3px 0.6em 0;
+  line-height: 1;
+}
+
+/* Línea 1: inglés */
+.wt .el {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Línea 2: IPA */
+.wt .fl {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity .2s;
+}
+
+/* Modo oculto */
+body.hide-ipa .wt .fl { opacity: 0; }
+body.hide-ipa .wt:hover .fl { opacity: 1; }
+
+/* Modo sin acento tónico */
+body.no-stress .sp-stress { color: inherit; font-weight: inherit; }
+
+/* Puntuación alineada (coma, punto, etc.) dentro de .wt */
+.wt .el .punct { }  /* inline, ya forma parte del texto */
+
+/* Pausa corta entre grupos rítmicos: un token vacío con espacio extra */
+.pause { display:inline-block; width:10px; }
+
+/* Sello de hablante en diálogos */
+.speaker { font-weight:700; color:var(--accent); font-size:.9rem;
+           display:inline-block; margin-right:4px; vertical-align:bottom; }
+
+/* Nota de fenómeno inline */
+.fnote { font-size:.78rem; color:var(--muted); font-style:italic;
+         display:inline-block; vertical-align:bottom; margin-left:3px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { height:5px; width:5px; }
+::-webkit-scrollbar-track { background:var(--border); }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+@media(max-width:560px){ .wt .el{font-size:.92rem;} .wt .fl{font-size:.64rem;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<header class="site-header">
+  <div>
+    <h1>Práctica de Lectura Fonética</h1>
+    <p class="subtitle">Inglés Americano (GA) · texto + fonética coloreada · palabra a palabra</p>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
+</header>
+
+<!-- Controles -->
+<div class="controls">
+  <label><input type="checkbox" id="chk-ipa" checked onchange="toggleIPA(this)"> Mostrar IPA</label>
+  <div class="controls-sep"></div>
+  <label><input type="checkbox" id="chk-stress" checked onchange="toggleStress(this)"> Marcar acento tónico</label>
+  <div class="controls-sep"></div>
+  <span style="font-size:.8rem;color:var(--muted);">Tip: oculta el IPA, lee en voz alta, luego revela para verificar. Cada símbolo en la línea fonética tiene su color de la guía.</span>
+</div>
+
+<!-- Simbología -->
+<details class="legend" open>
+  <summary class="legend-title">Simbología — colores heredados de la guía fonética</summary>
+  <div class="legend-grid">
+
+    <div class="legend-group">
+      <div class="legend-group-title">Línea fonética — vocales</div>
+      <div class="lg-row"><span class="lg-sym sp-stress">ˈsɪ</span><span class="lg-desc">Sílaba tónica — azul oscuro, negrita</span></div>
+      <div class="lg-row"><span class="lg-sym sp-weak">kən</span><span class="lg-desc">Átono / reducido — gris; puede incluir schwa u otra vocal átona</span></div>
+      <div class="lg-row"><span class="lg-sym sp-tense">iː</span><span class="lg-desc">Vocal tensa — azul, subrayado sólido</span></div>
+      <div class="lg-row"><span class="lg-sym sp-lax">ɪ</span><span class="lg-desc">Vocal relajada — verde-azulado, subrayado discontinuo</span></div>
+      <div class="lg-row"><span class="lg-sym sp-rhotic">ɜːr</span><span class="lg-desc">Vocal rótica / R americana — rojo</span></div>
+    </div>
+
+    <div class="legend-group">
+      <div class="legend-group-title">Línea fonética — consonantes y procesos</div>
+      <div class="lg-row"><span class="lg-sym sp-flap">ɾ</span><span class="lg-desc">Flap T/D — naranja, subrayado sólido (<em>water, city</em>)</span></div>
+      <div class="lg-row"><span class="lg-sym sp-glot">t</span><span class="lg-desc">Glottal stop — rojo con ʔ superíndice (<em>button</em>)</span></div>
+      <div class="lg-row"><span class="lg-sym sp-assim">tʃ</span><span class="lg-desc">Asimilación — violeta (<em>don't you</em> → dontʃə)</span></div>
+      <div class="lg-row"><span class="lg-sym sp-elision">t</span><span class="lg-desc">Elisión — tachado rojo (sonido omitido)</span></div>
+      <div class="lg-row"><span class="lg-sym sp-link">⌣</span><span class="lg-desc">Concatenación — cian (palabras enlazadas)</span></div>
+      <div class="lg-row"><span class="lg-sym sp-yod">n</span><span class="lg-desc">Yod-dropping — violeta-rosa (GA omite /j/)</span></div>
+    </div>
+
+    <div class="legend-group">
+      <div class="legend-group-title">Entonación</div>
+      <div class="lg-row"><span class="lg-sym int-nucleus">ˈwɔːnt</span><span class="lg-desc">Núcleo tonal — violeta, doble subrayado</span></div>
+      <div class="lg-row"><span class="lg-sym int-fall">fɔːl</span><span class="lg-desc">Descendente ↘ — afirmaciones, WH-questions</span></div>
+      <div class="lg-row"><span class="lg-sym int-rise">raɪz</span><span class="lg-desc">Ascendente ↗ — preguntas sí/no, lista abierta</span></div>
+      <div class="lg-row"><span class="lg-sym int-fr">faɪn</span><span class="lg-desc">Caída-subida ↘↗ — reserva, implicatura</span></div>
+      <div class="lg-row"><span class="lg-sym int-hr">wɑt</span><span class="lg-desc">Subida alta ↑↗ — sorpresa, incredulidad</span></div>
+      <div class="lg-row"><span class="lg-sym int-lvl">fɜːrst</span><span class="lg-desc">Nivelado → — enumeración, suspensión</span></div>
+    </div>
+
+    <div class="legend-group">
+      <div class="legend-group-title">Puntuación en la línea fonética</div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">,</span><span class="lg-desc">Coma → límite breve de grupo; el tono depende del contexto</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">.</span><span class="lg-desc">Punto → límite de oración; normalmente caída en una afirmación neutral</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">?</span><span class="lg-desc">Interrogación → tono ascendente o descendente</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">!</span><span class="lg-desc">Exclamación → énfasis, high-rise o fall</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">…</span><span class="lg-desc">Suspensión → prolongación o pausa; puede acompañar tono nivelado o caída-subida</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">:</span><span class="lg-desc">Dos puntos → límite intermedio que introduce una explicación o expansión</span></div>
+      <div class="lg-row"><span class="lg-sym" style="color:var(--muted)">|</span><span class="lg-desc">Separador de grupo rítmico (pausa breve)</span></div>
+      <div class="lg-row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+        <span class="lg-desc">Formas débiles (palabras funcionales átonas):<br>
+          <span class="sp-weak">ðə</span> the · <span class="sp-weak">ə</span> a · <span class="sp-weak">ən</span> and · <span class="sp-weak">tə</span> to · <span class="sp-weak">əv</span> of · <span class="sp-weak">fər</span> for · <span class="sp-weak">kən</span> can · <span class="sp-weak">jə</span> you
+        </span>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- TAB NAV -->
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="switchTab('daily',this)">Daily Life</button>
+  <button class="tab-btn" onclick="switchTab('science',this)">Science</button>
+  <button class="tab-btn" onclick="switchTab('travel',this)">Travel</button>
+  <button class="tab-btn" onclick="switchTab('story',this)">Short Story</button>
+  <button class="tab-btn" onclick="switchTab('dialogue',this)">Dialogue</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+  TEXT 1 — DAILY LIFE
+══════════════════════════════════════════════ -->
+<section id="tab-daily" class="tab-panel active">
+  <div class="reading-meta">
+    <span class="meta-badge">Nivel: A2–B1</span>
+    <span class="meta-badge">Tema: Rutina diaria</span>
+    <span class="meta-badge">Schwa · Flap T · Formas débiles</span>
+  </div>
+  <div class="info-box">
+    <strong>Qué practicar:</strong> Las palabras funcionales <em>the, a, and, to, of</em> se reducen a sus formas débiles (gris). El <span class="sp-flap">flap [ɾ]</span> aparece en <em>water</em> y <em>eating</em>. El <span class="sp-weak">schwa</span> es la vocal átona más frecuente del inglés.
+  </div>
+  <div class="reading-section">
+    <h2>A Morning Routine — Una rutina matutina</h2>
+    <div class="read-block">
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Ev</span>ery</span><span class="fl"><span class="sp-stress">ˈɛv</span><span class="sp-weak">ri</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">morn</span>ing,</span><span class="fl"><span class="sp-stress">ˈmɔːrn</span><span class="sp-weak">ɪŋ</span>,</span></span>
+<span class="wt"><span class="el"><span class="sp-stress">Sa</span>rah</span><span class="fl"><span class="sp-stress">ˈsɛr</span><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">wakes</span></span><span class="fl"><span class="sp-stress">weɪks</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">up</span><span class="fl"><span class="sp-weak">ʌp</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">at</span><span class="fl"><span class="sp-weak">ət</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">six</span></span><span class="fl"><span class="sp-stress">sɪks</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">o'<span class="sp-stress">clock</span>.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ə</span><span class="sp-stress">ˈklɑk</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">First</span>,</span><span class="fl"><span class="int-lvl"><span class="sp-stress">fɜːrst</span></span>,</span></span>
+<span class="wt"><span class="el">she</span><span class="fl"><span class="sp-weak">ʃi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">turns</span></span><span class="fl"><span class="sp-stress">tɜːrnz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">off</span></span><span class="fl"><span class="sp-stress">ɔːf</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">her</span><span class="fl"><span class="sp-weak">ər</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">larm</span></span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈlɑːrm</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">stretch</span>es</span><span class="fl"><span class="sp-stress">ˈstrɛtʃ</span><span class="sp-weak">ɪz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">her</span><span class="fl"><span class="sp-weak">ər</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">arms</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ɑːrmz</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">She</span><span class="fl"><span class="sp-weak">ʃi</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">al</span>ways</span><span class="fl"><span class="sp-stress">ˈɔːl</span><span class="sp-weak">weɪz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">drinks</span></span><span class="fl"><span class="sp-stress">drɪŋks</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">glass</span></span><span class="fl"><span class="sp-stress">glæs</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">wa</span>ter</span><span class="fl"><span class="sp-stress">ˈwɑː</span><span class="sp-flap">ɾ</span><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el">be<span class="sp-stress">fore</span></span><span class="fl"><span class="sp-weak">bɪ</span><span class="sp-stress">ˈfɔːr</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">break</span>fast.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈbrɛk</span><span class="sp-weak">fəst</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Break</span>fast</span><span class="fl"><span class="sp-stress">ˈbrɛk</span><span class="sp-weak">fəst</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">is</span><span class="fl"><span class="sp-weak">ɪz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">her</span><span class="fl"><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">fa</span>vorite</span><span class="fl"><span class="sp-stress">ˈfeɪv</span><span class="sp-weak">ərɪt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">meal</span></span><span class="fl"><span class="sp-tense">miːl</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">day</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">deɪ</span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">She</span><span class="fl"><span class="sp-weak">ʃi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">makes</span></span><span class="fl"><span class="sp-stress">meɪks</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">scram</span>bled</span><span class="fl"><span class="sp-stress">ˈskræm</span><span class="sp-weak">bəld</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">eggs</span>,</span><span class="fl"><span class="sp-stress">ɛgz</span>,</span></span>
+<span class="wt"><span class="el"><span class="sp-stress">toast</span>,</span><span class="fl"><span class="sp-stress">toʊst</span>,</span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cup</span></span><span class="fl"><span class="sp-stress">kʌp</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cof</span>fee.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈkɔː</span><span class="sp-weak">fi</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">She</span><span class="fl"><span class="sp-weak">ʃi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sits</span></span><span class="fl"><span class="sp-stress">sɪts</span></span></span>
+<span class="wt"><span class="el">by</span><span class="fl"><span class="sp-weak">baɪ</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">win</span>dow</span><span class="fl"><span class="sp-stress">ˈwɪn</span><span class="sp-weak">doʊ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">reads</span></span><span class="fl"><span class="sp-tense">riːdz</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">news</span>.</span><span class="fl"><span class="int-fall"><span class="sp-yod">n</span><span class="sp-tense">uːz</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Af</span>ter</span><span class="fl"><span class="sp-stress">ˈæf</span><span class="sp-weak">tər</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">eat</span>ing,</span><span class="fl"><span class="sp-stress">ˈiː</span><span class="sp-flap">ɾ</span><span class="sp-weak">ɪŋ</span>,</span></span>
+<span class="wt"><span class="el">she</span><span class="fl"><span class="sp-weak">ʃi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">walks</span></span><span class="fl"><span class="sp-stress">wɔːks</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sub</span>way.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈsʌb</span><span class="sp-weak">ˌweɪ</span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">The</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">walk</span></span><span class="fl"><span class="sp-stress">wɔːk</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">takes</span></span><span class="fl"><span class="sp-stress">teɪks</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">bout</span></span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈbaʊt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ten</span></span><span class="fl"><span class="sp-stress">tɛn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">min</span>utes.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈmɪn</span><span class="sp-weak">ɪts</span></span>.</span></span>
+</div>
+
+    </div><!-- end read-block -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+  TEXT 2 — SCIENCE
+══════════════════════════════════════════════ -->
+<section id="tab-science" class="tab-panel">
+  <div class="reading-meta">
+    <span class="meta-badge">Nivel: B1–B2</span>
+    <span class="meta-badge">Tema: Ciencia popular</span>
+    <span class="meta-badge">Acento en polisílabos · Schwa · Yod-dropping</span>
+  </div>
+  <div class="info-box">
+    <strong>Qué practicar:</strong> El <span class="sp-stress">acento tónico</span> en palabras largas; las sílabas átonas suelen reducirse, pero no todas se convierten en <span class="sp-weak">schwa</span>. El <span class="sp-yod">yod-dropping</span> en GA: <em>new</em> = <span class="sp-yod">n</span><span class="sp-tense">uː</span> (sin /j/). Observa los grupos de entonación: el punto suele cerrar una afirmación con caída; la coma marca un límite breve cuyo tono depende del contexto.
+  </div>
+  <div class="reading-section">
+    <h2>How the Brain Learns — Cómo aprende el cerebro</h2>
+    <div class="read-block">
+
+<div class="rp">
+<span class="wt"><span class="el">The</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">hu</span>man</span><span class="fl"><span class="sp-stress">ˈhjuː</span><span class="sp-weak">mən</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">brain</span></span><span class="fl"><span class="sp-stress">breɪn</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">is</span><span class="fl"><span class="sp-weak">ɪz</span></span></span>
+<span class="wt"><span class="el">re<span class="sp-stress">mark</span>ably</span><span class="fl"><span class="sp-weak">rɪ</span><span class="sp-stress">ˈmɑːrk</span><span class="sp-weak">əbli</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">dap</span>tive.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ə</span><span class="sp-stress">ˈdæp</span><span class="sp-weak">tɪv</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Ev</span>ery</span><span class="fl"><span class="sp-stress">ˈɛv</span><span class="sp-weak">ri</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">time</span></span><span class="fl"><span class="sp-stress">taɪm</span></span></span>
+<span class="wt"><span class="el">we</span><span class="fl"><span class="sp-weak">wi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">learn</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">lɜːrn</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">some</span>thing</span><span class="fl"><span class="sp-stress">ˈsʌm</span><span class="sp-weak">θɪŋ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">new</span>,</span><span class="fl"><span class="sp-yod">n</span><span class="sp-tense">uː</span>,</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el"><span class="sp-stress">neu</span>ral</span><span class="fl"><span class="sp-stress">ˈ</span><span class="sp-yod">n</span><span class="sp-stress">ʊr</span><span class="sp-weak">əl</span></span></span>
+<span class="wt"><span class="el">con<span class="sp-stress">nec</span>tions</span><span class="fl"><span class="sp-weak">kə</span><span class="sp-stress">ˈnɛk</span><span class="sp-weak">ʃənz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">are</span><span class="fl"><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">formed</span></span><span class="fl"><span class="sp-stress">fɔːrmd</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">strength</span>ened.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈstrɛŋθ</span><span class="sp-weak">ənd</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">This</span><span class="fl"><span class="sp-weak">ðɪs</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">pro</span>cess</span><span class="fl"><span class="sp-stress">ˈprɑ</span><span class="sp-weak">sɛs</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">is</span><span class="fl"><span class="sp-weak">ɪz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">called</span></span><span class="fl"><span class="sp-stress">kɔːld</span></span></span>
+<span class="wt"><span class="el">neuroplas<span class="sp-stress">ti</span>city.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ˌnʊroʊplæ</span><span class="sp-stress">ˈstɪs</span><span class="sp-weak">əti</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Sleep</span></span><span class="fl"><span class="sp-tense"><span class="sp-stress">sliːp</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">plays</span></span><span class="fl"><span class="sp-stress">pleɪz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cru</span>cial</span><span class="fl"><span class="sp-stress">ˈkruː</span><span class="sp-weak">ʃəl</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">role</span></span><span class="fl"><span class="sp-stress">roʊl</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">in</span><span class="fl"><span class="sp-weak">ɪn</span></span></span>
+<span class="wt"><span class="el">this</span><span class="fl"><span class="sp-weak">ðɪs</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">pro</span>cess.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈprɑ</span><span class="sp-weak">sɛs</span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">While</span><span class="fl"><span class="sp-weak">waɪl</span></span></span>
+<span class="wt"><span class="el">we</span><span class="fl"><span class="sp-weak">wi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sleep</span>,</span><span class="fl"><span class="sp-tense"><span class="sp-stress">sliːp</span></span>,</span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">brain</span></span><span class="fl"><span class="sp-stress">breɪn</span></span></span>
+<span class="wt"><span class="el">con<span class="sp-stress">sol</span>idates</span><span class="fl"><span class="sp-weak">kən</span><span class="sp-stress">ˈsɑlɪ</span><span class="sp-weak">deɪts</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">mem</span>ories</span><span class="fl"><span class="sp-stress">ˈmɛm</span><span class="sp-weak">əriz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el">re<span class="sp-stress">moves</span></span><span class="fl"><span class="sp-weak">rɪ</span><span class="sp-stress">ˈmuːvz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">un<span class="sp-stress">want</span>ed</span><span class="fl"><span class="sp-weak">ʌn</span><span class="sp-stress">ˈwɑn</span><span class="sp-weak">tɪd</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">infor<span class="sp-stress">ma</span>tion.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ˌɪnfər</span><span class="sp-stress">ˈmeɪ</span><span class="sp-weak">ʃən</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">Re<span class="sp-stress">search</span></span><span class="fl"><span class="sp-weak">rɪ</span><span class="sp-rhotic"><span class="sp-stress">ˈsɜːrtʃ</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">shows</span></span><span class="fl"><span class="sp-stress">ʃoʊz</span></span></span>
+<span class="wt"><span class="el">that</span><span class="fl"><span class="sp-weak">ðət</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">prac</span>ticing</span><span class="fl"><span class="sp-stress">ˈpræk</span><span class="sp-weak">tɪsɪŋ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">skill</span></span><span class="fl"><span class="sp-stress">skɪl</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ov</span>er</span><span class="fl"><span class="sp-stress">ˈoʊv</span><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">mul</span>tiple</span><span class="fl"><span class="sp-stress">ˈmʌl</span><span class="sp-weak">tɪpəl</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ses</span>sions</span><span class="fl"><span class="sp-stress">ˈsɛʃ</span><span class="sp-weak">ənz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">is</span><span class="fl"><span class="sp-weak">ɪz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">far</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">fɑːr</span></span></span></span>
+<span class="wt"><span class="el">more</span><span class="fl"><span class="sp-stress">mɔːr</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">ef<span class="sp-stress">fect</span>ive</span><span class="fl"><span class="sp-weak">ɪ</span><span class="sp-stress">ˈfɛk</span><span class="sp-weak">tɪv</span></span></span>
+<span class="wt"><span class="el">than</span><span class="fl"><span class="sp-weak">ðən</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cram</span>ming</span><span class="fl"><span class="sp-stress">ˈkræm</span><span class="sp-weak">ɪŋ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">it</span><span class="fl"><span class="sp-weak">ɪt</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">all</span></span><span class="fl"><span class="sp-stress">ɔːl</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">in</span>to</span><span class="fl"><span class="sp-stress">ˈɪn</span><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">one</span></span><span class="fl"><span class="sp-stress">wʌn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ses</span>sion.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈsɛʃ</span><span class="sp-weak">ən</span></span>.</span></span>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+  TEXT 3 — TRAVEL
+══════════════════════════════════════════════ -->
+<section id="tab-travel" class="tab-panel">
+  <div class="reading-meta">
+    <span class="meta-badge">Nivel: A2–B1</span>
+    <span class="meta-badge">Tema: Viajes</span>
+    <span class="meta-badge">Diptongos · Bossy R · Linking</span>
+  </div>
+  <div class="info-box">
+    <strong>Qué practicar:</strong> Distingue los diptongos <span class="sp-stress">aɪ</span> (night) y <span class="sp-stress">aʊ</span> (now) — son muy diferentes. La <span class="sp-rhotic">R americana</span> (roja) aparece en <em>our, journey, desert, under</em>. El <span class="sp-link">⌣</span> marca palabras que se enlazan sin pausa.
+  </div>
+  <div class="reading-section">
+    <h2>A Road Trip Across America — Un viaje en carretera</h2>
+    <div class="read-block">
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">Last</span></span><span class="fl"><span class="sp-stress">læst</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sum</span>mer,</span><span class="fl"><span class="sp-stress">ˈsʌm</span><span class="sp-weak">ər</span>,</span></span>
+<span class="wt"><span class="el">my</span><span class="fl"><span class="sp-stress">maɪ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">fam</span>ily</span><span class="fl"><span class="sp-stress">ˈfæm</span><span class="sp-weak">əli</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">I</span><span class="fl"><span class="sp-stress">aɪ</span></span></span>
+<span class="wt"><span class="el">de<span class="sp-stress">cid</span>ed</span><span class="fl"><span class="sp-weak">dɪ</span><span class="sp-stress">ˈsaɪ</span><span class="sp-flap">ɾ</span><span class="sp-weak">ɪd</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">drive</span></span><span class="fl"><span class="sp-stress">draɪv</span></span></span>
+<span class="wt"><span class="el">from</span><span class="fl"><span class="sp-weak">frəm</span></span></span>
+<span class="wt"><span class="el">New</span><span class="fl"><span class="sp-yod">n</span><span class="sp-tense">uː</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">York</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">jɔːrk</span></span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el">Los</span><span class="fl"><span class="sp-stress">lɑːs</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">An</span>geles.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈæn</span><span class="sp-weak">dʒələs</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">The</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">jour</span>ney</span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">ˈdʒɜːrn</span></span><span class="sp-weak">i</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">took</span></span><span class="fl"><span class="sp-stress">tʊk</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">bout</span></span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈbaʊt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ten</span></span><span class="fl"><span class="sp-stress">tɛn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">days</span>,</span><span class="fl"><span class="sp-stress">deɪz</span>,</span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el">we</span><span class="fl"><span class="sp-weak">wi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">stopped</span></span><span class="fl"><span class="sp-stress">stɑpt</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">in</span><span class="fl"><span class="sp-weak">ɪn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sev</span>eral</span><span class="fl"><span class="sp-stress">ˈsɛv</span><span class="sp-weak">rəl</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cit</span>ies</span><span class="fl"><span class="sp-stress">ˈsɪ</span><span class="sp-flap">ɾ</span><span class="sp-weak">iz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">long</span></span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈlɔːŋ</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">way</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">weɪ</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">Our</span><span class="fl"><span class="sp-rhotic">aʊər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">fa</span>vorite</span><span class="fl"><span class="sp-stress">ˈfeɪv</span><span class="sp-weak">ərɪt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">stop</span></span><span class="fl"><span class="sp-stress">stɑp</span></span></span>
+<span class="wt"><span class="el">was</span><span class="fl"><span class="sp-weak">wəz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">Nash</span>ville,</span><span class="fl"><span class="sp-stress">ˈnæʃ</span><span class="sp-weak">vɪl</span>,</span></span>
+<span class="wt"><span class="el">Tennes<span class="sp-stress">see</span>.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ˌtɛnɪ</span><span class="sp-tense"><span class="sp-stress">ˈsiː</span></span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">We</span><span class="fl"><span class="sp-weak">wi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">walked</span></span><span class="fl"><span class="sp-stress">wɔːkt</span></span></span>
+<span class="wt"><span class="el">down</span><span class="fl"><span class="sp-stress">daʊn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">Broad</span>way,</span><span class="fl"><span class="sp-stress">ˈbrɔːd</span><span class="sp-weak">weɪ</span>,</span></span>
+<span class="wt"><span class="el"><span class="sp-stress">lis</span>tened</span><span class="fl"><span class="sp-stress">ˈlɪs</span><span class="sp-weak">ənd</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el">live</span><span class="fl"><span class="sp-stress">laɪv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">coun</span>try</span><span class="fl"><span class="sp-stress">ˈkʌn</span><span class="sp-weak">tri</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">mu</span>sic,</span><span class="fl"><span class="sp-stress">ˈmjuː</span><span class="sp-weak">zɪk</span>,</span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ate</span></span><span class="fl"><span class="sp-stress">eɪt</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">best</span></span><span class="fl"><span class="sp-stress">bɛst</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">bar</span>becue</span><span class="fl"><span class="sp-stress">ˈbɑːr</span><span class="sp-weak">bɪkjuː</span></span></span>
+<span class="wt"><span class="el">we'd</span><span class="fl"><span class="sp-weak">wiːd</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ev</span>er</span><span class="fl"><span class="sp-stress">ˈɛv</span><span class="sp-rhotic"><span class="sp-weak">ər</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">tast</span>ed.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈteɪs</span><span class="sp-weak">tɪd</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">The</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">long</span>est</span><span class="fl"><span class="sp-stress">ˈlɔːŋɡ</span><span class="sp-weak">ɪst</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">stretch</span></span><span class="fl"><span class="sp-stress">strɛtʃ</span></span></span>
+<span class="wt"><span class="el">was</span><span class="fl"><span class="sp-weak">wəz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">driv</span>ing</span><span class="fl"><span class="sp-stress">ˈdraɪv</span><span class="sp-weak">ɪŋ</span></span></span>
+<span class="wt"><span class="el">through</span><span class="fl"><span class="sp-weak">θruː</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">Tex</span>as:</span><span class="fl"><span class="sp-stress">ˈtɛks</span><span class="sp-weak">əs</span>:</span></span>
+<span class="wt"><span class="el"><span class="sp-stress">hun</span>dreds</span><span class="fl"><span class="sp-stress">ˈhʌn</span><span class="sp-weak">drɪdz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">miles</span></span><span class="fl"><span class="sp-stress">maɪlz</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">flat</span></span><span class="fl"><span class="sp-stress">flæt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">des</span>ert</span><span class="fl"><span class="sp-stress">ˈdɛz</span><span class="sp-rhotic"><span class="sp-weak">ərt</span></span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">un</span>der</span><span class="fl"><span class="sp-stress">ˈʌnd</span><span class="sp-rhotic"><span class="sp-weak">ər</span></span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">blind</span>ing</span><span class="fl"><span class="sp-stress">ˈblaɪnd</span><span class="sp-weak">ɪŋ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">sun</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">sʌn</span></span>.</span></span>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+  TEXT 4 — SHORT STORY
+══════════════════════════════════════════════ -->
+<section id="tab-story" class="tab-panel">
+  <div class="reading-meta">
+    <span class="meta-badge">Nivel: B1–B2</span>
+    <span class="meta-badge">Tema: Narrativa</span>
+    <span class="meta-badge">Pasado -ed · Glottal stop · Entonación narrativa</span>
+  </div>
+  <div class="info-box">
+    <strong>Qué practicar:</strong> El sufijo <em>-ed</em> tiene tres pronunciaciones: <em>walked</em> = <span class="sp-stress">wɔːkt</span> /t/, <em>called</em> = <span class="sp-stress">kɔːld</span> /d/, <em>wanted</em> = <span class="sp-weak">ˈwɑntɪd</span> /ɪd/. Observa el <span class="sp-glot">glottal stop</span> (rojo) y la entonación narrativa descendente al final de cada oración.
+  </div>
+  <div class="reading-section">
+    <h2>The Old Lighthouse — El viejo faro</h2>
+    <div class="read-block">
+
+<div class="rp">
+<span class="wt"><span class="el">The</span><span class="fl"><span class="sp-weak">ðə</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">old</span></span><span class="fl"><span class="sp-stress">oʊld</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">light</span>house</span><span class="fl"><span class="sp-stress">ˈlaɪt</span><span class="sp-weak">haʊs</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">stood</span></span><span class="fl"><span class="sp-stress">stʊd</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">lone</span></span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈloʊn</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">at</span><span class="fl"><span class="sp-weak">ət</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">edge</span></span><span class="fl"><span class="sp-stress">ɛdʒ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">cliff</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">klɪf</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">Its</span><span class="fl"><span class="sp-weak">ɪts</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">white</span></span><span class="fl"><span class="sp-stress">waɪt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">paint</span></span><span class="fl"><span class="sp-stress">peɪnt</span></span></span>
+<span class="wt"><span class="el">had</span><span class="fl"><span class="sp-weak">həd</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">peeled</span></span><span class="fl"><span class="sp-tense"><span class="sp-stress">piːld</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">long</span></span><span class="fl"><span class="sp-stress">lɔːŋ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a<span class="sp-stress">go</span>,</span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈgoʊ</span>,</span></span>
+<span class="wt"><span class="el">and</span><span class="fl"><span class="sp-weak">ən</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">win</span>dows</span><span class="fl"><span class="sp-stress">ˈwɪn</span><span class="sp-weak">doʊz</span></span></span>
+<span class="wt"><span class="el">were</span><span class="fl"><span class="sp-weak">wər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">dark</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">dɑːrk</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el"><span class="sp-stress">No</span>body</span><span class="fl"><span class="sp-stress">ˈnoʊ</span><span class="sp-weak">bɑdi</span></span></span>
+<span class="wt"><span class="el">had</span><span class="fl"><span class="sp-weak">həd</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">lived</span></span><span class="fl"><span class="sp-stress">lɪvd</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">there</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">ðɛr</span></span></span></span>
+<span class="wt"><span class="el">for</span><span class="fl"><span class="sp-weak">fər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">years</span>,</span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">jɪrz</span></span>,</span></span>
+<span class="wt"><span class="el">or</span><span class="fl"><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el">so</span><span class="fl"><span class="sp-weak">soʊ</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">vil</span>lagers</span><span class="fl"><span class="sp-stress">ˈvɪl</span><span class="sp-weak">ɪdʒərz</span></span></span>
+<span class="wt"><span class="el">be<span class="sp-stress">lieved</span>.</span><span class="fl"><span class="int-fall"><span class="sp-weak">bɪ</span><span class="sp-tense"><span class="sp-stress">ˈliːvd</span></span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">One</span><span class="fl"><span class="sp-stress">wʌn</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">storm</span>y</span><span class="fl"><span class="sp-stress">ˈstɔːrm</span><span class="sp-weak">i</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">night</span></span><span class="fl"><span class="sp-stress">naɪt</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">in</span><span class="fl"><span class="sp-weak">ɪn</span></span></span>
+<span class="wt"><span class="el">No<span class="sp-stress">vem</span>ber,</span><span class="fl"><span class="sp-weak">noʊ</span><span class="sp-stress">ˈvɛm</span><span class="sp-rhotic"><span class="sp-weak">bər</span></span>,</span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">girl</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">gɜːrl</span></span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">named</span></span><span class="fl"><span class="sp-stress">neɪmd</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">El</span>la</span><span class="fl"><span class="sp-stress">ˈɛl</span><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">no</span>ticed</span><span class="fl"><span class="sp-stress">ˈnoʊ</span><span class="sp-weak">tɪst</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">faint</span></span><span class="fl"><span class="sp-stress">feɪnt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">light</span></span><span class="fl"><span class="sp-stress">laɪt</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">in</span><span class="fl"><span class="sp-weak">ɪn</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">top</span></span><span class="fl"><span class="sp-stress">tɑp</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">win</span>dow</span><span class="fl"><span class="sp-stress">ˈwɪn</span><span class="sp-weak">doʊ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">of</span><span class="fl"><span class="sp-weak">əv</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">light</span>house.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈlaɪt</span><span class="sp-weak">haʊs</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="wt"><span class="el">She</span><span class="fl"><span class="sp-weak">ʃi</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">ran</span></span><span class="fl"><span class="sp-stress">ræn</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el">tell</span><span class="fl"><span class="sp-stress">tɛl</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">her</span><span class="fl"><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">par</span>ents,</span><span class="fl"><span class="sp-stress">ˈpɛr</span><span class="sp-weak">ənts</span>,</span></span>
+<span class="wt"><span class="el">but</span><span class="fl"><span class="sp-weak">bət</span></span></span>
+<span class="wt"><span class="el">by</span><span class="fl"><span class="sp-weak">baɪ</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">time</span></span><span class="fl"><span class="sp-stress">taɪm</span></span></span>
+<span class="wt"><span class="el">they</span><span class="fl"><span class="sp-weak">ðeɪ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">looked</span></span><span class="fl"><span class="sp-stress">lʊkt</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">out</span></span><span class="fl"><span class="sp-stress">aʊ</span><span class="sp-glot">t</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">win</span>dow,</span><span class="fl"><span class="sp-stress">ˈwɪn</span><span class="sp-weak">doʊ</span>,</span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">light</span></span><span class="fl"><span class="sp-stress">laɪt</span></span></span>
+<span class="wt"><span class="el">was</span><span class="fl"><span class="sp-weak">wəz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">gone</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress">gɑːn</span></span>.</span></span>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+  TEXT 5 — DIALOGUE
+══════════════════════════════════════════════ -->
+<section id="tab-dialogue" class="tab-panel">
+  <div class="reading-meta">
+    <span class="meta-badge">Nivel: A2–B1</span>
+    <span class="meta-badge">Tema: Conversación</span>
+    <span class="meta-badge">Asimilación · Reducción · Entonación interrogativa</span>
+  </div>
+  <div class="info-box">
+    <strong>Qué practicar:</strong> <em>Did you</em> → <span class="sp-assim">dɪdʒ</span><span class="sp-weak">ə</span> (asimilación violeta). <em>Don't you</em> → <span class="sp-assim">doʊntʃ</span><span class="sp-weak">ə</span>. <em>Gonna</em> = <em>going to</em> reducido. Las preguntas sí/no suben al final (<span class="int-rise">↗</span>); las afirmaciones bajan (<span class="int-fall">↘</span>).
+  </div>
+  <div class="reading-section">
+    <h2>At the Coffee Shop — En la cafetería</h2>
+    <div class="read-block">
+
+<div class="rp">
+<span class="speaker">ALEX:</span>
+<span class="wt"><span class="el"><span class="sp-stress">Hey</span>,</span><span class="fl"><span class="sp-stress">heɪ</span>,</span></span>
+<span class="wt"><span class="el">did</span><span class="fl"><span class="sp-assim">dɪdʒ</span></span></span>
+<span class="wt"><span class="el">you</span><span class="fl"><span class="sp-weak">ə</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">or</span>der</span><span class="fl"><span class="sp-stress">ˈɔːrd</span><span class="sp-rhotic"><span class="sp-weak">ər</span></span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">al<span class="sp-stress">read</span>y?</span><span class="fl"><span class="int-rise"><span class="sp-weak">ɔːl</span><span class="sp-stress">ˈrɛ</span><span class="sp-flap">ɾ</span><span class="sp-weak">i</span></span>?</span></span>
+<span class="fnote">(<em>did you</em> → <span class="sp-assim">dɪdʒ</span><span class="sp-weak">ə</span> asimilación)</span>
+</div>
+
+<div class="rp">
+<span class="speaker">SAM:</span>
+<span class="wt"><span class="el"><span class="sp-stress">Yeah</span>,</span><span class="fl"><span class="sp-stress">jɛ</span>,</span></span>
+<span class="wt"><span class="el">I</span><span class="fl"><span class="sp-stress">aɪ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">got</span></span><span class="fl"><span class="sp-stress">gɑ</span><span class="sp-flap">ɾ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el">cappu<span class="sp-stress">cci</span>no.</span><span class="fl"><span class="int-fall"><span class="sp-weak">ˌkæpə</span><span class="sp-stress">ˈtʃiː</span><span class="sp-weak">noʊ</span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">D'you</span><span class="fl"><span class="sp-assim">dʒə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">want</span></span><span class="fl"><span class="sp-stress">wɑnt</span></span></span>
+<span class="wt"><span class="el">me</span><span class="fl"><span class="sp-weak">mi</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">grab</span></span><span class="fl"><span class="sp-stress">græb</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">some</span>thing</span><span class="fl"><span class="sp-stress">ˈsʌm</span><span class="sp-weak">θɪŋ</span></span></span>
+<span class="wt"><span class="el">for</span><span class="fl"><span class="sp-weak">fər</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">you</span>?</span><span class="fl"><span class="int-rise"><span class="sp-stress">juː</span></span>?</span></span>
+</div>
+
+<div class="rp">
+<span class="speaker">ALEX:</span>
+<span class="wt"><span class="el"><span class="sp-stress">Nah</span>,</span><span class="fl"><span class="sp-stress">nɑː</span>,</span></span>
+<span class="wt"><span class="el">I'm</span><span class="fl"><span class="sp-stress">aɪm</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">gon</span>na</span><span class="fl"><span class="sp-stress">ˈgɑn</span><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">get</span></span><span class="fl"><span class="sp-stress">gɛ</span><span class="sp-flap">ɾ</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">an</span><span class="fl"><span class="sp-weak">ən</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">Ameri<span class="sp-stress">ca</span>no.</span><span class="fl"><span class="int-fall"><span class="sp-weak">əˌmɛrɪ</span><span class="sp-stress">ˈkɑː</span><span class="sp-weak">noʊ</span></span>.</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">I've</span><span class="fl"><span class="sp-stress">aɪv</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">kind</span>a</span><span class="fl"><span class="sp-stress">ˈkaɪnd</span><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el">been</span><span class="fl"><span class="sp-weak">bɪn</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">ad<span class="sp-stress">dict</span>ed</span><span class="fl"><span class="sp-weak">ə</span><span class="sp-stress">ˈdɪk</span><span class="sp-weak">tɪd</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">them</span></span><span class="fl"><span class="sp-stress">ðɛm</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">late</span>ly.</span><span class="fl"><span class="int-fall"><span class="sp-stress">ˈleɪt</span><span class="sp-weak">li</span></span>.</span></span>
+</div>
+
+<div class="rp">
+<span class="speaker">SAM:</span>
+<span class="wt"><span class="el">Don't</span><span class="fl"><span class="sp-assim">doʊntʃ</span></span></span>
+<span class="wt"><span class="el">you</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">think</span></span><span class="fl"><span class="sp-stress">θɪŋk</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">it's</span><span class="fl"><span class="sp-weak">ɪts</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">a</span><span class="fl"><span class="sp-weak">ə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">lit</span>tle</span><span class="fl"><span class="sp-stress">ˈlɪ</span><span class="sp-flap">ɾ</span><span class="sp-weak">əl</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">strong</span></span><span class="fl"><span class="sp-stress">strɔːŋ</span></span></span>
+<span class="wt"><span class="el">for</span><span class="fl"><span class="sp-weak">fər</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">after<span class="sp-stress">noon</span>?</span><span class="fl"><span class="int-rise"><span class="sp-weak">ˌæftər</span><span class="sp-stress">ˈnuːn</span></span>?</span></span>
+<span class="fnote">(<em>don't you</em> → <span class="sp-assim">doʊntʃ</span><span class="sp-weak">ə</span>)</span>
+</div>
+
+<div class="rp">
+<span class="speaker">ALEX:</span>
+<span class="wt"><span class="el"><span class="sp-stress">Fair</span></span><span class="fl"><span class="sp-rhotic"><span class="sp-stress">fɛr</span></span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">e<span class="sp-stress">nough</span>!</span><span class="fl"><span class="int-fall"><span class="sp-weak">ɪ</span><span class="sp-stress">ˈnʌf</span></span>!</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">Are</span><span class="fl"><span class="sp-weak">ər</span></span></span>
+<span class="wt"><span class="el">you</span><span class="fl"><span class="sp-weak">jə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">still</span></span><span class="fl"><span class="sp-stress">stɪl</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">com</span>ing</span><span class="fl"><span class="sp-stress">ˈkʌm</span><span class="sp-weak">ɪŋ</span></span></span>
+<span class="wt"><span class="el">to</span><span class="fl"><span class="sp-weak">tə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">Mar</span>cos's</span><span class="fl"><span class="sp-stress">ˈmɑːr</span><span class="sp-weak">koʊsɪz</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">place</span></span><span class="fl"><span class="sp-stress">pleɪs</span></span></span>
+<span class="wt"><span class="el">to<span class="sp-stress">night</span>?</span><span class="fl"><span class="int-rise"><span class="sp-weak">tə</span><span class="sp-stress">ˈnaɪt</span></span>?</span></span>
+</div>
+
+<div class="rp">
+<span class="speaker">SAM:</span>
+<span class="wt"><span class="el">Abso<span class="sp-stress">lute</span>ly!</span><span class="fl"><span class="int-fall"><span class="sp-weak">ˌæbsə</span><span class="sp-stress">ˈluːt</span><span class="sp-weak">li</span></span>!</span></span>
+<span class="pause"> </span>
+<span class="wt"><span class="el">I</span><span class="fl"><span class="sp-stress">aɪ</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">would</span>n't</span><span class="fl"><span class="sp-stress">ˈwʊd</span><span class="sp-weak">ənt</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">miss</span></span><span class="fl"><span class="sp-stress">mɪs</span><span class="sp-link">⌣</span></span></span>
+<span class="wt"><span class="el">it</span><span class="fl"><span class="sp-weak">ɪt</span></span></span>
+<span class="wt"><span class="el">for</span><span class="fl"><span class="sp-weak">fər</span></span></span>
+<span class="wt"><span class="el">the</span><span class="fl"><span class="sp-weak">ðə</span></span></span>
+<span class="wt"><span class="el"><span class="sp-stress">world</span>.</span><span class="fl"><span class="int-fall"><span class="sp-rhotic"><span class="sp-stress">wɜːrld</span></span></span>.</span></span>
+</div>
+
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-wrap -->
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleIPA(cb) {
+  document.body.classList.toggle('hide-ipa', !cb.checked);
+}
+function toggleStress(cb) {
+  document.body.classList.toggle('no-stress', !cb.checked);
+}
+function toggleTheme() {
+  const explicit = document.documentElement.getAttribute('data-theme');
+  const isDark = explicit ? explicit === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>

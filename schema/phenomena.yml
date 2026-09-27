@@ -1,0 +1,132 @@
+marks:
+  stress:
+    cssClass: sp-stress
+    targets: [orthography, ipa]
+    label: Sílaba tónica
+  unstressed:
+    cssClass: sp-weak
+    targets: [ipa]
+    label: Segmento átono
+  weak-form:
+    cssClass: sp-weak
+    targets: [ipa]
+    label: Forma débil
+  schwa:
+    cssClass: sp-weak
+    targets: [ipa]
+    label: Schwa
+  tense:
+    cssClass: sp-tense
+    targets: [ipa]
+    label: Vocal tensa
+  lax:
+    cssClass: sp-lax
+    targets: [ipa]
+    label: Vocal relajada
+  rhotic:
+    cssClass: sp-rhotic
+    targets: [orthography, ipa]
+    label: Vocal rótica o R americana
+  yod-drop:
+    cssClass: sp-yod
+    targets: [ipa]
+    label: Yod omitida
+  flap:
+    cssClass: sp-flap
+    targets: [orthography, ipa]
+    label: Flap T/D
+  glottal:
+    cssClass: sp-glot
+    targets: [orthography, ipa]
+    label: Glottal stop
+  elision:
+    cssClass: sp-elision
+    targets: [orthography, ipa]
+    label: Elisión
+  assimilation:
+    cssClass: sp-assim
+    targets: [orthography, ipa]
+    label: Asimilación
+  combination:
+    cssClass: sp-comb
+    targets: [orthography, ipa]
+    label: Combinación consonántica
+  nucleus:
+    cssClass: int-nucleus
+    targets: [ipa]
+    label: Núcleo tonal
+  ph-short:
+    cssClass: ph-short
+    targets: [orthography]
+    label: Vocal corta o relajada
+  ph-long:
+    cssClass: ph-long
+    targets: [orthography]
+    label: Vocal larga o patrón Magic E
+  ph-me:
+    cssClass: ph-me
+    targets: [orthography]
+    label: Magic E muda
+  ph-team:
+    cssClass: ph-team
+    targets: [orthography]
+    label: Vowel team
+  ph-dip:
+    cssClass: ph-dip
+    targets: [orthography]
+    label: Diptongo especial
+  ph-bossy:
+    cssClass: ph-bossy
+    targets: [orthography]
+    label: Bossy R
+  ph-hard:
+    cssClass: ph-hard
+    targets: [orthography]
+    label: C o G dura
+  ph-soft:
+    cssClass: ph-soft
+    targets: [orthography]
+    label: C o G suave
+  ph-silent:
+    cssClass: ph-silent
+    targets: [orthography]
+    label: Letra muda
+  ph-suffix:
+    cssClass: ph-suffix
+    targets: [orthography]
+    label: Sufijo
+
+focus:
+  schwa: Schwa
+  flap: Flap T/D
+  weak-form: Formas débiles
+  yod-drop: Yod-dropping
+  rhotic: Rhoticidad
+  linking: Linking
+  intonation: Entonación
+  assimilation: Asimilación
+  glottal: Glottal stop
+  elision: Elisión
+  stress: Acento tónico
+  diphthongs: Diptongos
+  suffix-ed: Sufijo -ed
+
+tones:
+  none:
+    cssClass: null
+    label: Sin marca tonal
+  fall:
+    cssClass: int-fall
+    label: Descendente
+  rise:
+    cssClass: int-rise
+    label: Ascendente
+  fall-rise:
+    cssClass: int-fr
+    label: Caída-subida
+  level:
+    cssClass: int-lvl
+    label: Nivelado
+  high-rise:
+    cssClass: int-hr
+    label: Subida alta

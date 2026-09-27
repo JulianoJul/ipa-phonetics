@@ -1,0 +1,48 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from tools.phon_parser import parse_reading
+from tools.validator import load_phenomena, validate_readings
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PHENOMENA = load_phenomena(ROOT / "schema" / "phenomena.yml")
+SCHEMA = ROOT / "schema" / "reading.schema.json"
+
+
+def source(path: Path, *, ident: str, order: int, body: str, kind: str = "reading", focus: str = "schwa") -> Path:
+    metadata = [
+        "schemaVersion: 1", f"id: {ident}", f"order: {order}", f"kind: {kind}",
+        "navTitle: Test", "title: Test", "subtitle: Test", "level: {min: A2, max: B1}",
+        "topic: {id: test, label: Test}", f"focus: [{focus}]", "instructions: Test.",
+    ]
+    path.write_text("---\n" + "\n".join(metadata) + "\n---\n" + body, encoding="utf-8")
+    return path
+
+
+def test_duplicate_id_order_focus_and_speaker_are_reported(tmp_path: Path) -> None:
+    body = "::: block\n@phrase tone=fall\nword{wɜːd}\n:::\n"
+    first_path = source(tmp_path / "one.phon.md", ident="same", order=1, body=body)
+    second_path = source(tmp_path / "two.phon.md", ident="same", order=1, body=body, kind="dialogue", focus="unknown")
+    first, first_diags = parse_reading(first_path, PHENOMENA["marks"])
+    second, second_diags = parse_reading(second_path, PHENOMENA["marks"])
+    assert first_diags == second_diags == []
+    diagnostics = validate_readings([first, second], PHENOMENA, SCHEMA)
+    codes = {item.code for item in diagnostics}
+    assert {"V002", "V003", "V005", "V006"}.issubset(codes)
+
+
+def test_ipa_punctuation_must_be_declared_once(tmp_path: Path) -> None:
+    path = source(tmp_path / "punct.phon.md", ident="punct", order=1, body="::: block\n@phrase\nhello{həˈloʊ.}\n:::\n")
+    reading, parse_diagnostics = parse_reading(path, PHENOMENA["marks"])
+    assert parse_diagnostics == []
+    diagnostics = validate_readings([reading], PHENOMENA, SCHEMA)
+    assert any(item.code == "V016" for item in diagnostics)
+
+
+def test_bad_tone_target_is_rejected(tmp_path: Path) -> None:
+    path = source(tmp_path / "tone.phon.md", ident="tone", order=1, body="::: block\n@phrase tone=rise toneTarget=2\nhello{həˈloʊ}\n:::\n")
+    reading, _ = parse_reading(path, PHENOMENA["marks"])
+    diagnostics = validate_readings([reading], PHENOMENA, SCHEMA)
+    assert any(item.code == "V012" for item in diagnostics)
