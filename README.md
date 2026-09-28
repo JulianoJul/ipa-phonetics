@@ -38,7 +38,22 @@ El build valida todas las fuentes antes de escribir resultados. Si encuentra err
 
 Los archivos de `dist/` son generados. No se editan a mano.
 
-La sintaxis de lectura está especificada en `arquitectura_sistema_practica_fonetica.md`. Cada palabra usa `ORTOGRAFÍA{IPA}`; los fenómenos de límite se anotan, por ejemplo, `~[combination]` o `~[assimilation]`. Las marcas, el linking, la entonación, las pausas y los diálogos se validan durante el build.
+### Formato de las lecturas
+
+Cada archivo `.phon.md` comienza con metadatos YAML entre `---`; los campos obligatorios y sus valores están definidos en `schema/reading.schema.json`. El contenido se organiza en bloques `::: block ... :::` y frases introducidas por `@phrase`:
+
+```text
+::: block
+@phrase tone=fall pauseBefore=short
+walked{wɔːkt}~[combination]down{daʊn}.
+:::
+```
+
+- Cada palabra se escribe `ORTOGRAFÍA{IPA}`. La puntuación va después de `}`.
+- Una marca dentro de la palabra usa `[marca:texto]`; se pueden combinar marcas con `+`. Por ejemplo, `[elision:h]er{[weak-form:ər]}` marca la /h/ omitida en la ortografía y la forma débil en el IPA.
+- `~` une palabras contiguas y señala linking. Puede llevar una marca de límite, como `~[combination]` o `~[assimilation]`; una marca de límite no lleva `:texto`.
+- `@phrase` admite `tone` (`none`, `fall`, `rise`, `fall-rise`, `level` o `high-rise`), `pauseBefore` (`none`, `short` o `medium`) y `toneTarget` (`last` o el índice de una palabra, desde 1). En bloques de diálogo se indica el hablante: `::: block speaker="Nombre"`.
+- Los nombres de marcas y el alcance donde se permiten se definen en `schema/phenomena.yml`; el build valida la sintaxis y los datos.
 
 `make audit` resume marcas por alcance y cobertura por lectura. El recuento sirve para detectar huecos, no sustituye una revisión fonética. Las variantes de pronunciación nuevas se documentan y requieren aprobación antes de incorporarse.
 
@@ -46,24 +61,36 @@ La sintaxis de lectura está especificada en `arquitectura_sistema_practica_fone
 
 CSS, JavaScript, contenido y subsets WOFF2 se incrustan durante la generación. Las licencias SIL Open Font License están en `src/fonts/`. No se requieren Google Fonts, `fetch()` ni servidor local.
 
-## Preparar un paquete para pedir opiniones a una IA
+## Preparar paquetes para revisión por IA
+
+### Proyecto completo: código y contenido
 
 ```bash
-make ai-review
+make ai-review-all
 ```
 
-Esto genera `revision_ia.md`, un solo archivo Markdown con la arquitectura, el contenido actual, las herramientas y una solicitud de revisión sugerida. El perfil resumido **no incluye `tests/` ni `legacy/`**, y omite HTML generado y fuentes binarias. Puedes subir `revision_ia.md` a la IA que prefieras.
+Genera `revision_ia.md` con código, contenido, configuración, pruebas y documentación; añade `legacy/` si está disponible. Excluye los binarios y el HTML generado.
 
-Para incluir también las pruebas y, si existe, `legacy/`:
+### Solo contenido editorial
 
 ```bash
-make ai-review-full
+make ai-review-content
 ```
 
-Puedes elegir otra ruta de salida con `make ai-review AI_REVIEW_FILE=/ruta/archivo.md`. El paquete se genera localmente y se ignora en Git para no publicar una copia redundante del proyecto.
+Genera `revision_contenido_ia.md` con las cinco secciones de la Guía, las cinco prácticas y `content/legend_guide.md`. Puedes cambiar la ruta con `AI_CONTENT_REVIEW_FILE=/ruta/archivo.md`. Este paquete está pensado para revisar corrección, coherencia y correspondencia entre las lecturas y las leyendas.
+
+### Solo código y configuración técnica
+
+```bash
+make ai-review-code
+```
+
+Genera `revision_codigo_ia.md` con `src/`, `tools/`, `tests/`, `schema/`, `Makefile` y `pyproject.toml`. Excluye la guía editorial, las prácticas, los manifiestos de auditoría y el producto compilado.
+
+Los tres paquetes se ignoran en Git. Puedes cambiar sus rutas con `AI_REVIEW_FILE`, `AI_CONTENT_REVIEW_FILE` y `AI_CODE_REVIEW_FILE`, respectivamente.
 
 ## Migración
 
 Los documentos previos no se distribuyen como producto. Si se dispone de una copia local en `legacy/`, los scripts `tools/migrate_legacy.py` y `tools/migrate_guide.py` son utilidades puntuales para repetir la extracción; no forman parte del build normal.
 
-El estado, los hashes originales y las discrepancias de contenido detectadas están en `MIGRATION_NOTES.md`.
+El estado, los hashes originales y las discrepancias de contenido detectadas están en **Registro de migración**, en `CHANGELOG.md`.

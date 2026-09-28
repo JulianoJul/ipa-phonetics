@@ -1,4 +1,4 @@
-# Changelog
+# Historial del proyecto
 
 ## 0.2.0 — 2026-09-27
 
@@ -17,3 +17,32 @@
 - Generación de HTML autónomos offline en `dist/`.
 - Incrustadas las fuentes Source Serif 4 y Source Code Pro, con sus licencias.
 - Añadidas pruebas de parser, seguridad, build y paridad de las 331 palabras de práctica.
+
+## Registro de migración
+
+### Procedencia y referencias históricas
+
+Los documentos fuente originales se conservaron en Git. Tras comprobar la paridad, las copias de `legacy/` se retiraron del árbol de trabajo; `tests/test_legacy_parity.py` obtiene la referencia histórica desde Git cuando está disponible. Los SHA-256 corresponden a los archivos del snapshot inicial del 2026-09-27:
+
+| Archivo inicial | SHA-256 |
+|---|---|
+| `arquitectura_sistema_practica_fonetica.md` (documento histórico, retirado) | `f8df85c4c4e8c7adde3c25f2ab66124dc3cdd14ebe971b24720ea302db681078` |
+| `guia_completa_ingles_v3.md` | `6073754ba02c8a8c8303ffe8a996ab33366d848591970571542873d4e9c4211a` |
+| `guia_fonetica_ingles_2_auditada.html` | `eaf988e1a5a2a8a82a2ba8224a2ebb9f05590a714322df41a28b7722c3597b91` |
+| `practica_lectura_fonetica_v4_auditada.html` | `b75f9b44a019e1dc1e29ca7a28d9451b42bc5f375229372ddc41fcc296ae6d9a` |
+
+La práctica fuente se migró a cinco archivos `content/readings/*.phon.md`, y la guía a secciones Markdown en `content/guide/`. La prueba de paridad protege las 331 palabras originales y permite únicamente las diferencias registradas en `audit/approved_changes.yml`. El producto distribuido es `dist/ipa.html`.
+
+La línea base fonética y las decisiones vigentes están en `audit/current_coverage.yml` y `audit/approved_changes.yml`; `make audit` regenera los recuentos. Las oportunidades aún no seleccionadas permanecen como propuestas en el manifiesto, no como realizaciones activas.
+
+### Discrepancias editoriales pendientes de revisión fonética
+
+No son bloqueos del compilador y no deben corregirse sin una decisión fonética o didáctica:
+
+| Tema | Diferencia observada | Pendiente |
+|---|---|---|
+| Yod-dropping | La fuente Markdown original afirma que /j/ se omite tras varias coronales; la guía HTML auditada dice que suele omitirse en GA y que otras variedades pueden conservarla. | El contenido actual adopta provisionalmente la formulación auditada. Confirmar variedad objetivo, alcance y ejemplos. |
+| Flap T/D | La fuente original limita el flap a posición intervocálica; la guía auditada lo describe tras sílaba tónica y antes de vocal átona, incluso entre palabras. | El contenido actual adopta provisionalmente la formulación auditada. Decidir si se conserva además una regla pedagógica simplificada. |
+| Intrusión de /r/ | La fuente Markdown presenta /r/ intrusiva y ejemplos como *saw it* e *idea of*; la guía auditada solo presenta transiciones [w] y [j]. | Las filas de /r/ se omitieron provisionalmente. Revisar la variedad objetivo antes de reincorporarlas. |
+
+Estas cuestiones son una revisión didáctica independiente del parser y del renderizador. Las fuentes originales y sus formulaciones alternativas siguen disponibles en el historial Git.

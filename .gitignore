@@ -7,3 +7,5 @@ __pycache__/
 htmlcov/
 dist/*.tmp
 /revision_ia.md
+/revision_contenido_ia.md
+/revision_codigo_ia.md

@@ -2,21 +2,29 @@
 
 PYTHON ?= python3
 AI_REVIEW_FILE ?= revision_ia.md
+AI_CONTENT_REVIEW_FILE ?= revision_contenido_ia.md
+AI_CODE_REVIEW_FILE ?= revision_codigo_ia.md
 
-.PHONY: help ai-review ai-review-full audit
+.PHONY: help ai-review-all ai-review-content ai-review-code audit
 
 help:
 	@echo "Objetivos disponibles:"
-	@echo "  make ai-review       Genera un resumen compacto para pedir revisión a una IA"
-	@echo "  make ai-review-full  Incluye también las pruebas y legacy/ si está disponible"
+	@echo "  make ai-review-all     Empaqueta el proyecto completo para revisión por una IA"
+	@echo "  make ai-review-content Empaqueta solo guía, prácticas y guía de leyendas"
+	@echo "  make ai-review-code    Empaqueta código, pruebas y esquema técnico, sin contenido editorial"
 	@echo "  make audit           Resume fenómenos y focos de las cinco lecturas"
-	@echo "  AI_REVIEW_FILE=...   Cambia la ruta del archivo generado"
+	@echo "  AI_REVIEW_FILE=...         Cambia la ruta del paquete completo"
+	@echo "  AI_CONTENT_REVIEW_FILE=... Cambia la ruta del paquete de contenido"
+	@echo "  AI_CODE_REVIEW_FILE=...    Cambia la ruta del paquete de código"
 
-ai-review:
-	$(PYTHON) tools/export_ai_review.py --profile compact --output "$(AI_REVIEW_FILE)"
-
-ai-review-full:
+ai-review-all:
 	$(PYTHON) tools/export_ai_review.py --profile full --output "$(AI_REVIEW_FILE)"
+
+ai-review-content:
+	$(PYTHON) tools/export_ai_review.py --profile content --output "$(AI_CONTENT_REVIEW_FILE)"
+
+ai-review-code:
+	$(PYTHON) tools/export_ai_review.py --profile code --output "$(AI_CODE_REVIEW_FILE)"
 
 audit:
 	$(PYTHON) -m tools.audit_phonetics --strict
