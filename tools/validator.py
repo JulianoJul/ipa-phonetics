@@ -10,6 +10,11 @@ import jsonschema
 import yaml
 
 from tools.models import Diagnostic, Reading, SourceLocation
+from tools.audit_phonetics import reading_audit
+
+
+REVIEWABLE_FOCUS = {"flap", "glottalization", "assimilation", "elision", "yod-drop", "combination", "cluster"}
+IPA_VOWELS = set("aeiouæɑɒɔəɚɜɝɛɪʊʌɨɯɵœøɐɤɶɞ")
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -24,7 +29,39 @@ def load_phenomena(path: Path) -> dict[str, Any]:
     data.setdefault("marks", {})
     data.setdefault("focus", {})
     data.setdefault("tones", {})
+    data.setdefault("boundaries", {})
     return data
+
+
+def validate_phenomena(phenomena: dict[str, Any], path: Path) -> list[Diagnostic]:
+    diagnostics: list[Diagnostic] = []
+    valid_scopes = {"orthography", "ipa", "boundary", "phrase"}
+    definitions = [
+        ("marks", key, value)
+        for key, value in phenomena.get("marks", {}).items()
+    ] + [
+        ("boundaries", key, value)
+        for key, value in phenomena.get("boundaries", {}).items()
+    ]
+    for registry, key, definition in definitions:
+        location = SourceLocation(path, 1)
+        targets = definition.get("targets", ["boundary"] if registry == "boundaries" else [])
+        if not isinstance(targets, list) or not targets or not set(targets) <= valid_scopes:
+            diagnostics.append(Diagnostic("ERROR", "V030", location, f'El fenómeno "{key}" tiene alcances inválidos.'))
+        if not definition.get("cssClass") or not definition.get("label"):
+            diagnostics.append(Diagnostic("ERROR", "V031", location, f'El fenómeno "{key}" necesita cssClass y label.'))
+        legend = definition.get("legend")
+        if not isinstance(legend, dict) or not all(str(legend.get(name, "")).strip() for name in ("group", "text", "explanation")):
+            diagnostics.append(Diagnostic("ERROR", "V032", location, f'El fenómeno "{key}" necesita grupo, muestra y explicación de leyenda explícitos.'))
+    return diagnostics
+
+
+def _ipa_edge(segments: list[Any], *, first: bool) -> str:
+    text = "".join(segment.value for segment in segments)
+    text = text.replace("ˈ", "").replace("ˌ", "").replace("ː", "").strip()
+    if not text:
+        return ""
+    return text[0] if first else text[-1]
 
 
 def validate_readings(
@@ -64,6 +101,14 @@ def validate_readings(
             for item in meta.focus:
                 if not isinstance(item, str) or item not in focus_keys:
                     diagnostics.append(Diagnostic("ERROR", "V005", SourceLocation(path, 2, 1), f'Fenómeno focus desconocido: "{item}".'))
+        audit = reading_audit(reading, phenomena)
+        if isinstance(meta.focus, list):
+            for item in meta.focus:
+                if isinstance(item, str) and item in focus_keys and audit["focus"].get(item, 0) == 0:
+                    diagnostics.append(Diagnostic("WARNING", "V021", SourceLocation(path, 2, 1), f'El foco "{item}" está declarado, pero no tiene ejemplos detectables en la lectura.'))
+        for item in sorted(REVIEWABLE_FOCUS):
+            if isinstance(meta.focus, list) and item not in meta.focus and sum(audit["phenomena"].get(item, {}).values()):
+                diagnostics.append(Diagnostic("WARNING", "V022", SourceLocation(path, 2, 1), f'La lectura contiene "{item}" pero no lo declara en focus.'))
         if meta.kind == "dialogue":
             for block in reading.blocks:
                 if not block.speaker:
@@ -86,10 +131,27 @@ def validate_readings(
                     diagnostics.append(Diagnostic("ERROR", "V011", phrase.location or SourceLocation(path, 1), "La frase no contiene tokens."))
                 if isinstance(phrase.tone_target, int) and not (1 <= phrase.tone_target <= len(phrase.tokens)):
                     diagnostics.append(Diagnostic("ERROR", "V012", phrase.location or SourceLocation(path, 1), f"toneTarget={phrase.tone_target} está fuera del rango de {len(phrase.tokens)} tokens."))
-                if phrase.tokens and phrase.tokens[-1].boundary_after == "link":
-                    diagnostics.append(Diagnostic("ERROR", "V013", phrase.tokens[-1].location or SourceLocation(path, 1), "El linking no puede continuar fuera de una frase."))
-                for token in phrase.tokens:
+                for token_index, token in enumerate(phrase.tokens):
                     loc = token.location or SourceLocation(path, 1)
+                    boundary = token.boundary_after
+                    if boundary.connected and token_index == len(phrase.tokens) - 1:
+                        diagnostics.append(Diagnostic("ERROR", "V013", boundary.location or loc, "El linking no puede continuar fuera de una frase."))
+                    if boundary.connected and token.punctuation_after:
+                        diagnostics.append(Diagnostic("ERROR", "V025", boundary.location or loc, "La puntuación impide marcar linking en este límite."))
+                    if boundary.phenomena and token_index == len(phrase.tokens) - 1:
+                        diagnostics.append(Diagnostic("ERROR", "V019", boundary.location or loc, "El fenómeno de límite necesita un token a la derecha."))
+                    for mark in boundary.phenomena:
+                        if mark not in mark_names:
+                            diagnostics.append(Diagnostic("ERROR", "V017", boundary.location or loc, f'Marca de límite no registrada: "{mark}".'))
+                        elif "boundary" not in phenomena["marks"][mark].get("targets", []):
+                            diagnostics.append(Diagnostic("ERROR", "V018", boundary.location or loc, f'La marca "{mark}" no está permitida en un límite.'))
+                        elif mark == "combination" and not boundary.connected:
+                            diagnostics.append(Diagnostic("ERROR", "V020", boundary.location or loc, "La combinación consonántica debe declararse en un límite conectado con '~'."))
+                        elif mark == "combination" and token_index + 1 < len(phrase.tokens):
+                            left = _ipa_edge(token.ipa, first=False)
+                            right = _ipa_edge(phrase.tokens[token_index + 1].ipa, first=True)
+                            if not left or not right or left in IPA_VOWELS or right in IPA_VOWELS or left == right:
+                                diagnostics.append(Diagnostic("ERROR", "V024", boundary.location or loc, "La combinación requiere consonantes distintas conservadas a ambos lados del límite."))
                     if not token.orthography or not "".join(seg.value for seg in token.orthography).strip():
                         diagnostics.append(Diagnostic("ERROR", "V014", loc, "Falta el texto escrito del token."))
                     if not token.ipa or not "".join(seg.value for seg in token.ipa).strip():
@@ -106,6 +168,10 @@ def validate_readings(
                                     diagnostics.append(Diagnostic("ERROR", "V017", segment.location or loc, f'Marca no registrada: "{mark}".'))
                                 elif target_name not in phenomena["marks"][mark].get("targets", []):
                                     diagnostics.append(Diagnostic("ERROR", "V018", segment.location or loc, f'La marca "{mark}" no está permitida en {target_name}.'))
+                                elif mark.startswith("glottal-") and "ʔ" not in segment.value:
+                                    diagnostics.append(Diagnostic("ERROR", "V023", segment.location or loc, f'La marca "{mark}" requiere que [ʔ] esté escrito explícitamente en el IPA.'))
+                                elif mark == "glottal-reinforcement" and "t" not in segment.value:
+                                    diagnostics.append(Diagnostic("ERROR", "V023", segment.location or loc, "El refuerzo glotal requiere que [ʔ] y [t] estén escritos en el IPA."))
     return diagnostics
 
 

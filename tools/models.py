@@ -30,12 +30,19 @@ class Segment:
 
 
 @dataclass
+class Boundary:
+    connected: bool = False
+    phenomena: list[str] = field(default_factory=list)
+    location: SourceLocation | None = None
+
+
+@dataclass
 class Token:
     orthography: list[Segment]
     ipa: list[Segment]
     punctuation_before: str = ""
     punctuation_after: str = ""
-    boundary_after: str = "space"
+    boundary_after: Boundary = field(default_factory=Boundary)
     location: SourceLocation | None = None
 
 

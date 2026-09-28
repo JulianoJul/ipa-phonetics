@@ -1,0 +1,277 @@
+schemaVersion: 1
+approvedBy: user
+changes:
+  - reading: daily-life
+    block: 6
+    text: ten minutes
+    before: /tɛn ˈmɪnɪts/
+    after: /tɛm ˈmɪnɪts/
+    phenomenon: assimilation
+    marks: [assimilation]
+    category: selected-variant
+    rationale: La nasal alveolar final se asimila opcionalmente a la bilabial inicial de minutes.
+    status: approved
+
+  - reading: daily-life
+    block: 2
+    text: off her
+    before: /ɔːf ər/
+    after: /ɔːf ər/
+    phenomenon: elision
+    marks: [elision]
+    category: explicit-mark
+    rationale: El IPA ya omite la /h/ de her; se añade la marca sin cambiar la realización.
+    status: approved
+
+  - reading: daily-life
+    block: 2
+    text: stretches her arms
+    before: /ˈstrɛtʃɪz ər ɑːrmz/
+    after: /ˈstrɛtʃɪz ər ɑːrmz/
+    phenomenon: elision
+    marks: [elision]
+    category: explicit-mark
+    rationale: El IPA ya omite la /h/ de her; se añade la marca sin cambiar la realización.
+    status: approved
+
+  - reading: daily-life
+    block: 4
+    text: is her favorite
+    before: /ɪz ər ˈfeɪvərɪt/
+    after: /ɪz ər ˈfeɪvərɪt/
+    phenomenon: elision
+    marks: [elision]
+    category: explicit-mark
+    rationale: El IPA ya omite la /h/ de her; se añade la marca sin cambiar la realización.
+    status: approved
+
+  - reading: travel
+    block: 1
+    text: last summer
+    before: /læst ˈsʌmər/
+    after: /læs ˈsʌmər/
+    phenomenon: elision
+    marks: [elision]
+    category: selected-variant
+    rationale: El /t/ final se elide en el grupo consonántico antes de /s/.
+    status: approved
+
+  - reading: travel
+    block: 1
+    text: drive from
+    before: /draɪv frəm/
+    after: /draɪv frəm/
+    phenomenon: combination
+    marks: [combination]
+    category: selected-boundary
+    rationale: /v/ y /f/ se conservan como consonantes distintas a través del límite enlazado.
+    status: approved
+
+  - reading: travel
+    block: 1
+    text: York to
+    before: /jɔːrk tə/
+    after: /jɔːrk tə/
+    phenomenon: combination
+    marks: [combination]
+    category: selected-boundary
+    rationale: /k/ y /t/ se conservan como consonantes distintas a través del límite enlazado.
+    status: approved
+
+  - reading: travel
+    block: 3
+    text: walked down
+    before: /wɔːkt daʊn/
+    after: /wɔːkt daʊn/
+    phenomenon: combination
+    marks: [combination, cluster, ph-suffix]
+    category: selected-boundary
+    rationale: /t/ y /d/ se conservan como consonantes distintas a través del límite enlazado.
+    status: approved
+
+  - reading: travel
+    block: 3
+    text: best barbecue
+    before: /bɛst ˈbɑːrbɪkjuː/
+    after: /bɛs ˈbɑːrbɪkjuː/
+    phenomenon: elision
+    marks: [elision]
+    category: selected-variant
+    rationale: El /t/ final se elide en el grupo consonántico antes de /b/.
+    status: approved
+
+  - reading: story
+    block: 2
+    text: peeled
+    before: /piːld/
+    after: /piːld/
+    phenomenon: suffix-ed
+    marks: [ph-suffix]
+    category: explicit-mark
+    rationale: Se marca gráficamente el sufijo ya presente sin cambiar su realización /d/.
+    status: approved
+
+  - reading: story
+    block: 3
+    text: lived
+    before: /lɪvd/
+    after: /lɪvd/
+    phenomenon: suffix-ed
+    marks: [ph-suffix]
+    category: explicit-mark
+    rationale: Se marca gráficamente el sufijo ya presente sin cambiar su realización /d/.
+    status: approved
+
+  - reading: story
+    block: 3
+    text: believed
+    before: /bɪˈliːvd/
+    after: /bɪˈliːvd/
+    phenomenon: suffix-ed
+    marks: [ph-suffix]
+    category: explicit-mark
+    rationale: Se marca gráficamente el sufijo ya presente sin cambiar su realización /d/.
+    status: approved
+
+  - reading: story
+    block: 4
+    text: named
+    before: /neɪmd/
+    after: /neɪmd/
+    phenomenon: suffix-ed
+    marks: [ph-suffix]
+    category: explicit-mark
+    rationale: Se marca gráficamente el sufijo ya presente sin cambiar su realización /d/.
+    status: approved
+
+  - reading: story
+    block: 4
+    text: noticed
+    before: /ˈnoʊtɪst/
+    after: /ˈnoʊtɪst/
+    phenomenon: suffix-ed
+    marks: [ph-suffix]
+    category: explicit-mark
+    rationale: Se marca gráficamente el sufijo ya presente sin cambiar su realización /t/.
+    status: approved
+
+  - reading: story
+    block: 4
+    text: night in
+    before: /naɪt ɪn/
+    after: /naɪɾ ɪn/
+    phenomenon: flap
+    marks: [flap]
+    category: selected-variant
+    rationale: /t/ intervocálica tras la sílaba tónica se realiza como [ɾ] a través del límite.
+    status: approved
+
+  - reading: story
+    block: 4
+    text: light in
+    before: /laɪt ɪn/
+    after: /laɪɾ ɪn/
+    phenomenon: flap
+    marks: [flap]
+    category: selected-variant
+    rationale: /t/ intervocálica tras la sílaba tónica se realiza como [ɾ] a través del límite.
+    status: approved
+
+  - reading: story
+    block: 5
+    text: tell her
+    before: /tɛl ər/
+    after: /tɛl ər/
+    phenomenon: elision
+    marks: [elision]
+    category: explicit-mark
+    rationale: El IPA ya omite la /h/ de her; se añade la marca sin cambiar la realización.
+    status: approved
+
+  - reading: story
+    block: 5
+    text: looked
+    before: /lʊkt/
+    after: /lʊkt/
+    phenomenon: cluster
+    marks: [cluster, ph-suffix]
+    category: explicit-mark
+    rationale: Se marca el grupo interno /kt/ y el sufijo ya realizado sin modificar el IPA.
+    status: approved
+
+  - reading: story
+    block: 5
+    text: out the window
+    before: /aʊt ðə ˈwɪndoʊ/
+    after: /aʊʔt ðə ˈwɪndoʊ/
+    phenomenon: glottal-reinforcement
+    marks: [glottal-reinforcement]
+    category: selected-variant
+    rationale: Se selecciona refuerzo [ʔt]; /t/ permanece y el IPA lo muestra explícitamente.
+    status: approved
+
+  - reading: dialogue
+    block: 1
+    text: did you
+    before: /dɪdʒ ə/
+    after: /dɪdʒ ə/
+    phenomenon: assimilation
+    marks: [assimilation]
+    category: boundary-annotation
+    rationale: La realización ya existente se conserva y el proceso se anota en el límite entre palabras.
+    status: approved
+
+  - reading: dialogue
+    block: 2
+    text: want me
+    before: /wɑnt mi/
+    after: /wɑnʔ mi/
+    phenomenon: glottal-replacement
+    marks: [glottal-replacement]
+    category: selected-variant
+    rationale: En esta realización conversacional, [ʔ] sustituye a /t/ antes de la nasal bilabial.
+    status: approved
+
+  - reading: dialogue
+    block: 4
+    text: don't you
+    before: /doʊntʃ ə/
+    after: /doʊntʃ ə/
+    phenomenon: assimilation
+    marks: [assimilation]
+    category: boundary-annotation
+    rationale: La coalescencia ya estaba transcrita; ahora se atribuye explícitamente al límite de palabras.
+    status: approved
+
+  - reading: dialogue
+    block: 5
+    text: coming to
+    before: /ˈkʌmɪŋ tə/
+    after: /ˈkʌmɪŋ tə/
+    phenomenon: combination
+    marks: [combination]
+    category: selected-boundary
+    rationale: /ŋ/ y /t/ se conservan como consonantes distintas a través del límite enlazado.
+    status: approved
+
+  - reading: daily-life
+    block: 4
+    text: and a cup of coffee
+    before: /ən ə kʌp əv ˈkɔːfi/
+    after: /ən ə kʌp əv ˈkɔːfi/
+    proposedAfter: "and{[weak-form:ən][elision:d]}"
+    phenomenon: elision
+    category: candidate-variant
+    rationale: /d/ puede no realizarse en esta forma débil; no se seleccionó un ejemplo para evitar marcar toda aparición de and.
+    status: proposed
+
+  - reading: science
+    block: 5
+    text: that practicing
+    before: /ðət ˈpræktɪsɪŋ/
+    after: /ðət ˈpræktɪsɪŋ/
+    proposedAfter: /ðəʔt ˈpræktɪsɪŋ/
+    phenomenon: glottal-reinforcement
+    category: candidate-variant
+    rationale: Oportunidad de refuerzo glotal; se conserva la realización cuidadosa hasta una aprobación específica.
+    status: proposed

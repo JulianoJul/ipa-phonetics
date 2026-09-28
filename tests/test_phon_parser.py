@@ -34,7 +34,8 @@ def test_parse_segments_punctuation_and_linking(tmp_path: Path) -> None:
     assert phrase.tone == "rise"
     assert phrase.tokens[0].orthography[0].marks == ["stress"]
     assert phrase.tokens[0].ipa[1].marks == ["weak-form"]
-    assert phrase.tokens[0].boundary_after == "link"
+    assert phrase.tokens[0].boundary_after.connected is True
+    assert phrase.tokens[0].boundary_after.phenomena == []
     assert phrase.tokens[1].punctuation_after == "?"
 
 
@@ -71,3 +72,39 @@ def test_directives_validate_tone_and_link_edges(tmp_path: Path) -> None:
     codes = {item.code for item in diagnostics}
     assert "P056" in codes
     assert "P035" in codes
+
+
+def test_boundary_annotations_are_attached_to_the_left_token(tmp_path: Path) -> None:
+    parsed, diagnostics = _parse_tokens(
+        "walked{wɔːkt}~[combination]down{daʊn}",
+        path=tmp_path / "boundary.phon.md",
+        line=4,
+        mark_definitions=PHENOMENA["marks"],
+    )
+    assert diagnostics == []
+    assert len(parsed) == 2
+    assert parsed[0].boundary_after.connected is True
+    assert parsed[0].boundary_after.phenomena == ["combination"]
+    assert parsed[1].boundary_after.connected is False
+
+
+def test_boundary_annotation_rejects_unknown_scope_and_spaces(tmp_path: Path) -> None:
+    parsed, diagnostics = _parse_tokens(
+        "ten{tɛm}~[stress] minutes{mɪnɪts}",
+        path=tmp_path / "bad-boundary.phon.md",
+        line=8,
+        mark_definitions=PHENOMENA["marks"],
+    )
+    assert parsed
+    assert {item.code for item in diagnostics} >= {"P026", "P035"}
+
+
+def test_boundary_at_phrase_start_reports_missing_left_token(tmp_path: Path) -> None:
+    parsed, diagnostics = _parse_tokens(
+        "~[combination]word{wɜːd}",
+        path=tmp_path / "missing-left.phon.md",
+        line=10,
+        mark_definitions=PHENOMENA["marks"],
+    )
+    assert len(parsed) == 1
+    assert any(item.code == "P035" and item.location.column == 1 for item in diagnostics)

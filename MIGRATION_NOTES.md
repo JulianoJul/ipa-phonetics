@@ -20,9 +20,31 @@ SHA-256 iniciales:
 ## Estado de implementación
 
 - La práctica se migró desde el HTML auditado a cinco archivos `.phon.md`.
-- `tests/test_legacy_parity.py` compara las 331 palabras originales con las fuentes nuevas. Verifica texto escrito, IPA, marcas, puntuación, linking y entonación: **331 comparadas, 0 diferencias**.
+- `tests/test_legacy_parity.py` compara las 331 palabras originales con las fuentes nuevas. Verifica texto, IPA, marcas, puntuación, linking y entonación; solo permite diferencias aprobadas en `audit/approved_changes.yml`.
 - La guía se dividió en cinco secciones Markdown. El contenido teórico parte de `legacy/guia_completa_ingles_v3.md`; las seis tarjetas de ejemplos se extrajeron de la guía HTML auditada.
-- `dist/guia.html` y `dist/practica.html` se generan de forma determinista y autónoma.
+- Guía y Práctica se integran en el único producto `dist/ipa.html`, autónomo y con navegación profunda `#guide/...` / `#practice/...`.
+- `audit/current_coverage.yml` conserva la línea base confirmada; `make audit` cuenta marcas por alcance, foco y cobertura mínima.
+
+## Decisiones fonéticas de esta implementación
+
+El usuario aprobó las variantes que se aplicaron. Todas las realizaciones seleccionadas se escriben en IPA y quedan trazadas con contexto, lectura, bloque y justificación en `audit/approved_changes.yml`.
+
+| Fenómeno | Línea base | Después de la auditoría |
+|---|---:|---:|
+| Flap T/D | 8 | 10 |
+| Glotalización | 1 | 2 |
+| Asimilación | 3 | 4 |
+| Elisión | 0 | 6 |
+| Yod omitida | 4 | 4 |
+| Combinación consonántica | 0 | 4 |
+| Grupo consonántico interno | no separado | 2 |
+| Linking | 74 | 81 límites conectados |
+
+Las marcas de `/h/` omitida en *her* y los grupos `/kt/` describen IPA que ya estaba escrito; no cambian su realización. Las oportunidades no seleccionadas (*and* con elisión de `/d/` y *that practicing* con refuerzo glotal) permanecen `proposed` y no están activas en las lecturas.
+
+## Referencias históricas
+
+Los tres documentos fuente de `legacy/` ya no están en el árbol de trabajo por decisión del usuario. Sus SHA-256 iniciales de la tabla superior siguen sirviendo de referencia y la prueba de paridad obtiene el HTML desde el historial Git cuando está disponible; no se han restaurado copias al árbol.
 
 ## Discrepancias de contenido pendientes de revisión fonética
 
@@ -30,10 +52,10 @@ No son bloqueos del compilador y no se corrigieron silenciosamente:
 
 | Tema | Guía Markdown | Guía HTML auditada | Estado |
 |---|---|---|---|
-| Yod-dropping | La fuente afirma categóricamente que se omite /j/ tras varias coronales. | Dice que suele omitirse en GA y que otras variedades pueden conservarla. | La nueva sección adopta provisionalmente la formulación auditada; la redacción alternativa permanece en `legacy/guia_completa_ingles_v3.md`. Confirmar alcance y ejemplos en revisión fonética. |
-| Flap T/D | La fuente lo limita a posición intervocálica con sílaba siguiente átona. | Lo describe después de sílaba tónica y antes de vocal átona, incluso entre palabras. | La nueva sección adopta provisionalmente la formulación auditada; la alternativa permanece en `legacy/guia_completa_ingles_v3.md`. Confirmar si se desea conservar una regla pedagógica simplificada adicional. |
-| Intrusión de /r/ | Incluye /r/ intrusiva tras vocales y ejemplos como *saw it* / *idea of* en GA. | La guía auditada solo presenta transiciones [w] y [j] en ese apartado. | Se omitieron provisionalmente las filas de /r/ en el contenido generado para seguir la referencia auditada. El original permanece en `legacy/guia_completa_ingles_v3.md`; revisar la variedad objetivo antes de reincorporarlas. |
+| Yod-dropping | La fuente afirma categóricamente que se omite /j/ tras varias coronales. | Dice que suele omitirse en GA y que otras variedades pueden conservarla. | La nueva sección adopta provisionalmente la formulación auditada; la alternativa de origen permanece en el historial Git. Confirmar alcance y ejemplos en revisión fonética. |
+| Flap T/D | La fuente lo limita a posición intervocálica con sílaba siguiente átona. | Lo describe después de sílaba tónica y antes de vocal átona, incluso entre palabras. | La nueva sección adopta provisionalmente la formulación auditada; la alternativa de origen permanece en el historial Git. Confirmar si se desea conservar una regla pedagógica simplificada adicional. |
+| Intrusión de /r/ | Incluye /r/ intrusiva tras vocales y ejemplos como *saw it* / *idea of* en GA. | La guía auditada solo presenta transiciones [w] y [j] en ese apartado. | Se omitieron provisionalmente las filas de /r/ en el contenido generado para seguir la referencia auditada; revisar la variedad objetivo antes de reincorporarlas. |
 
 Estas diferencias deben resolverse como revisión didáctica independiente, no como parte del parser o del renderizador.
 
-Las discrepancias anteriores se documentaron antes de aplicar estas decisiones provisionales. Ninguna fue cambiada de forma silenciosa; los documentos de origen permanecen disponibles en `legacy/` y en Git.
+Las discrepancias anteriores se documentaron antes de aplicar estas decisiones provisionales. Ninguna fue cambiada de forma silenciosa; los documentos originales permanecen disponibles en el historial Git.

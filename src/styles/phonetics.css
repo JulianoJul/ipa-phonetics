@@ -21,6 +21,9 @@
 .sp-elision { color: var(--col-elision); text-decoration: line-through; }
 .sp-assim { color: var(--col-assim); font-weight: 700; }
 .sp-comb { color: var(--col-comb); font-weight: 700; text-decoration: underline double var(--col-comb) 1.5px; text-underline-offset: 4px; }
+.sp-cluster { color: var(--col-comb); font-weight: 700; text-decoration: underline dotted var(--col-comb) 1.5px; text-underline-offset: 4px; }
+.boundary-mark { display: inline-flex; align-items: baseline; gap: .08em; margin: 0 3px .62em -2px; font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: .72rem; line-height: 1.35; vertical-align: bottom; white-space: nowrap; }
+.legend-explanation { color: var(--muted); }
 .int-fall { color: var(--col-fall); text-decoration: underline solid var(--col-fall) 2.5px; text-underline-offset: 4px; }
 .int-fall::after { content: " ↘"; font-size: .8em; }
 .int-rise { color: var(--col-rise); text-decoration: underline wavy var(--col-rise) 2px; text-underline-offset: 5px; }

@@ -1,1535 +1,666 @@
-# Arquitectura e implementación — Sistema de fonética
+# Plan vigente — unificación y auditoría fonética
 
-> Especificación de trabajo para Luna.
+> Especificación de trabajo y registro de aceptación.
 >
-> Este documento reemplaza la propuesta anterior. Define la arquitectura objetivo, el formato de contenido, las validaciones y el orden exacto de implementación.
+> Este documento reemplaza el plan inicial y conserva decisiones, criterios y estado de la
+> implementación de:
+>
+> 1. publicar Guía y Práctica en un solo `dist/ipa.html` autónomo;
+> 2. corregir la representación semántica de los procesos fonéticos;
+> 3. auditar las cinco lecturas sin convertir realizaciones variables en reglas obligatorias.
 
-## 1. Objetivo
+## 1. Resultado final obligatorio
 
-Convertir los archivos actuales en un sistema mantenible donde:
-
-1. La guía y las lecturas tengan una única fuente editable.
-2. El contenido no se escriba manualmente dentro de páginas HTML completas.
-3. Los estilos y comportamientos compartidos existan una sola vez en el código fuente.
-4. Un compilador valide todo antes de generar los documentos finales.
-5. El resultado sean dos archivos HTML autónomos que funcionen sin servidor y sin conexión:
-   - `dist/guia.html`
-   - `dist/practica.html`
-6. Agregar o corregir una lectura no requiera modificar HTML, CSS ni JavaScript.
-
-La solución debe continuar usando tecnologías sencillas:
-
-- Python 3.11 o superior para compilación y validación;
-- HTML semántico;
-- CSS;
-- JavaScript nativo;
-- Markdown y una sintaxis fonética pequeña para el contenido.
-
-No se debe introducir React, Vue, una base de datos, un servidor web ni un sistema de paquetes de JavaScript.
-
----
-
-## 2. Archivos actuales y su función durante la migración
-
-Los cuatro archivos existentes son:
+El producto para el usuario será un único archivo:
 
 ```text
-arquitectura_sistema_practica_fonetica.md
-guia_completa_ingles_v3.md
-guia_fonetica_ingles_2_auditada.html
-practica_lectura_fonetica_v4_auditada.html
+dist/ipa.html
 ```
 
-Durante la implementación:
+Debe cumplir todo lo siguiente:
 
-- `guia_fonetica_ingles_2_auditada.html` es la referencia visual y funcional de la guía.
-- `practica_lectura_fonetica_v4_auditada.html` es la referencia visual, funcional y fonética de la práctica.
-- `guia_completa_ingles_v3.md` es una referencia adicional de contenido teórico.
-- Este documento es la especificación de implementación.
+- contener la Guía y la Práctica completas;
+- abrir directamente mediante `file://`;
+- no necesitar red, servidor ni recursos externos;
+- incluir CSS, JavaScript, fuentes y contenido una sola vez;
+- ofrecer una navegación principal **Guía / Práctica**;
+- conservar las pestañas internas de la guía y de las cinco lecturas;
+- admitir teclado, tema claro/oscuro, persistencia y hashes profundos;
+- mantener los controles de mostrar IPA y estrés solo donde correspondan;
+- ser el único HTML de producto generado y distribuido.
 
-### Regla de seguridad para Luna
+Los actuales `dist/guia.html` y `dist/practica.html` son referencias transitorias. Se conservarán
+durante la comparación, pero al terminar dejarán de generarse y se retirarán de `dist/`.
 
-Luna no debe borrar, renombrar ni sobrescribir los tres archivos de contenido actuales durante las primeras fases.
+## 2. Punto de partida
 
-Primero debe generar los nuevos archivos dentro de `dist/`, comparar los resultados y ejecutar las pruebas. Los archivos actuales solo podrán moverse a `legacy/` al finalizar la migración y después de confirmar que no se perdió contenido.
+Ya existen y no deben reimplementarse desde cero:
 
-Si la guía Markdown y la guía HTML contienen información fonética contradictoria, Luna no debe decidir silenciosamente cuál es correcta. Debe registrarlo en `MIGRATION_NOTES.md`, conservar provisionalmente el valor de la versión auditada y solicitar revisión humana.
+- fuentes editables en `content/guide/` y `content/readings/`;
+- parser de `.phon.md`;
+- modelos, diagnósticos y validaciones;
+- registro de fenómenos en `schema/phenomena.yml`;
+- renderizado de guía y práctica;
+- CSS, JavaScript y fuentes offline;
+- pruebas automáticas y comprobación de paridad de la migración original;
+- documentos HTML autónomos separados como referencia visual;
+- documentación de discrepancias en `MIGRATION_NOTES.md`;
+- generación de paquetes para revisión externa mediante `make ai-review`.
 
----
+La implementación se hizo mediante refactorizaciones acotadas y pruebas de paridad para separar los
+cambios fonéticos de los del shell HTML.
 
-## 3. Decisiones de arquitectura
+## 3. Línea base confirmada antes de la auditoría de las cinco prácticas
 
-### 3.1 Fuentes y resultados separados
+### 3.1 Cobertura explícita actual
 
-Los archivos editables estarán en `content/` y `src/`.
+El conteo siguiente se refiere a **marcas explícitas en las fuentes antes de esta implementación**, no
+a todos los contextos donde una realización podría ocurrir. El resultado actualizado se conserva en
+`MIGRATION_NOTES.md` y puede regenerarse con `make audit`:
 
-Los archivos generados estarán exclusivamente en `dist/`.
+| Fenómeno | Daily Life | Science | Travel | Story | Dialogue | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Flap T/D | 2 | 0 | 2 | 0 | 4 | **8** |
+| Glotalización | 0 | 0 | 0 | 1 | 0 | **1** |
+| Asimilación | 0 | 0 | 0 | 0 | 3 | **3** |
+| Elisión | 0 | 0 | 0 | 0 | 0 | **0** |
+| Yod omitida | 1 | 2 | 1 | 0 | 0 | **4** |
+| Combinación consonántica | 0 | 0 | 0 | 0 | 0 | **0** |
+| Linking | 21 | 17 | 12 | 13 | 11 | **74 límites** |
 
-Nada dentro de `dist/` se editará manualmente.
+Conclusiones:
 
-### 3.2 Renderizado durante la compilación
+- flap, yod-dropping y linking tienen ejemplos reales suficientes;
+- la asimilación existe, pero está concentrada en Dialogue;
+- la glotalización aparece una sola vez;
+- elisión y combinación consonántica figuran en la leyenda, pero no se practican explícitamente;
+- la leyenda promete una cobertura didáctica mayor que la que ofrecen las lecturas.
 
-El contenido fonético se convertirá a HTML mediante Python durante el build.
+### 3.2 Problemas semánticos confirmados
 
-El navegador no analizará Markdown ni la sintaxis fonética. El JavaScript del navegador solo manejará:
+#### Leyenda de elisión incorrecta
 
-- pestañas;
-- tema claro/oscuro;
-- mostrar u ocultar IPA;
-- mostrar u ocultar estrés;
-- navegación por hash;
-- persistencia de preferencias;
-- accesibilidad por teclado.
-
-Esto elimina la necesidad de:
+La plantilla muestra `tʃ` para elisión porque comparte una rama por defecto con asimilación. `tʃ`
+puede ser resultado de coalescencia, pero no representa una eliminación. La muestra debe comunicar
+ausencia, por ejemplo:
 
 ```text
-textos.compilados.js
-window.PHONETIC_TEXTS
-fetch()
+t̶ → ∅
 ```
 
-### 3.3 Salida autónoma
+#### Combinación no disponible como foco
 
-El build insertará en cada HTML final:
+`combination` existe como marca visual, pero no figura entre los valores de `focus`. Además, el
+modelo actual la trata como propiedad de un segmento aunque la guía la describe principalmente
+como relación entre consonantes de palabras adyacentes.
 
-- CSS;
-- JavaScript;
-- contenido ya renderizado;
-- fuentes locales, cuando estén disponibles.
+#### Glotalización implícita y ambigua
 
-Por tanto, `guia.html` y `practica.html` podrán abrirse directamente con `file://` y copiarse individualmente a otro dispositivo.
+La fuente actual de *out* guarda `[glottal:t]` y el renderizador añade `ʔ`. La información esencial
+no está escrita de forma explícita en el IPA y no distingue:
 
-### 3.4 Una sola implementación compartida
+- sustitución glotal: `/t/ → [ʔ]`;
+- refuerzo glotal: `/t/ → [ʔt]`.
 
-El tema, las pestañas, las variables visuales y las clases fonéticas se definirán una sola vez en `src/` y se insertarán en ambos documentos durante el build.
+El renderizador no debe inventar ni recolocar símbolos fonéticos. La realización completa deberá
+estar presente en la fuente.
 
-### 3.5 Nombres estables
+#### Yod-dropping poco claro en la leyenda
 
-Los nombres finales no llevarán números de versión:
+La muestra actual usa `n`, aunque el fenómeno consiste en la ausencia de `/j/`. La leyenda debe
+mostrar la yod omitida, por ejemplo `j̶`, sin depender de un superíndice generado decorativamente.
 
-```text
-guia.html
-practica.html
-```
+#### Combinación y linking no son lo mismo
 
-Las versiones se controlarán mediante Git y `CHANGELOG.md`, no mediante nombres como `_v4_auditada`.
+`~` modela correctamente un límite enlazado. Una combinación de consonantes entre dos palabras
+también pertenece al límite, pero necesita un fenómeno propio: ambas consonantes se conservan. No
+se debe forzar esta relación dentro de uno de los dos tokens.
 
----
+## 4. Política de auditoría fonética
 
-## 4. Estructura objetivo
+Antes de modificar una transcripción, cada hallazgo debe clasificarse en una de estas categorías:
 
-```text
-english/
-├── README.md
-├── CHANGELOG.md
-├── MIGRATION_NOTES.md
-├── pyproject.toml
-│
-├── content/
-│   ├── guide/
-│   │   ├── 01-phonics.md
-│   │   ├── 02-habla-americana.md
-│   │   ├── 03-entonacion.md
-│   │   ├── 04-ejemplos.md
-│   │   └── 05-referencia-ipa.md
-│   │
-│   └── readings/
-│       ├── daily-life.phon.md
-│       ├── science.phon.md
-│       ├── travel.phon.md
-│       ├── story.phon.md
-│       └── dialogue.phon.md
-│
-├── schema/
-│   ├── phenomena.yml
-│   └── reading.schema.json
-│
-├── src/
-│   ├── templates/
-│   │   ├── base.html.j2
-│   │   ├── guia.html.j2
-│   │   └── practica.html.j2
-│   │
-│   ├── styles/
-│   │   ├── tokens.css
-│   │   ├── phonetics.css
-│   │   ├── common.css
-│   │   ├── guide.css
-│   │   └── practice.css
-│   │
-│   ├── scripts/
-│   │   ├── common.js
-│   │   └── practice.js
-│   │
-│   └── fonts/
-│       ├── SourceSerif4-Latin.woff2
-│       ├── SourceSerif4-LatinExt.woff2
-│       ├── SourceCodePro-Latin.woff2
-│       ├── SourceCodePro-LatinExt.woff2
-│       ├── SourceSerif4-OFL.txt
-│       └── SourceCodePro-OFL.txt
-│
-├── tools/
-│   ├── __init__.py
-│   ├── build.py
-│   ├── guide_parser.py
-│   ├── phon_parser.py
-│   ├── models.py
-│   ├── renderer.py
-│   ├── validator.py
-│   └── diagnostics.py
-│
-├── tests/
-│   ├── fixtures/
-│   │   ├── valid/
-│   │   └── invalid/
-│   ├── snapshots/
-│   ├── test_guide_parser.py
-│   ├── test_phon_parser.py
-│   ├── test_renderer.py
-│   ├── test_validator.py
-│   ├── test_build.py
-│   └── test_legacy_parity.py
-│
-├── dist/
-│   ├── guia.html
-│   └── practica.html
-│
-└── legacy/
-    └── se usará únicamente al terminar la migración
-```
+### 4.1 Realización ya escrita, marca ausente
 
-### Responsabilidad de cada carpeta
-
-| Carpeta | Responsabilidad |
-|---|---|
-| `content/` | Contenido humano editable. |
-| `schema/` | Vocabulario de fenómenos y reglas estructurales. |
-| `src/templates/` | Estructura HTML sin contenido específico. |
-| `src/styles/` | Estilos compartidos y específicos. |
-| `src/scripts/` | Interacción del navegador. |
-| `src/fonts/` | Tipografías para salida offline. |
-| `tools/` | Parser, validación, renderizado y build. |
-| `tests/` | Pruebas automáticas y casos inválidos. |
-| `dist/` | Resultado generado; nunca se edita a mano. |
-| `legacy/` | Archivos originales después de completar la migración. |
-
----
-
-## 5. Flujo completo
-
-```text
-content/guide/*.md
-          │
-          ├──► guide_parser.py ──► HTML de la guía
-          │
-content/readings/*.phon.md
-          │
-          └──► phon_parser.py ──► modelo interno
-                                      │
-                                      ▼
-                                validator.py
-                                      │
-                                      ▼
-                                 renderer.py
-                                      │
-                    templates + CSS + JS + fuentes
-                                      │
-                                      ▼
-                                  build.py
-                                      │
-                         ┌────────────┴────────────┐
-                         ▼                         ▼
-                 dist/guia.html          dist/practica.html
-```
-
-El orden obligatorio del build es:
-
-1. descubrir archivos fuente;
-2. leerlos como UTF-8;
-3. normalizar Unicode a NFC;
-4. analizar metadatos;
-5. analizar contenido;
-6. construir el modelo interno;
-7. validar todos los archivos;
-8. detenerse si existe al menos un error;
-9. renderizar en memoria;
-10. generar los HTML en archivos temporales;
-11. verificar la estructura básica de los HTML;
-12. reemplazar los archivos de `dist/` de forma atómica.
-
-Un build con errores no debe dejar resultados parciales.
-
----
-
-## 6. Fuente de la guía
-
-La guía se dividirá por secciones dentro de `content/guide/`.
-
-Se usará Markdown normal para:
-
-- títulos;
-- párrafos;
-- listas;
-- tablas;
-- citas;
-- énfasis.
-
-Se permitirá HTML inline exclusivamente para marcado fonético semántico, por ejemplo:
-
-```md
-c<span class="ph-short">a</span>t <span class="ipa">/kæt/</span>
-```
-
-El validador de la guía solo permitirá las etiquetas:
-
-```text
-span
-strong
-em
-code
-br
-```
-
-Y solo permitirá clases incluidas en `schema/phenomena.yml` o en esta lista estructural:
-
-```text
-lex
-ipa
-pair
-vs
-```
-
-No se permitirán en el contenido:
-
-- `<script>`;
-- `<style>`;
-- manejadores como `onclick`;
-- URL `javascript:`;
-- iframes;
-- estilos inline nuevos.
-
-Los estilos inline existentes se convertirán a clases durante la migración.
-
-### Fuente de verdad después de la migración
-
-Una vez que la guía generada tenga paridad con la actual:
-
-```text
-content/guide/*.md
-```
-
-será la única fuente editable de la teoría. La guía HTML anterior quedará solo como archivo histórico.
-
----
-
-## 7. Formato de las lecturas `.phon.md`
-
-Los archivos de práctica usarán:
-
-1. front matter YAML para metadatos;
-2. bloques fonéticos para párrafos y turnos;
-3. tokens compactos para texto escrito e IPA.
-
-La extensión será `.phon.md` para dejar claro que no es Markdown convencional.
-
-### 7.1 Metadatos
+El IPA ya contiene el resultado del proceso. Solo falta representarlo semánticamente.
 
 Ejemplo:
 
+```text
+her{ər}
+```
+
+La pérdida de `/h/` ya ocurrió. La corrección puede marcar la letra omitida sin cambiar el IPA:
+
+```text
+[elision:h]er{[weak-form:ər]}
+```
+
+Estos casos se pueden corregir después de comprobar que la guía define el proceso de la misma forma.
+
+### 4.2 Variante natural seleccionada
+
+El contexto permite una realización común, pero la fuente todavía usa una pronunciación cuidadosa.
+Cambiarla altera el contenido fonético y requiere decisión humana documentada.
+
+Ejemplos posibles:
+
+- `night in` y `light in` con flap entre palabras;
+- `ten minutes` con asimilación `/n/ → [m]`;
+- `last summer` y `best barbecue` con elisión de `/t/`;
+- `want me`, `that practicing` o `at the` con alguna forma de glotalización.
+
+No se aplicarán estas variantes automáticamente ni a todas las apariciones del mismo contexto.
+
+### 4.3 Oportunidad fonética no seleccionada
+
+El entorno permite un proceso, pero la lectura conservará la realización cuidadosa. Se registra como
+oportunidad y no se marca como fenómeno realizado.
+
+### 4.4 Regla para formas débiles
+
+Una forma débil puede incluir elisión y ambas etiquetas pueden ser correctas, pero la interfaz no
+debe saturar cada palabra funcional con todas las explicaciones posibles.
+
+- `her{ər}`: el `/h/` está ausente; se marcará elisión cuando sea un objetivo didáctico.
+- `and{ən}`: seguirá siendo `weak-form` por defecto; la elisión de `/d/` se añadirá solo en ejemplos
+  seleccionados para practicar elisión.
+- Las marcas múltiples deben indicar fenómenos realmente presentes, no posibilidades abstractas.
+
+### 4.5 Trazabilidad obligatoria
+
+Toda modificación fonética intencional se registrará en un manifiesto nuevo:
+
+```text
+audit/approved_changes.yml
+```
+
+Cada entrada contendrá:
+
 ```yaml
----
-schemaVersion: 1
-id: daily-life
-order: 10
-kind: reading
-navTitle: Daily Life
-title: A Morning Routine
-subtitle: Una rutina matutina
-level:
-  min: A2
-  max: B1
-topic:
-  id: daily-routine
-  label: Rutina diaria
-focus:
-  - schwa
-  - flap
-  - weak-form
-instructions: >-
-  Practica las palabras funcionales reducidas, el flap y las sílabas átonas.
----
+- reading: story
+  block: 4
+  text: night in
+  before: naɪt ɪn
+  after: naɪɾ ɪn
+  phenomenon: flap
+  category: selected-variant
+  rationale: /t/ tras sílaba tónica y antes de vocal átona a través del límite
+  status: approved
 ```
 
-Para un diálogo:
+Estados permitidos:
+
+```text
+proposed
+approved
+rejected
+```
+
+Las pruebas de paridad no deben aceptar diferencias no incluidas en este manifiesto.
+
+## 5. Modelo semántico objetivo
+
+### 5.1 Registro único de fenómenos
+
+`schema/phenomena.yml` seguirá siendo la fuente canónica, pero cada fenómeno declarará su alcance:
 
 ```yaml
-kind: dialogue
+phenomena:
+  flap:
+    scopes: [orthography, ipa]
+    cssClass: sp-flap
+    focusLabel: Flap T/D
+    legend:
+      text: ɾ
+      explanation: /t/ o /d/ realizado como flap
+
+  combination:
+    scopes: [boundary]
+    cssClass: sp-comb
+    focusLabel: Combinación consonántica
+    legend:
+      text: kt
+      explanation: consonantes distintas conservadas en el límite
 ```
 
-### 7.2 Valores normalizados
+El registro debe controlar:
 
-`id` debe usar únicamente:
+- clave estable;
+- etiqueta didáctica;
+- alcance permitido: ortografía, IPA, límite o frase;
+- clase CSS;
+- muestra de leyenda explícita;
+- explicación accesible;
+- mínimos de cobertura, cuando proceda.
+
+La leyenda se generará desde esos datos. No tendrá condicionales que asignen símbolos por defecto.
+
+### 5.2 Segmento, límite y frase
+
+Los fenómenos deben almacenarse donde ocurren:
+
+| Alcance | Ejemplos |
+|---|---|
+| Ortografía | letra elidida, letra asociada a flap o yod omitida |
+| IPA | `[ɾ]`, `[ʔ]`, `[ʔt]`, `[tʃ]`, `[dʒ]`, cluster interno `/kt/` |
+| Límite | linking, combinación consonántica, asimilación entre palabras |
+| Frase | entonación y núcleo tonal |
+
+`combination` pasará a ser un fenómeno de límite. Si se desea enseñar un grupo dentro de una sola
+palabra, se añadirá una clave distinta, `cluster`, para no mezclar ambos conceptos.
+
+### 5.3 Sintaxis de límites
+
+Se mantendrá `~` como forma corta de linking:
 
 ```text
-a-z
-0-9
--
+wakes{weɪks}~up{ʌp}
 ```
 
-Los niveles permitidos son:
+Se añadirá una anotación opcional al límite:
 
 ```text
-A1
-A2
-B1
-B2
-C1
-C2
+walked{wɔːkt}~[combination]down{daʊn}
+ten{tɛm}~[assimilation]minutes{ˈmɪnɪts}
 ```
 
-`focus` contiene identificadores definidos en `schema/phenomena.yml`, nunca etiquetas libres separadas por comas.
-
-### 7.3 Bloques
-
-Cada párrafo o turno visible se representa con un bloque:
+El modelo interno sustituirá `boundary_after: str` por una estructura equivalente a:
 
 ```text
-::: block
-@phrase tone=fall
-Every{ˈɛvri} morning{ˈmɔːrnɪŋ}.
-:::
-```
-
-Un turno de diálogo añade el hablante:
-
-```text
-::: block speaker="ALEX"
-@phrase tone=rise
-Hey{heɪ}, did{dɪdʒ} you{ə} order{ˈɔːrdər} already{ɔːlˈrɛɾi}?
-@note did you → dɪdʒə por asimilación.
-:::
+Boundary
+  connected: bool
+  phenomena: list[str]
+  location: SourceLocation
 ```
 
 Reglas:
 
-- Un bloque genera un elemento `.rp`.
-- `speaker` es opcional salvo en lecturas de tipo `dialogue`.
-- Cada bloque debe contener al menos una `@phrase`.
-- Una frase termina cuando empieza otra `@phrase` o cuando termina el bloque.
-- `@note` añade una nota al bloque y no forma parte de la lectura fonética.
+- las claves del límite deben existir y permitir alcance `boundary`;
+- no se puede marcar `combination` si falta un token a cualquiera de los lados;
+- la transcripción debe conservar explícitamente los sonidos que la combinación afirma conservar;
+- la asimilación del límite debe coincidir con el IPA resultante escrito en los tokens;
+- un límite puede tener más de un fenómeno solo si no son contradictorios;
+- la puntuación o una pausa bloquean marcas de continuidad incompatibles.
 
-### 7.4 Entonación
+### 5.4 Elisión explícita
 
-Los tonos permitidos son:
+La ausencia no se representará con un carácter inventado por CSS. Se marcará la grafía o el segmento
+de referencia que no se realiza, mientras el IPA mostrará el resultado real:
 
 ```text
-none
-fall
-rise
-fall-rise
-level
-high-rise
+[elision:h]er{[weak-form:ər]}
+las[elision:t]{læs} summer{ˈsʌmər}
 ```
 
-Ejemplo:
+La leyenda mostrará texto real y accesible:
 
 ```text
-@phrase tone=fall
+t̶ → ∅  Elisión
+```
+
+### 5.5 Glotalización explícita
+
+Se separarán dos marcas:
+
+```text
+glottal-replacement
+glottal-reinforcement
+```
+
+Ejemplos de forma, sujetos a revisión fonética antes de usarse en contenido:
+
+```text
+what{wʌ[glottal-replacement:ʔ]}
+out{aʊ[glottal-reinforcement:ʔt]}
+```
+
+El renderizador dejará de añadir `ʔ`. Solo estilizará símbolos existentes en la fuente.
+
+El `focus` visible puede agrupar ambas marcas bajo `glottalization`, pero los datos conservarán el
+subtipo exacto.
+
+## 6. Auditoría concreta por lectura
+
+### 6.1 Daily Life
+
+Cambios de marca con realización ya presente:
+
+- *off her*: marcar la `/h/` elidida de *her*;
+- *stretches her arms*: marcar la `/h/` elidida;
+- *is her favorite*: marcar la `/h/` elidida.
+
+Decisiones que requieren aprobación:
+
+- evaluar *ten minutes* como ejemplo de asimilación `/n/ → [m]`;
+- decidir si una aparición de *and* `/ən/` se usará también como ejemplo de elisión de `/d/`;
+- actualizar `focus` e instrucciones solo si el fenómeno queda explícito en la lectura.
+
+### 6.2 Science
+
+No se cambiará una pronunciación solo para equilibrar estadísticas.
+
+Decisiones que requieren aprobación:
+
+- *that practicing* puede admitir glotalización de `/t/`, pero hoy es una oportunidad, no una
+  realización escrita;
+- las apariciones de *and* `/ən/` seguirán como formas débiles salvo que se seleccione una para
+  enseñar elisión;
+- la lectura puede conservar su foco actual si ninguna variante adicional se aprueba.
+
+### 6.3 Travel
+
+Decisiones que requieren aprobación:
+
+- *last summer*: candidato claro para elisión de `/t/` en cluster ante consonante;
+- *best barbecue*: segundo candidato de elisión de `/t/`;
+- *walked* `/wɔːkt/`: candidato para `cluster` interno `/kt/`;
+- *walked down*, *drive from* y *York to*: candidatos para `combination` en el límite si ambas
+  consonantes se conservan en la realización elegida.
+
+No se marcará una combinación solo porque dos consonantes estén escritas: debe corresponder al IPA
+y a una lectura continua aprobada.
+
+### 6.4 Story
+
+Cambios de marca con realización ya presente:
+
+- *tell her*: marcar la `/h/` elidida de *her*.
+
+Decisiones que requieren aprobación:
+
+- *night in* y *light in*: candidatos a flap entre palabras; si se seleccionan, reemplazar `/t/`
+  por `[ɾ]` explícito y conservar la relación de linking;
+- *looked* `/lʊkt/`: candidato para `cluster` interno `/kt/`;
+- *out the window*: revisar el único caso glotal actual y decidir entre `[ʔ]` y `[ʔt]`; eliminar
+  la inserción automática del renderizador y escribir la realización completa en la fuente.
+
+### 6.5 Dialogue
+
+Las tres asimilaciones existentes (*did you*, *D'you*, *don't you*) y los cuatro flaps se conservarán.
+
+Decisiones que requieren aprobación:
+
+- *want me*: candidato a glotalización, no obligación;
+- *coming to* y otros encuentros consonánticos: candidatos para combinación de límite;
+- no añadir procesos si vuelven ilegible una lectura de nivel A2–B1.
+
+## 7. Objetivos de cobertura
+
+Después de la auditoría, cada elemento de **Consonantes y procesos** debe corresponder a ejemplos
+localizables en Práctica.
+
+Objetivo inicial:
+
+| Fenómeno | Cobertura mínima |
+|---|---|
+| Flap T/D | conservar al menos 8 ejemplos |
+| Glotalización | al menos 2 ejemplos; si se aprueban variantes, uno de sustitución y uno de refuerzo |
+| Asimilación | al menos 3 ejemplos y, de ser fonéticamente aprobado, presencia en 2 lecturas |
+| Elisión | al menos 3 ejemplos explícitos en 2 lecturas |
+| Yod-dropping | conservar al menos 4 ejemplos |
+| Combinación de límite | al menos 3 ejemplos en 2 lecturas |
+| Cluster interno | al menos 2 ejemplos si se incorpora como fenómeno independiente |
+| Linking | sin mínimo adicional; ya está ampliamente representado |
+
+Los mínimos son criterios didácticos, no una instrucción para inventar pronunciaciones. Si una meta no
+puede cumplirse con realizaciones naturales y aprobadas, se documentará la excepción en vez de forzarla.
+
+## 8. Leyenda objetivo
+
+La leyenda de Consonantes y procesos se generará desde el registro y deberá comunicar como mínimo:
+
+```text
+ɾ          Flap T/D
+ʔ / ʔt     Glotalización: sustitución / refuerzo
+tʃ / dʒ    Asimilación o coalescencia
+t̶ → ∅      Elisión
+j̶          Yod omitida
+kt         Cluster consonántico
+C⌣C        Combinación en el límite
+⌣          Linking
+```
+
+Requisitos:
+
+- las muestras serán datos del esquema, no casos codificados en Jinja;
+- ningún fenómeno heredará el símbolo de otro por una rama por defecto;
+- la información esencial será texto real copiable y accesible;
+- color y tachado serán ayudas redundantes, no la única señal;
+- las etiquetas distinguirán cluster interno y combinación entre palabras;
+- las muestras deberán tener contraste suficiente en tema claro y oscuro.
+
+## 9. Aplicación HTML unificada
+
+### 9.1 Plantillas
+
+Estructura objetivo:
+
+```text
+src/templates/
+├── base.html.j2       # único doctype, html, head y body
+├── app.html.j2        # shell y navegación Guía / Práctica
+├── guia.html.j2       # fragmento, nunca documento completo
+└── practica.html.j2   # fragmento, nunca documento completo
+```
+
+`guia.html.j2` y `practica.html.j2` no podrán emitir:
+
+- `<!doctype>`;
+- `<html>`, `<head>` o `<body>`;
+- CSS, JavaScript o fuentes duplicadas.
+
+### 9.2 Navegación
+
+Habrá tres grupos independientes:
+
+1. navegación principal: Guía / Práctica;
+2. pestañas internas de la Guía;
+3. pestañas internas de Práctica.
+
+Todos los IDs tendrán prefijos globalmente únicos. Un hash profundo activará los dos niveles:
+
+```text
+#guide/phonics
+#guide/entonacion
+#practice/daily-life
+#practice/dialogue
+```
+
+Al abrir `#practice/dialogue`, la aplicación debe:
+
+1. activar la vista Práctica;
+2. activar Dialogue;
+3. actualizar `aria-selected`, `tabindex` y `hidden` correctamente;
+4. conservar navegación con flechas, Home y End dentro del grupo activo.
+
+### 9.3 Build y transición
+
+`tools/build.py` renderizará en memoria un solo documento y lo escribirá de forma atómica:
+
+```text
+dist/ipa.html
+```
+
+Durante el desarrollo:
+
+1. mantener los dos HTML actuales como referencias;
+2. generar también `ipa.html` sin borrar las referencias;
+3. comparar contenido e interacciones;
+4. aceptar la salida integrada;
+5. dejar de generar `guia.html` y `practica.html`;
+6. retirar esos dos artefactos de `dist/`;
+7. actualizar README, CHANGELOG y comandos visibles.
+
+## 10. Validación y auditoría automática
+
+Se añadirá `tools/audit_phonetics.py` para producir una tabla por lectura y fenómeno.
+
+Debe contar por separado:
+
+- marcas de ortografía;
+- marcas de IPA;
+- fenómenos de límite;
+- focos declarados;
+- lecturas que contienen cada fenómeno.
+
+Validaciones nuevas:
+
+1. toda clave usada existe en el registro;
+2. la clave permite el alcance donde se usa;
+3. todo `focus` existe, incluido `combination`, `cluster` y `glottalization` si se incorporan;
+4. un foco declarado sin ejemplos produce error o advertencia estricta;
+5. un fenómeno relevante presente pero no declarado en `focus` produce advertencia revisable;
+6. las muestras de leyenda existen y no están vacías;
+7. glotalización contiene `ʔ` explícito en la fuente;
+8. elisión marca un segmento de referencia y la realización no lo conserva accidentalmente;
+9. combinación de límite tiene tokens válidos a ambos lados;
+10. IDs y relaciones ARIA son únicos en el HTML integrado;
+11. el HTML final no contiene recursos externos ni enlaces a los HTML retirados;
+12. un build con error no reemplaza `dist/ipa.html`.
+
+La salida de auditoría esperada será similar a:
+
+```text
+Fenómeno       Daily  Science  Travel  Story  Dialogue  Total  Lecturas
+flap               2        0       2      2         4     10         4
+elision             3        0       2      1         0      6         3
 ...
 ```
 
-Por defecto, el tono se aplica al último token de la frase. Si se necesita otro alcance se puede indicar:
-
-```text
-@phrase tone=high-rise toneTarget=4
-```
-
-`toneTarget` usa un índice basado en 1 dentro de la frase. Debe emplearse únicamente cuando el objetivo no sea el último token.
-
-El núcleo tonal puede marcarse dentro del IPA:
-
-```text
-whole{[stress+nucleus:ˈhoʊl]}
-```
-
-### 7.5 Tokens
-
-La forma general de un token es:
-
-```text
-ORTOGRAFÍA{IPA}
-```
-
-Ejemplo simple:
-
-```text
-cat{kæt}
-```
-
-Con marcado:
-
-```text
-[stress:Ev]ery{[stress:ˈɛv][unstressed:ri]}
-```
-
-Con varias propiedades sobre el mismo segmento:
-
-```text
-learn{[stress+rhotic:lɜːrn]}
-```
-
-La parte anterior a `{}` genera la línea inglesa.
-
-La parte dentro de `{}` genera la línea IPA.
-
-### 7.6 Puntuación
-
-La puntuación se escribe una sola vez, después de `}`:
-
-```text
-morning{ˈmɔːrnɪŋ},
-hello{həˈloʊ}!
-question{ˈkwɛstʃən}?
-```
-
-El renderizador la colocará en ambas líneas visuales.
-
-No se debe escribir así:
-
-```text
-morning,{ˈmɔːrnɪŋ,}
-```
-
-Puntuación reconocida:
-
-```text
-.
-,
-:
-;
-?
-!
-…
-—
-```
-
-Las comillas de apertura y cierre también deben conservarse, pero se almacenarán internamente como `punctuationBefore` y `punctuationAfter`.
-
-### 7.7 Linking
-
-El linking se expresa como una relación entre palabras mediante `~`:
-
-```text
-wakes{weɪks}~up{ʌp}
-turn{tɜːrn}~it{ɪt}~off{ɔːf}
-```
-
-El compilador generará el símbolo `⌣` en el límite correspondiente.
-
-No se escribirá `[link:⌣]` dentro del IPA porque el linking no pertenece exclusivamente a una de las dos palabras.
-
-### 7.8 Pausas y varias frases dentro de un bloque
-
-Para una segunda frase con pausa breve:
-
-```text
-::: block
-@phrase tone=fall
-Breakfast{ˈbrɛkfəst} is{ɪz} ready{ˈrɛdi}.
-@phrase tone=fall pauseBefore=short
-She{ʃi} makes{meɪks} coffee{ˈkɔːfi}.
-:::
-```
-
-Valores permitidos para `pauseBefore`:
-
-```text
-none
-short
-medium
-```
-
-### 7.9 Caracteres reservados
-
-Dentro de texto o IPA, estos caracteres se escapan con `\` cuando deban mostrarse literalmente:
-
-```text
-\{
-\}
-\[
-\]
-\:
-\+
-\~
-\\
-```
-
-El parser debe informar línea y columna cuando encuentre un escape inválido.
-
-### 7.10 HTML en lecturas
-
-No se permitirá HTML dentro de `content/readings/*.phon.md`.
-
-Todo elemento visual deberá expresarse mediante el formato fonético o metadatos. Esto permite escapar el contenido de forma segura.
-
----
-
-## 8. Registro de fenómenos
-
-`schema/phenomena.yml` será la única lista de marcas válidas.
-
-Estructura inicial:
-
-```yaml
-marks:
-  stress:
-    cssClass: sp-stress
-    targets: [orthography, ipa]
-    label: Sílaba tónica
-
-  unstressed:
-    cssClass: sp-weak
-    targets: [ipa]
-    label: Segmento átono
-
-  weak-form:
-    cssClass: sp-weak
-    targets: [ipa]
-    label: Forma débil
-
-  schwa:
-    cssClass: sp-weak
-    targets: [ipa]
-    label: Schwa
-
-  tense:
-    cssClass: sp-tense
-    targets: [ipa]
-    label: Vocal tensa
-
-  lax:
-    cssClass: sp-lax
-    targets: [ipa]
-    label: Vocal relajada
-
-  rhotic:
-    cssClass: sp-rhotic
-    targets: [orthography, ipa]
-    label: Vocal rótica o R americana
-
-  yod-drop:
-    cssClass: sp-yod
-    targets: [ipa]
-    label: Yod omitida
-
-  flap:
-    cssClass: sp-flap
-    targets: [ipa]
-    label: Flap T/D
-
-  glottal:
-    cssClass: sp-glot
-    targets: [ipa]
-    label: Glottal stop
-
-  elision:
-    cssClass: sp-elision
-    targets: [orthography, ipa]
-    label: Elisión
-
-  assimilation:
-    cssClass: sp-assim
-    targets: [ipa]
-    label: Asimilación
-
-  combination:
-    cssClass: sp-comb
-    targets: [ipa]
-    label: Combinación consonántica
-
-  nucleus:
-    cssClass: int-nucleus
-    targets: [ipa]
-    label: Núcleo tonal
-
-tones:
-  none:
-    cssClass: null
-  fall:
-    cssClass: int-fall
-  rise:
-    cssClass: int-rise
-  fall-rise:
-    cssClass: int-fr
-  level:
-    cssClass: int-lvl
-  high-rise:
-    cssClass: int-hr
-```
-
-También incluirá las marcas utilizadas por la guía:
-
-```text
-ph-short
-ph-long
-ph-me
-ph-team
-ph-dip
-ph-bossy
-ph-hard
-ph-soft
-ph-silent
-ph-suffix
-```
-
-### Regla importante
-
-Los símbolos fonéticos deben existir como texto real en el contenido o ser insertados explícitamente por el renderizador.
-
-No se deben usar pseudoelementos CSS `::before` o `::after` para introducir información esencial como `ʔ` o `j`. Los pseudoelementos pueden utilizarse solo como decoración. Esto garantiza que copiar texto y usar lectores de pantalla no pierda información.
-
----
-
-## 9. Modelo interno
-
-El parser convertirá cada lectura a objetos tipados. Una representación equivalente sería:
-
-```json
-{
-  "metadata": {
-    "schemaVersion": 1,
-    "id": "daily-life",
-    "order": 10,
-    "kind": "reading",
-    "navTitle": "Daily Life",
-    "title": "A Morning Routine",
-    "subtitle": "Una rutina matutina",
-    "level": { "min": "A2", "max": "B1" },
-    "focus": ["schwa", "flap", "weak-form"]
-  },
-  "blocks": [
-    {
-      "speaker": null,
-      "notes": [],
-      "phrases": [
-        {
-          "tone": "fall",
-          "toneTarget": "last",
-          "pauseBefore": "none",
-          "tokens": [
-            {
-              "orthography": [
-                { "value": "Ev", "marks": ["stress"] },
-                { "value": "ery", "marks": [] }
-              ],
-              "ipa": [
-                { "value": "ˈɛv", "marks": ["stress"] },
-                { "value": "ri", "marks": ["unstressed"] }
-              ],
-              "punctuationBefore": "",
-              "punctuationAfter": "",
-              "boundaryAfter": "space"
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-Las clases de `tools/models.py` deben representar como mínimo:
-
-```text
-ReadingMetadata
-Reading
-Block
-Phrase
-Token
-Segment
-Diagnostic
-SourceLocation
-```
-
-Cada nodo analizado debe conservar su archivo, línea y columna para producir errores útiles.
-
----
-
-## 10. Renderizado de práctica
-
-El renderizador debe generar una estructura equivalente a:
-
-```html
-<section id="tab-daily-life" class="tab-panel" role="tabpanel">
-  <div class="reading-meta">...</div>
-  <div class="info-box">...</div>
-  <div class="reading-section">
-    <h2>A Morning Routine — Una rutina matutina</h2>
-    <div class="read-block">
-      <div class="rp">
-        <span class="wt">
-          <span class="el"><span class="sp-stress">Ev</span>ery</span>
-          <span class="fl"><span class="sp-stress">ˈɛv</span><span class="sp-weak">ri</span></span>
-        </span>
-      </div>
-    </div>
-  </div>
-</section>
-```
-
-Reglas de renderizado:
-
-1. Todo texto procedente de lecturas se escapa antes de insertarse.
-2. No se usa `innerHTML` con valores de contenido sin escapar.
-3. Las clases provienen de `phenomena.yml`, nunca directamente del archivo de lectura.
-4. La puntuación se renderiza en inglés e IPA a partir del mismo campo.
-5. El linking se genera desde `boundaryAfter: link`.
-6. El tono se aplica al token indicado por `toneTarget`.
-7. Las notas se renderizan fuera de `.wt`.
-8. Los hablantes se renderizan una vez por bloque.
-9. El orden de pestañas depende de `order`, no del orden del sistema de archivos.
-10. Cada pestaña y botón tendrá identificadores estables derivados de `id`.
-
----
-
-## 11. CSS
-
-### 11.1 Separación
-
-`tokens.css` contendrá:
-
-- variables de color;
-- radios;
-- espaciado base;
-- tema claro y oscuro.
-
-`phonetics.css` contendrá exclusivamente:
-
-- `.ph-*`;
-- `.sp-*`;
-- `.int-*`;
-- `.lex`;
-- `.ipa`;
-- estilos fonéticos compartidos.
-
-`common.css` contendrá:
-
-- reset;
-- tipografía general;
-- encabezado;
-- botones;
-- pestañas;
-- cajas compartidas;
-- accesibilidad;
-- preferencias de movimiento reducido.
-
-`guide.css` y `practice.css` contendrán únicamente estilos específicos.
-
-### 11.2 Temas
-
-Los colores semánticos deben tener contraste suficiente en ambos temas. Luna debe comprobar especialmente los colores actuales en fondo oscuro; no debe asumir que mantener exactamente el mismo color produce contraste accesible.
-
-### 11.3 Estado oculto
-
-Ocultar IPA debe preservar el espacio para evitar saltos de layout:
-
-```css
-body.hide-ipa .fl {
-  visibility: hidden;
-}
-```
-
-Al revelar por hover o foco:
-
-```css
-body.hide-ipa .wt:hover .fl,
-body.hide-ipa .wt:focus-within .fl {
-  visibility: visible;
-}
-```
-
-No depender solo de hover porque no existe de forma fiable en pantallas táctiles.
-
----
-
-## 12. JavaScript y accesibilidad
-
-No se usarán atributos inline como:
-
-```html
-onclick="..."
-onchange="..."
-```
-
-Los eventos se registrarán mediante `addEventListener`.
-
-### Pestañas
-
-La navegación deberá implementar:
-
-- `role="tablist"`;
-- `role="tab"`;
-- `role="tabpanel"`;
-- `aria-selected`;
-- `aria-controls`;
-- `tabindex` correcto;
-- teclas izquierda y derecha;
-- `Home` y `End`;
-- activación con Enter o Espacio;
-- actualización de `location.hash`;
-- apertura directa de una pestaña desde el hash.
-
-### Preferencias
-
-Se guardarán en `localStorage`:
-
-```text
-phonetics.theme
-phonetics.showIpa
-phonetics.showStress
-phonetics.activeGuideTab
-phonetics.activePracticeTab
-```
-
-El sistema debe seguir funcionando si `localStorage` no está disponible.
-
-### Tema
-
-Orden de preferencia:
-
-1. valor explícito guardado;
-2. `prefers-color-scheme`;
-3. tema claro.
-
-El botón de tema tendrá una etiqueta accesible y actualizará `aria-pressed`.
-
----
-
-## 13. Validaciones obligatorias
-
-### 13.1 Archivos y metadatos
-
-El compilador debe detectar:
-
-- YAML inválido;
-- campos requeridos ausentes;
-- campos desconocidos en modo estricto;
-- `schemaVersion` incompatible;
-- IDs inválidos o duplicados;
-- valores `order` duplicados;
-- niveles CEFR inválidos;
-- `level.min` superior a `level.max`;
-- `kind` distinto de `reading` o `dialogue`;
-- fenómenos de `focus` desconocidos.
-
-### 13.2 Sintaxis fonética
-
-Debe detectar:
-
-- `{` o `}` sin pareja;
-- `[` o `]` sin pareja;
-- etiqueta sin `:`;
-- segmento vacío;
-- marca desconocida;
-- marca usada en un destino no permitido;
-- IPA ausente;
-- palabra escrita ausente;
-- escape inválido;
-- HTML dentro de una lectura;
-- linking sin token a la izquierda o derecha;
-- bloque sin frase;
-- frase sin tokens;
-- `tone` inválido;
-- `toneTarget` fuera de rango;
-- `pauseBefore` inválido.
-
-### 13.3 Puntuación
-
-La puntuación no se compara entre dos copias porque solo existe una vez.
-
-Debe producir error si se encuentra puntuación terminal escrita dentro del IPA cuando debería estar después de `}`.
-
-### 13.4 Diálogos
-
-En una lectura `kind: dialogue`:
-
-- todo bloque debe declarar `speaker`;
-- el hablante no puede estar vacío;
-- se permite repetir hablantes en bloques diferentes.
-
-En una lectura normal, `speaker` genera una advertencia.
-
-### 13.5 Unicode
-
-Antes del análisis se normalizará a NFC.
-
-El validador debe advertir sobre:
-
-- caracteres de control;
-- espacios no separables inesperados;
-- comillas o guiones visualmente similares usados de forma inconsistente;
-- símbolos IPA no reconocidos, sin bloquear automáticamente extensiones legítimas.
-
-### 13.6 HTML generado
-
-Después del renderizado se comprobará como mínimo:
-
-- un solo `<!DOCTYPE html>`;
-- atributo `lang="es"`;
-- `<meta charset="UTF-8">`;
-- IDs únicos;
-- cada `aria-controls` apunta a un elemento existente;
-- exactamente una pestaña activa por grupo;
-- ningún enlace externo necesario para funcionar offline;
-- ausencia de `onclick` y `onchange` inline;
-- ausencia de `window.PHONETIC_TEXTS`.
-
----
-
-## 14. Diagnósticos
-
-Todo diagnóstico tendrá:
-
-```text
-severidad
-código
-archivo
-línea
-columna
-mensaje
-sugerencia opcional
-```
-
-Ejemplo:
-
-```text
-ERROR P104 content/readings/travel.phon.md:42:18
-Marca desconocida: "flopp".
-Sugerencia: usa "flap".
-```
-
-Otro ejemplo:
-
-```text
-ERROR P207 content/readings/daily-life.phon.md:31:7
-El token "Sarah" no tiene transcripción IPA.
-```
-
-Las severidades son:
-
-```text
-ERROR
-WARNING
-INFO
-```
-
-Con errores, el proceso termina con código distinto de cero y no actualiza `dist/`.
-
----
-
-## 15. Interfaz de línea de comandos
-
-Luna debe implementar estos comandos:
-
-```bash
-python3 -m tools.build
-python3 -m tools.build --check
-python3 -m tools.build --strict
-python3 -m tools.build --verbose
-```
-
-Comportamiento:
-
-- sin opciones: valida y genera `dist/`;
-- `--check`: valida y verifica que `dist/` esté actualizado, sin modificarlo;
-- `--strict`: convierte advertencias en errores;
-- `--verbose`: muestra cada archivo procesado y estadísticas.
-
-Salida exitosa esperada:
-
-```text
-✓ 5 lecturas válidas
-✓ 5 secciones de guía válidas
-✓ dist/guia.html
-✓ dist/practica.html
-
-Build completado: 0 errores, 0 advertencias.
-```
-
----
-
-## 16. Dependencias de Python
-
-Se creará `pyproject.toml` para Python 3.11 o superior.
-
-Dependencias permitidas:
-
-```text
-Jinja2
-Markdown
-PyYAML
-jsonschema
-```
-
-Dependencias de desarrollo:
-
-```text
-pytest
-```
-
-Jinja2 debe usar autoescape para plantillas HTML.
-
-No se añadirá una dependencia si la biblioteca estándar resuelve el problema de manera clara.
-
-Preparación local:
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[dev]'
-```
-
-Pruebas:
-
-```bash
-python -m pytest
-```
-
----
-
-## 17. Paso a paso de implementación para Luna
-
-Luna debe ejecutar las fases en el orden indicado. Cada fase tiene un criterio de terminación. No debe comenzar la migración masiva de contenido antes de que el parser y sus pruebas estén funcionando.
-
-### Fase 0 — Proteger el estado actual
-
-#### Tareas
-
-1. Confirmar que los cuatro archivos actuales se pueden leer como UTF-8.
-2. Calcular y registrar sus hashes SHA-256 en `MIGRATION_NOTES.md`.
-3. Crear la estructura de carpetas, excepto `legacy/` si aún no se moverá nada.
-4. Crear `.gitignore` con:
-
-```text
-.venv/
-__pycache__/
-.pytest_cache/
-*.pyc
-```
-
-5. Si el directorio aún no utiliza Git, inicializarlo y crear un commit de referencia antes de migrar, siempre que el entorno permita commits.
-6. No modificar los HTML auditados.
-
-#### Criterio de terminación
-
-- Los originales siguen intactos.
-- Sus hashes están documentados.
-- Existe la estructura base.
-
----
-
-### Fase 1 — Crear el proyecto Python
-
-#### Tareas
-
-1. Crear `pyproject.toml`.
-2. Crear el paquete `tools/`.
-3. Implementar una CLI mínima en `tools/build.py`.
-4. Crear `Diagnostic` y `SourceLocation` en `tools/models.py`.
-5. Implementar la presentación uniforme de errores en `tools/diagnostics.py`.
-6. Añadir una prueba que compruebe el código de salida con un error simulado.
-
-#### Criterio de terminación
-
-Estos comandos funcionan aunque todavía no generen HTML completo:
-
-```bash
-python3 -m tools.build --help
-python -m pytest
-```
-
----
-
-### Fase 2 — Extraer el sistema visual compartido
-
-#### Tareas
-
-1. Tomar como base el bloque semántico más completo de la guía auditada.
-2. Crear `tokens.css`, `phonetics.css` y `common.css`.
-3. Mover estilos exclusivos a `guide.css` y `practice.css`.
-4. Eliminar duplicaciones entre archivos fuente.
-5. Mantener inicialmente los nombres de clases actuales para evitar cambios visuales.
-6. Sustituir gradualmente los símbolos esenciales generados con CSS por texto real.
-7. Crear `schema/phenomena.yml` y comprobar que cada marca referencia una clase existente.
-8. Añadir estilos de foco visible y `prefers-reduced-motion`.
-
-#### Criterio de terminación
-
-- Las clases compartidas solo están definidas una vez en `src/styles/`.
-- Todas las marcas del registro tienen una clase válida.
-- No se ha cambiado todavía el contenido fonético.
-
----
-
-### Fase 3 — Crear plantillas y JavaScript común
-
-#### Tareas
-
-1. Crear `base.html.j2` con cabecera, metadatos, estilos y scripts incrustables.
-2. Crear `guia.html.j2` y `practica.html.j2` extendiendo o incluyendo la base.
-3. Implementar pestañas accesibles en `common.js`.
-4. Implementar tema y persistencia.
-5. Implementar en `practice.js` los controles de IPA y estrés.
-6. Eliminar la necesidad de manejadores inline.
-7. Crear una página de prueba mínima con dos pestañas.
-
-#### Criterio de terminación
-
-- Las pestañas funcionan con ratón y teclado.
-- El hash abre la pestaña correcta.
-- El tema persiste al recargar.
-- No existe `onclick` ni `onchange` en el HTML de prueba.
-
----
-
-### Fase 4 — Implementar el parser fonético
-
-#### Tareas
-
-1. Implementar lectura de front matter YAML.
-2. Implementar análisis de bloques `::: block`.
-3. Implementar directivas `@phrase` y `@note`.
-4. Implementar tokens `ORTOGRAFÍA{IPA}`.
-5. Implementar segmentos `[marca:texto]` y `[marca1+marca2:texto]`.
-6. Implementar escapes.
-7. Implementar puntuación única.
-8. Implementar linking mediante `~`.
-9. Construir los objetos de `models.py` con posiciones de origen.
-10. No renderizar HTML desde el parser.
-
-#### Pruebas mínimas
-
-Crear pruebas para:
-
-- palabra simple;
-- palabra con estrés en inglés e IPA;
-- múltiples marcas;
-- contracción con apóstrofo;
-- puntuación;
-- linking;
-- diálogo;
-- dos frases en un bloque;
-- todos los escapes;
-- delimitadores incompletos;
-- etiqueta desconocida;
-- token sin IPA.
-
-#### Criterio de terminación
-
-Todas las pruebas del parser pasan y cada error incluye archivo, línea y columna.
-
----
-
-### Fase 5 — Implementar validación
-
-#### Tareas
-
-1. Crear `reading.schema.json` para metadatos.
-2. Implementar validaciones cruzadas no expresables en JSON Schema.
-3. Validar IDs y orden entre todos los archivos.
-4. Validar marcas contra `phenomena.yml`.
-5. Validar destino de marcas.
-6. Validar tonos, pausas y `toneTarget`.
-7. Añadir fixtures inválidos, uno por clase de error.
-8. Asegurar que un error impide escribir en `dist/`.
-
-#### Criterio de terminación
-
-- Cada validación obligatoria de la sección 13 tiene al menos una prueba.
-- `--strict` convierte advertencias en errores.
-
----
-
-### Fase 6 — Implementar el renderizador de práctica
-
-#### Tareas
-
-1. Renderizar segmentos con clases tomadas del registro.
-2. Renderizar `.wt`, `.el`, `.fl`, `.rp` y `.read-block`.
-3. Renderizar puntuación en las dos líneas.
-4. Renderizar linking desde el límite entre tokens.
-5. Renderizar tonos y núcleo tonal.
-6. Renderizar pausas, hablantes y notas.
-7. Renderizar metadatos e instrucciones.
-8. Ordenar lecturas por `order`.
-9. Generar botones y paneles accesibles.
-10. Crear snapshots de fragmentos representativos.
-
-#### Criterio de terminación
-
-Una lectura pequeña puede compilarse a HTML equivalente a la estructura actual sin JavaScript de renderizado.
-
----
-
-### Fase 7 — Migrar las cinco lecturas
-
-Migrar en este orden:
-
-1. `daily-life.phon.md`;
-2. `science.phon.md`;
-3. `travel.phon.md`;
-4. `story.phon.md`;
-5. `dialogue.phon.md`.
-
-#### Procedimiento por lectura
-
-1. Copiar metadatos desde el HTML auditado.
-2. Crear los bloques y frases.
-3. Transferir palabra por palabra la ortografía y el IPA.
-4. Transferir todas las marcas semánticas.
-5. Convertir `[link:⌣]` visual a límites `~`.
-6. Mover la puntuación fuera del IPA.
-7. Convertir entonación anidada a atributos de frase.
-8. Convertir hablantes y notas a sus campos estructurados.
-9. Ejecutar validación.
-10. Comparar el texto visible, IPA y clases con el original.
-11. Registrar cualquier corrección fonética propuesta en `MIGRATION_NOTES.md`; no corregirla silenciosamente durante la migración.
-
-#### Comprobación obligatoria
-
-Para cada lectura se debe comparar automáticamente:
-
-- secuencia de palabras visibles;
-- secuencia IPA visible;
-- puntuación;
-- número de bloques;
-- hablantes;
-- fenómenos marcados;
-- tonos.
-
-#### Criterio de terminación
-
-Las cinco lecturas aparecen en la práctica generada y no se perdió ninguna palabra, nota o marca existente.
-
----
-
-### Fase 8 — Migrar la guía
-
-#### Tareas
-
-1. Comparar `guia_completa_ingles_v3.md` con la guía HTML auditada.
-2. Crear una tabla de diferencias en `MIGRATION_NOTES.md`.
-3. Dividir el contenido en los cinco archivos de `content/guide/`.
-4. Conservar tablas, ejemplos y notas.
-5. Mantener el marcado semántico mediante HTML inline permitido.
-6. Convertir estilos inline en clases.
-7. Crear el parser/validador de guía.
-8. Renderizar la guía con la plantilla compartida.
-9. Confirmar que todas las secciones y pestañas actuales están presentes.
-
-#### Regla para discrepancias
-
-- Conservar provisionalmente el contenido de la versión auditada.
-- Documentar la alternativa del Markdown.
-- No mezclar transcripciones distintas sin dejar registro.
-
-#### Criterio de terminación
-
-`dist/guia.html` contiene toda la teoría, ejemplos y tablas necesarias y ya no depende de editar una página HTML completa.
-
----
-
-### Fase 9 — Build autónomo y fuentes offline
-
-#### Tareas
-
-1. Implementar inserción de CSS y JavaScript dentro de cada HTML final.
-2. Añadir fuentes WOFF2 locales y sus licencias.
-3. Incrustar las fuentes como data URI durante el build autónomo.
-4. Mantener fallbacks seguros:
-
-```css
-font-family: "Source Serif 4", Georgia, serif;
-font-family: "Source Code Pro", "DejaVu Sans Mono", monospace;
-```
-
-5. Confirmar que no quedan solicitudes a Google Fonts ni otros recursos externos.
-6. Abrir los dos archivos usando `file://`.
-7. Probar con conexión desactivada.
-
-#### Criterio de terminación
-
-Los dos HTML funcionan visual y funcionalmente sin conexión y pueden copiarse por separado.
-
----
-
-### Fase 10 — Verificación final y transición
-
-#### Tareas
-
-1. Ejecutar:
-
-```bash
-python -m pytest
-python3 -m tools.build --strict
-python3 -m tools.build --check
-```
-
-2. Validar manualmente en una pantalla grande y una pantalla móvil.
-3. Probar temas claro y oscuro.
-4. Probar teclado y lector de pantalla básico.
-5. Probar ocultar/revelar IPA.
-6. Probar ocultar estrés.
-7. Probar todas las pestañas y hashes.
-8. Confirmar que el build es determinista: dos builds consecutivos producen los mismos hashes.
-9. Añadir encabezado generado en los HTML:
-
-```html
-<!-- AUTO-GENERATED. Edita content/ y src/, no este archivo. -->
-```
-
-10. Solo entonces mover los archivos anteriores a `legacy/` conservando sus nombres originales.
-11. Actualizar `README.md` y `CHANGELOG.md`.
-
-#### Criterio de terminación
-
-- Todas las pruebas pasan.
-- No existen errores ni advertencias en modo estricto.
-- Los HTML actuales están preservados en `legacy/`.
-- Los únicos HTML de uso normal son `dist/guia.html` y `dist/practica.html`.
-
----
-
-## 18. Pruebas de aceptación
-
-La implementación completa se acepta cuando se cumplen todos estos puntos:
-
-### Contenido
-
-- [ ] Existen cinco lecturas.
-- [ ] Cada palabra tiene IPA.
-- [ ] La puntuación visible coincide automáticamente.
-- [ ] Se conservaron hablantes, notas, pausas y entonación.
-- [ ] La guía contiene todas sus secciones y tablas.
-- [ ] No hay dos fuentes editables para el mismo contenido.
-
-### Arquitectura
-
-- [ ] `content/` no contiene páginas HTML completas.
-- [ ] `dist/` se puede eliminar y reconstruir por completo.
-- [ ] Los estilos fonéticos compartidos existen una sola vez en `src/`.
-- [ ] El navegador no analiza Markdown.
-- [ ] No existe `textos.compilados.js`.
-- [ ] No existe `window.PHONETIC_TEXTS`.
-
-### Funcionamiento
-
-- [ ] Los HTML abren mediante `file://`.
-- [ ] No necesitan conexión.
-- [ ] Las preferencias sobreviven a una recarga.
-- [ ] Las pestañas admiten teclado y hash.
-- [ ] La práctica funciona sin errores de consola.
-- [ ] La guía funciona sin errores de consola.
-
-### Calidad
-
-- [ ] `python -m pytest` pasa.
-- [ ] `python3 -m tools.build --strict` pasa.
-- [ ] `python3 -m tools.build --check` pasa.
-- [ ] El build es determinista.
-- [ ] Los diagnósticos indican archivo, línea y columna.
-- [ ] Los archivos originales están preservados.
-
----
-
-## 19. Flujo de mantenimiento después de la implementación
-
-### Agregar una lectura
-
-1. Copiar una lectura existente dentro de `content/readings/`.
-2. Cambiar `id`, `order`, títulos y metadatos.
-3. Escribir sus bloques y tokens.
-4. Ejecutar:
-
-```bash
-python3 -m tools.build --strict
-```
-
-5. Abrir:
-
-```text
-dist/practica.html
-```
-
-No se modifica ninguna plantilla.
-
-### Corregir una transcripción
-
-1. Editar el `.phon.md` correspondiente.
-2. Ejecutar pruebas y build.
-3. Registrar la corrección en `CHANGELOG.md` si altera contenido ya publicado.
-
-### Modificar un color o estilo
-
-1. Editar `src/styles/`.
-2. No tocar las lecturas.
-3. Reconstruir ambos HTML.
-
-### Agregar un fenómeno fonético
-
-1. Añadirlo a `schema/phenomena.yml`.
-2. Crear su clase en `phonetics.css`.
-3. Añadir pruebas del parser y renderizador.
-4. Documentarlo en la leyenda.
-5. Usarlo en el contenido.
-
-### Modificar la interfaz
-
-1. Editar plantillas, CSS o JavaScript en `src/`.
-2. Ejecutar pruebas.
-3. Reconstruir `dist/`.
-
----
-
-## 20. Principios que Luna debe respetar
-
-1. Una sola fuente editable por contenido.
-2. Separar contenido, presentación, comportamiento y compilación.
-3. No editar archivos generados.
-4. No corregir silenciosamente datos fonéticos durante una migración estructural.
-5. Conservar posiciones de origen para todos los errores.
-6. Representar la información esencial como texto real, no con CSS decorativo.
-7. Escribir la puntuación una sola vez.
-8. Representar linking como límite entre tokens.
-9. Representar entonación en frases, no como parte accidental de un símbolo IPA.
-10. Permitir varias marcas sobre un mismo segmento.
-11. Escapar todo contenido antes de generar HTML.
-12. Mantener funcionamiento offline y mediante `file://`.
-13. Implementar primero pruebas y parser; migrar después.
-14. Preservar los archivos auditados hasta demostrar paridad.
-15. Favorecer una solución sencilla y explícita sobre abstracciones innecesarias.
-
----
-
-## 21. Resultado esperado
-
-Al terminar, el flujo normal será:
+El conteo no sustituye la revisión fonética: solo detecta ausencia, concentración y regresiones.
+
+## 11. Pruebas necesarias
+
+### Parser y modelo
+
+- límite `~` existente;
+- límite anotado `~[combination]`;
+- límite anotado `~[assimilation]`;
+- múltiples fenómenos compatibles en un límite;
+- fenómeno de segmento usado erróneamente en un límite;
+- fenómeno de límite usado erróneamente en un segmento;
+- límite sin token izquierdo o derecho;
+- ubicación exacta del diagnóstico.
+
+### Renderizado fonético
+
+- elisión con texto real y significado accesible;
+- yod omitida representada como `/j/` omitida;
+- sustitución `[ʔ]` y refuerzo `[ʔt]` sin símbolos generados por el renderizador;
+- combinación de límite distinta de linking;
+- leyenda generada enteramente desde el registro;
+- ninguna muestra de leyenda compartida por fallback accidental.
+
+### Auditoría de contenido
+
+- conteos por lectura y fenómeno;
+- foco sin ejemplo;
+- cobertura mínima;
+- diferencias fonéticas permitidas solo por `audit/approved_changes.yml`;
+- las 331 palabras originales siguen presentes salvo cambios aprobados de realización o marcado.
+
+### HTML integrado
+
+- exactamente un doctype, `html`, `head` y `body`;
+- exactamente una copia de CSS, JavaScript y fuentes;
+- IDs globalmente únicos;
+- todos los `aria-controls` y `aria-labelledby` válidos;
+- una pestaña activa por grupo;
+- hashes profundos de guía y práctica;
+- controles IPA/estrés limitados a Práctica;
+- apertura `file://` sin solicitudes de red;
+- temas claro y oscuro;
+- vista móvil y escritorio;
+- build determinista y atómico.
+
+## 12. Estado de implementación
+
+| Fase | Estado | Resultado |
+|---|---|---|
+| A — Auditoría y decisiones | Completa | Línea base en `audit/current_coverage.yml`; variantes aprobadas y propuestas trazadas en `audit/approved_changes.yml`. |
+| B — Modelo semántico | Completa | `Boundary`, alcances validados, combinación en límite, cluster independiente y dos subtipos glotales. |
+| C — Leyenda explícita | Completa | Muestras y explicaciones en `schema/phenomena.yml`; el renderizador no inserta símbolos IPA. |
+| D — Marcas ya realizadas | Completa | Cuatro elisiones de `/h/` en *her* marcadas sin cambiar su IPA. |
+| E — Variantes seleccionadas | Completa | Cambios aprobados escritos en IPA; *and* con elisión de `/d/` y *that practicing* siguen `proposed`. |
+| F — Aplicación unificada | Completa | `dist/ipa.html` es la única salida; referencias separadas retiradas después de la prueba de paridad. |
+| G — Validación y cierre | En verificación final | Pruebas, build estricto, `--check`, auditoría y empaquetado IA ejecutables; la revisión visual manual requiere un navegador conectado. |
+
+La verificación de JavaScript con teclado, tema y rutas profundas se hizo en un entorno de prueba; en esta sesión no había navegador de escritorio conectado para revisar visualmente `file://`.
+
+## 13. Criterios de aceptación
+
+### Producto
+
+- [x] `dist/ipa.html` es el único HTML de producto.
+- [x] Guía y Práctica están completas dentro del mismo archivo.
+- [x] El archivo no depende de red ni de recursos externos y está preparado para `file://`.
+- [x] CSS y JavaScript están incluidos una vez; cada fuente WOFF2 se incrusta una vez.
+- [x] Las salidas separadas ya no se generan.
+
+### Fonética
+
+- [x] La leyenda no muestra `tʃ` para elisión.
+- [x] Yod-dropping muestra la ausencia de `/j/`.
+- [x] Sustitución glotal y refuerzo glotal son distinguibles.
+- [x] Ningún `ʔ` esencial es añadido por CSS o por una heurística del renderizador.
+- [x] `combination` está modelado como fenómeno de límite.
+- [x] Cluster interno y combinación entre palabras no se confunden.
+- [x] Las cuatro elisiones de `/h/` ya realizadas están auditadas.
+- [x] Toda variante aplicada está aprobada y documentada; las demás constan como propuestas.
+- [x] Cada elemento de Consonantes y procesos tiene ejemplos reales y objetivos de cobertura automatizados.
+
+### Calidad y accesibilidad
+
+- [x] El parser informa archivo, línea y columna para la sintaxis nueva.
+- [x] Los focos y alcances se validan contra el registro.
+- [x] La auditoría automática detecta pérdida y concentración de fenómenos.
+- [x] IDs y relaciones ARIA son válidos en todo el documento.
+- [x] Navegación principal e interna funcionan con teclado y hash profundo.
+- [x] Color, tachado y subrayado no son la única señal de significado.
+- [x] `python -m pytest` pasa.
+- [x] `python3 -m tools.build --strict` pasa.
+- [x] `python3 -m tools.build --check` pasa.
+- [x] Dos builds consecutivos producen el mismo hash.
+
+Pendiente de revisión ajena a la compilación: una comprobación visual interactiva en navegador real y revisión externa del paquete generado.
+
+## 14. Principios no negociables
+
+1. No corregir fonética de forma silenciosa.
+2. No marcar una posibilidad como si fuera una realización efectivamente transcrita.
+3. No cambiar pronunciaciones solo para mejorar un contador.
+4. Mantener una sola fuente editable para cada contenido.
+5. Representar información esencial como texto o datos explícitos, nunca solo con CSS.
+6. Modelar fenómenos en su alcance real: segmento, límite o frase.
+7. Mantener la solución sencilla, offline y sin framework de JavaScript.
+8. No editar manualmente archivos de `dist/`.
+9. No retirar las referencias actuales hasta demostrar paridad del HTML integrado.
+10. Conservar trazabilidad de todo cambio respecto de la migración original.
+
+## 15. Flujo final esperado
 
 ```text
 EDITAR
   content/guide/*.md
   content/readings/*.phon.md
-           │
-           ▼
-VALIDAR Y COMPILAR
+  schema/phenomena.yml
+  audit/approved_changes.yml
+             │
+             ▼
+VALIDAR Y AUDITAR
+  python -m pytest
+  python3 -m tools.audit_phonetics --strict
+             │
+             ▼
+COMPILAR
   python3 -m tools.build --strict
-           │
-           ▼
+             │
+             ▼
 PUBLICAR O COPIAR
-  dist/guia.html
-  dist/practica.html
+  dist/ipa.html
 ```
 
-La aplicación continuará siendo simple y portátil, pero el contenido dejará de estar atrapado dentro de cientos de elementos HTML escritos manualmente. La guía y la práctica compartirán el mismo lenguaje visual, las mismas reglas de validación y un proceso reproducible de generación.
+La implementación estará terminada cuando la leyenda describa fielmente lo que se practica, cada
+realización fonética sea explícita y trazable, y Guía y Práctica se distribuyan juntas en un único
+archivo autónomo.

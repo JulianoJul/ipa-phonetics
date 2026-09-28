@@ -1,5 +1,3 @@
-{% extends "base.html.j2" %}
-{% block page_content %}
 <div class="controls" aria-label="Controles de lectura">
   <label><input type="checkbox" data-show-ipa checked> Mostrar IPA</label>
   <span class="controls-sep" aria-hidden="true"></span>
@@ -10,30 +8,23 @@
 <details class="legend" open>
   <summary class="legend-title">Simbología — colores de la guía fonética</summary>
   <div class="legend-grid">
+    {% for group in legend_groups %}
     <div class="legend-group">
-      <div class="legend-group-title">Vocales y acento</div>
-      {% for key in ["stress", "unstressed", "weak-form", "schwa", "tense", "lax", "rhotic"] if key in marks %}
-      {% set item = marks[key] %}<div class="lg-row"><span class="lg-sym {{ item.cssClass }}">{% if key == "stress" %}ˈsɪ{% elif key == "tense" %}iː{% elif key == "lax" %}ɪ{% elif key == "rhotic" %}ɜ˞{% elif key == "schwa" %}ə{% else %}kən{% endif %}</span><span class="lg-desc">{{ item.label }}</span></div>
+      <div class="legend-group-title">{{ group.label }}</div>
+      {% for item in group["items"] %}
+      <div class="lg-row"><span class="lg-sym {{ item.cssClass }}">{{ item.legend.text }}</span><span class="lg-desc">{{ item.label }} — {{ item.legend.explanation }}</span></div>
       {% endfor %}
     </div>
+    {% endfor %}
     <div class="legend-group">
-      <div class="legend-group-title">Consonantes y procesos</div>
-      {% for key in ["flap", "glottal", "assimilation", "elision", "yod-drop", "combination"] if key in marks %}
-      {% set item = marks[key] %}<div class="lg-row"><span class="lg-sym {{ item.cssClass }}">{% if key == "flap" %}ɾ{% elif key == "glottal" %}ʔt{% elif key == "yod-drop" %}n{% elif key == "combination" %}kt{% else %}tʃ{% endif %}</span><span class="lg-desc">{{ item.label }}</span></div>
-      {% endfor %}
-      <div class="lg-row"><span class="lg-sym sp-link">⌣</span><span class="lg-desc">Linking entre palabras</span></div>
-    </div>
-    <div class="legend-group">
-      <div class="legend-group-title">Entonación</div>
+      <div class="legend-group-title">Contornos tonales</div>
       {% for key, item in tones.items() %}
       <div class="lg-row"><span class="lg-sym {{ item.cssClass }}">{{ item.label }}</span></div>
       {% endfor %}
-      <div class="lg-row"><span class="lg-sym int-nucleus">núcleo</span><span class="lg-desc">Núcleo tonal</span></div>
     </div>
     <div class="legend-group">
       <div class="legend-group-title">Convenciones</div>
       <div class="lg-row"><span class="lg-sym">IPA</span><span class="lg-desc">Transcripción por palabra</span></div>
-      <div class="lg-row"><span class="lg-sym">⌣</span><span class="lg-desc">Continuidad entre palabras</span></div>
       <div class="lg-row"><span class="lg-sym">Puntuación</span><span class="lg-desc">Aparece a la vez en ambas líneas</span></div>
     </div>
   </div>
@@ -41,7 +32,7 @@
 
 <nav class="tab-nav" role="tablist" aria-label="Lecturas fonéticas" data-tab-group="practice">
   {% for reading in readings %}
-  <button class="tab-btn{% if loop.first %} active{% endif %}" id="practice-tab-{{ reading.id }}" type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="practice-panel-{{ reading.id }}" tabindex="{{ '0' if loop.first else '-1' }}" data-tab-target="practice-panel-{{ reading.id }}">{{ reading.nav_title }}</button>
+  <button class="tab-btn{% if loop.first %} active{% endif %}" id="practice-tab-{{ reading.id }}" type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="practice-panel-{{ reading.id }}" tabindex="{{ '0' if loop.first else '-1' }}" data-tab-target="practice-panel-{{ reading.id }}" data-tab-route="practice/{{ reading.id }}">{{ reading.nav_title }}</button>
   {% endfor %}
 </nav>
 
@@ -61,4 +52,3 @@
   </div>
 </section>
 {% endfor %}
-{% endblock %}

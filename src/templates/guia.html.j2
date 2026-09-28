@@ -1,27 +1,21 @@
-{% extends "base.html.j2" %}
-{% block page_content %}
 <nav class="tab-nav" role="tablist" aria-label="Secciones de la guía" data-tab-group="guide">
-  <button class="tab-btn active" id="guide-tab-legend" type="button" role="tab" aria-selected="true" aria-controls="guide-panel-legend" tabindex="0" data-tab-target="guide-panel-legend">Leyenda</button>
+  <button class="tab-btn active" id="guide-tab-legend" type="button" role="tab" aria-selected="true" aria-controls="guide-panel-legend" tabindex="0" data-tab-target="guide-panel-legend" data-tab-route="guide/legend">Leyenda</button>
   {% for section in guide_sections %}
-  <button class="tab-btn" id="guide-tab-{{ section.id }}" type="button" role="tab" aria-selected="false" aria-controls="guide-panel-{{ section.id }}" tabindex="-1" data-tab-target="guide-panel-{{ section.id }}">{{ section.label }}</button>
+  <button class="tab-btn" id="guide-tab-{{ section.id }}" type="button" role="tab" aria-selected="false" aria-controls="guide-panel-{{ section.id }}" tabindex="-1" data-tab-target="guide-panel-{{ section.id }}" data-tab-route="{{ section.route }}">{{ section.label }}</button>
   {% endfor %}
 </nav>
 
 <section class="tab-panel active" id="guide-panel-legend" role="tabpanel" aria-labelledby="guide-tab-legend" data-tab-panel>
   <h2 class="sec">Simbología de la guía</h2>
   <div class="legend-grid">
+    {% for group in legend_groups if group.label != "Entonación" %}
     <div class="lgd-card">
-      <h3>Phonics — Ortografía</h3>
-      {% for key, item in marks.items() if key.startswith("ph-") %}
-      <div class="lgd-row"><span class="{{ item.cssClass }}">muestra</span><span class="desc">{{ item.label }} <code>.{{ item.cssClass }}</code></span></div>
+      <h3>{{ group.label }}</h3>
+      {% for item in group["items"] %}
+      <div class="lgd-row"><span class="{{ item.cssClass }}">{{ item.legend.text }}</span><span class="desc">{{ item.label }} <span class="legend-explanation">{{ item.legend.explanation }}</span></span></div>
       {% endfor %}
     </div>
-    <div class="lgd-card">
-      <h3>Habla Americana</h3>
-      {% for key, item in marks.items() if not key.startswith("ph-") and key != "nucleus" %}
-      <div class="lgd-row"><span class="{{ item.cssClass }}">{% if key == "flap" %}ɾ{% elif key == "yod-drop" %}n{% elif key == "rhotic" %}ɜ˞{% else %}{{ key }}{% endif %}</span><span class="desc">{{ item.label }}</span></div>
-      {% endfor %}
-    </div>
+    {% endfor %}
   </div>
   <div class="lgd-card legend-tones">
     <h3>Entonación</h3>
@@ -29,7 +23,7 @@
       {% for key, item in tones.items() %}
       <span class="int-strip-item"><span class="{{ item.cssClass }}">frase</span><span class="desc">{{ item.label }}</span></span>
       {% endfor %}
-      <span class="int-strip-item"><span class="int-nucleus">núcleo</span><span class="desc">Núcleo tonal</span></span>
+      <span class="int-strip-item"><span class="int-nucleus">{{ marks.nucleus.legend.text }}</span><span class="desc">{{ marks.nucleus.label }} — {{ marks.nucleus.legend.explanation }}</span></span>
     </div>
   </div>
   <p class="info-box">Las marcas son semánticas: el color y el subrayado ayudan a reconocer patrones, pero no sustituyen los símbolos IPA.</p>
@@ -40,4 +34,3 @@
   <article class="guide-content">{{ section.html }}</article>
 </section>
 {% endfor %}
-{% endblock %}

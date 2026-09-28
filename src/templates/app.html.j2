@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% block page_content %}
+<nav class="tab-nav main-nav" role="tablist" aria-label="Secciones principales" data-tab-group="main">
+  <button class="tab-btn active" id="main-tab-guide" type="button" role="tab" aria-selected="true" aria-controls="app-panel-guide" tabindex="0" data-tab-target="app-panel-guide" data-tab-route-prefix="guide">Guía</button>
+  <button class="tab-btn" id="main-tab-practice" type="button" role="tab" aria-selected="false" aria-controls="app-panel-practice" tabindex="-1" data-tab-target="app-panel-practice" data-tab-route-prefix="practice">Práctica</button>
+</nav>
+
+<section class="tab-panel active" id="app-panel-guide" role="tabpanel" aria-labelledby="main-tab-guide" data-tab-panel>
+  {% include "guia.html.j2" %}
+</section>
+<section class="tab-panel" id="app-panel-practice" role="tabpanel" aria-labelledby="main-tab-practice" data-tab-panel hidden>
+  {% include "practica.html.j2" %}
+</section>
+{% endblock %}

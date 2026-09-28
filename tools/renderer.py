@@ -16,12 +16,6 @@ from tools.models import Block, Phrase, Reading, Segment, Token
 def _segment_html(segment: Segment, target: str, phenomena: dict[str, Any]) -> str:
     value = escape(segment.value, quote=False)
     names = list(segment.marks)
-    indicators = ""
-    if "glottal" in names and "ʔ" not in segment.value:
-        indicators += '<span class="mark-indicator" aria-hidden="true">ʔ</span>'
-    if target == "ipa" and "yod-drop" in names:
-        indicators += '<span class="mark-indicator yod-indicator" aria-hidden="true">ʲ</span>'
-    value += indicators
     for name in reversed(names):
         definition = phenomena["marks"].get(name)
         if definition:
@@ -42,12 +36,30 @@ def _token_html(token: Token, tone: str, phenomena: dict[str, Any]) -> str:
     tone_class = phenomena["tones"].get(tone, {}).get("cssClass")
     if tone_class:
         ipa = f'<span class="{escape(tone_class, quote=True)}">{ipa}</span>'
-    if token.boundary_after == "link":
-        ipa += '<span class="sp-link" aria-label="linking">⌣</span>'
     return (
         f'<span class="wt"><span class="el">{before}{orth}{after}</span>'
         f'<span class="fl">{before}{ipa}{after}</span></span>'
     )
+
+
+def _boundary_html(token: Token, phenomena: dict[str, Any]) -> str:
+    boundary = token.boundary_after
+    pieces: list[str] = []
+    if boundary.connected:
+        definition = phenomena.get("boundaries", {}).get("linking", {})
+        css_class = escape(definition.get("cssClass", ""), quote=True)
+        marker = escape(definition.get("marker", ""), quote=False)
+        label = escape(definition.get("label", "Linking"), quote=True)
+        pieces.append(f'<span class="{css_class}" data-boundary="linking" aria-label="{label}" title="{label}">{marker}</span>')
+    for name in boundary.phenomena:
+        definition = phenomena["marks"].get(name, {})
+        css_class = escape(definition.get("cssClass", ""), quote=True)
+        text = escape(definition.get("boundaryMarker", name), quote=False)
+        label = escape(definition.get("label", name), quote=True)
+        pieces.append(f'<span class="{css_class}" data-mark="{escape(name, quote=True)}" aria-label="{label}" title="{label}">{text}</span>')
+    if not pieces:
+        return ""
+    return f'<span class="boundary-mark">{"".join(pieces)}</span>'
 
 
 def _tone_index(phrase: Phrase) -> int | None:
@@ -71,6 +83,9 @@ def render_block(block: Block, phenomena: dict[str, Any]) -> Markup:
         for index, token in enumerate(phrase.tokens):
             tone = phrase.tone if index == tone_index else "none"
             pieces.append(_token_html(token, tone, phenomena))
+            boundary = _boundary_html(token, phenomena)
+            if boundary:
+                pieces.append(boundary)
     for note in block.notes:
         pieces.append(f'<span class="fnote">{escape(note, quote=False)}</span>')
     pieces.append("</div>")
@@ -135,7 +150,7 @@ def _font_css(root: Path) -> str:
     return "\n".join(rules)
 
 
-def render_guide(root: Path, phenomena: dict[str, Any]) -> str:
+def _guide_sections(root: Path, phenomena: dict[str, Any]) -> list[dict[str, str]]:
     classes = {definition["cssClass"] for definition in phenomena["marks"].values()}
     guide_files = sorted((root / "content" / "guide").glob("*.md"))
     content = []
@@ -149,28 +164,34 @@ def render_guide(root: Path, phenomena: dict[str, Any]) -> str:
             "referencia-ipa": "Referencia IPA",
         }.get(slug, slug.replace("-", " ").title())
         sanitized = render_guide_markdown(path, path.read_text(encoding="utf-8"), classes)
-        content.append({"id": slug, "label": label, "html": sanitized})
-    context = {
-        "title": "Guía Maestra de Fonética Inglesa",
-        "subtitle": "Ortografía · IPA · Habla Americana · Entonación — General American (GA)",
-        "css": _font_css(root) + _read_css(root, ["tokens.css", "phonetics.css", "common.css", "guide.css"]),
-        "js": _read_js(root, ["common.js"]),
-        "guide_sections": content,
-        "marks": phenomena["marks"],
-        "tones": {key: value for key, value in phenomena["tones"].items() if key != "none"},
-    }
-    return build_environment(root).get_template("guia.html.j2").render(**context)
+        content.append({"id": slug, "route": f"guide/{slug}", "label": label, "html": sanitized})
+    return content
 
 
-def render_practice(root: Path, readings: list[Reading], phenomena: dict[str, Any]) -> str:
+def _legend_groups(phenomena: dict[str, Any]) -> list[dict[str, Any]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    definitions = [(key, item) for key, item in phenomena["marks"].items()]
+    definitions.extend((key, item) for key, item in phenomena.get("boundaries", {}).items())
+    for key, definition in definitions:
+        legend = definition.get("legend")
+        if not legend:
+            continue
+        label = legend["group"]
+        grouped.setdefault(label, []).append({"key": key, **definition, "legend": legend})
+    return [{"label": label, "items": items} for label, items in grouped.items()]
+
+
+def render_app(root: Path, readings: list[Reading], phenomena: dict[str, Any]) -> str:
     rendered_readings = [render_reading(item, phenomena) for item in sorted(readings, key=lambda r: r.metadata.order)]
     context = {
-        "title": "Práctica de Lectura Fonética",
-        "subtitle": "Inglés Americano (GA) · texto + fonética coloreada · palabra a palabra",
-        "css": _font_css(root) + _read_css(root, ["tokens.css", "phonetics.css", "common.css", "practice.css"]),
+        "title": "Guía y Práctica de Fonética Inglesa",
+        "subtitle": "Inglés Americano (GA) · ortografía, IPA, habla conectada y entonación",
+        "css": _font_css(root) + _read_css(root, ["tokens.css", "phonetics.css", "common.css", "guide.css", "practice.css"]),
         "js": _read_js(root, ["common.js", "practice.js"]),
+        "guide_sections": _guide_sections(root, phenomena),
         "readings": rendered_readings,
         "marks": phenomena["marks"],
+        "legend_groups": _legend_groups(phenomena),
         "tones": {key: value for key, value in phenomena["tones"].items() if key != "none"},
     }
-    return build_environment(root).get_template("practica.html.j2").render(**context)
+    return build_environment(root).get_template("app.html.j2").render(**context)

@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from tools.models import Block, Diagnostic, Phrase, Reading, ReadingMetadata, Segment, SourceLocation, Token
+from tools.models import Boundary, Block, Diagnostic, Phrase, Reading, ReadingMetadata, Segment, SourceLocation, Token
 
 
 TONES = {"none", "fall", "rise", "fall-rise", "level", "high-rise"}
@@ -165,12 +165,21 @@ def _parse_tokens(
     tokens: list[Token] = []
     diagnostics: list[Diagnostic] = []
     i = 0
-    pending_link = False
+    pending_boundary: Boundary | None = None
     while i < len(text):
         while i < len(text) and text[i].isspace():
             i += 1
         if i >= len(text):
             break
+        if text[i] == "~":
+            diagnostics.append(Diagnostic("ERROR", "P035", _loc(path, line, i + 1), "El límite '~' necesita un token a la izquierda."))
+            i += 1
+            while i < len(text) and text[i] == "[":
+                close = _find_unescaped(text, "]", i + 1)
+                if close < 0:
+                    break
+                i = close + 1
+            continue
         start = i
         prefix_start = i
         while i < len(text) and text[i] in OPENING_PUNCTUATION:
@@ -234,22 +243,53 @@ def _parse_tokens(
             ipa=ipa,
             punctuation_before=punctuation_before,
             punctuation_after=punctuation_after,
-            boundary_after="space",
+            boundary_after=Boundary(),
             location=_loc(path, line, start + 1),
         )
-        if pending_link:
-            tokens[-1].boundary_after = "link"
-            pending_link = False
+        if pending_boundary is not None:
+            if tokens:
+                tokens[-1].boundary_after = pending_boundary
+            else:
+                diagnostics.append(Diagnostic("ERROR", "P035", _loc(path, line, start + 1), "El límite marcado necesita una palabra a la izquierda."))
+            pending_boundary = None
         tokens.append(token)
         i = j
         if i < len(text) and text[i] == "~":
-            pending_link = True
+            boundary = Boundary(connected=True, location=_loc(path, line, i + 1))
             i += 1
+            while i < len(text) and text[i] == "[":
+                close = _find_unescaped(text, "]", i + 1)
+                if close < 0:
+                    diagnostics.append(Diagnostic("ERROR", "P036", _loc(path, line, i + 1), "Anotación de límite sin cierre ']'."))
+                    i = len(text)
+                    break
+                content = text[i + 1 : close]
+                if ":" in content:
+                    candidate = content.split(":", 1)[0]
+                    candidate_definition = mark_definitions.get(candidate, {})
+                    if "orthography" in candidate_definition.get("targets", []):
+                        break
+                    diagnostics.append(Diagnostic("ERROR", "P037", _loc(path, line, i + 1), "Una anotación de límite usa [fenómeno], sin ':texto'."))
+                    i = close + 1
+                    continue
+                names = content.split("+")
+                if not content or any(not name for name in names):
+                    diagnostics.append(Diagnostic("ERROR", "P038", _loc(path, line, i + 1), "La anotación de límite no puede estar vacía."))
+                for name in names:
+                    definition = mark_definitions.get(name)
+                    if definition is None:
+                        diagnostics.append(Diagnostic("ERROR", "P025", _loc(path, line, i + 1), f'Marca desconocida en límite: "{name}".', "Revisa schema/phenomena.yml."))
+                    elif "boundary" not in definition.get("targets", []):
+                        diagnostics.append(Diagnostic("ERROR", "P026", _loc(path, line, i + 1), f'La marca "{name}" no puede aplicarse a un límite.'))
+                    elif name not in boundary.phenomena:
+                        boundary.phenomena.append(name)
+                i = close + 1
+            pending_boundary = boundary
             if i >= len(text) or text[i].isspace():
                 diagnostics.append(Diagnostic("ERROR", "P035", _loc(path, line, i), "El símbolo '~' debe unir dos tokens contiguos."))
-                pending_link = False
-    if pending_link:
-        diagnostics.append(Diagnostic("ERROR", "P035", _loc(path, line, len(text)), "El linking necesita un token a la derecha."))
+                pending_boundary = None
+    if pending_boundary is not None:
+        diagnostics.append(Diagnostic("ERROR", "P035", _loc(path, line, len(text)), "El límite necesita un token a la derecha."))
     return tokens, diagnostics
 
 

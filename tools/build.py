@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import os
 import re
@@ -14,8 +15,8 @@ from pathlib import Path
 from tools.diagnostics import format_diagnostic, has_errors
 from tools.models import Diagnostic, SourceLocation
 from tools.phon_parser import parse_reading
-from tools.renderer import render_guide, render_practice
-from tools.validator import load_phenomena, validate_readings
+from tools.renderer import render_app
+from tools.validator import load_phenomena, validate_phenomena, validate_readings
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,14 +30,18 @@ class GeneratedHTMLInspector(HTMLParser):
         self.external_assets: list[str] = []
         self.inline_handlers: list[str] = []
         self.groups: dict[str, list[tuple[str, str]]] = {}
-        self.tabs: dict[str, list[tuple[str, str, bool]]] = {}
+        self.tabs: dict[str, list[tuple[str, str, bool, str]]] = {}
         self.panels: dict[str, tuple[str, bool]] = {}
         self.group_stack: list[str] = []
         self.languages: list[str] = []
+        self.document_tags: Counter[str] = Counter()
+        self.routes: list[str] = []
         self.charset = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag in {"html", "head", "body"}:
+            self.document_tags[tag] += 1
         if values.get("id"):
             self.ids.append(values["id"] or "")
         if values.get("aria-controls"):
@@ -58,7 +63,14 @@ class GeneratedHTMLInspector(HTMLParser):
         if values.get("role") == "tab":
             group = self.group_stack[-1] if self.group_stack else ""
             if group:
-                self.tabs.setdefault(group, []).append((values.get("id", "") or "", values.get("aria-controls", "") or "", values.get("aria-selected") == "true"))
+                self.tabs.setdefault(group, []).append((
+                    values.get("id", "") or "",
+                    values.get("aria-controls", "") or "",
+                    values.get("aria-selected") == "true",
+                    values.get("tabindex", "") or "",
+                ))
+        if values.get("data-tab-route"):
+            self.routes.append(values["data-tab-route"] or "")
         if "data-tab-panel" in values:
             self.panels[values.get("id", "") or ""] = (values.get("aria-labelledby", "") or "", "hidden" not in values)
 
@@ -75,6 +87,8 @@ def _html_diagnostics(name: str, html: str) -> list[Diagnostic]:
     result: list[Diagnostic] = []
     if not html.lstrip().lower().startswith("<!doctype html>"):
         result.append(Diagnostic("ERROR", "B001", SourceLocation(path, 1), "Falta <!doctype html>."))
+    if html.lower().count("<!doctype") != 1:
+        result.append(Diagnostic("ERROR", "B014", SourceLocation(path, 1), "El archivo debe contener exactamente un doctype HTML."))
     if not re.search(r'<html\b[^>]*\blang="es"', html, re.I):
         result.append(Diagnostic("ERROR", "B002", SourceLocation(path, 1), 'El documento debe declarar lang="es".'))
     if not re.search(r'<meta\s+charset="UTF-8"', html, re.I):
@@ -82,6 +96,8 @@ def _html_diagnostics(name: str, html: str) -> list[Diagnostic]:
     inspector = GeneratedHTMLInspector()
     inspector.feed(html)
     inspector.close()
+    if any(inspector.document_tags.get(tag) != 1 for tag in ("html", "head", "body")):
+        result.append(Diagnostic("ERROR", "B015", SourceLocation(path, 1), "Debe existir exactamente una etiqueta html, head y body."))
     duplicates = sorted({item for item in inspector.ids if inspector.ids.count(item) > 1})
     for item in duplicates:
         result.append(Diagnostic("ERROR", "B004", SourceLocation(path, 1), f'ID HTML duplicado: "{item}".'))
@@ -94,12 +110,19 @@ def _html_diagnostics(name: str, html: str) -> list[Diagnostic]:
         if len(selected) != 1:
             result.append(Diagnostic("ERROR", "B011", SourceLocation(path, 1), f'El grupo de pestañas "{group}" debe tener exactamente una pestaña seleccionada.'))
             continue
-        _, panel_id, _ = selected[0]
-        panel = inspector.panels.get(panel_id)
-        if panel is None or panel[1] is False:
-            result.append(Diagnostic("ERROR", "B012", SourceLocation(path, 1), f'La pestaña activa del grupo "{group}" no muestra su panel asociado.'))
-        elif panel[0] != selected[0][0]:
-            result.append(Diagnostic("ERROR", "B013", SourceLocation(path, 1), f'aria-labelledby incorrecto para el panel "{panel_id}".'))
+        for tab_id, panel_id, is_selected, tabindex in tabs:
+            panel = inspector.panels.get(panel_id)
+            if panel is None:
+                result.append(Diagnostic("ERROR", "B012", SourceLocation(path, 1), f'La pestaña del grupo "{group}" apunta a un panel inexistente "{panel_id}".'))
+                continue
+            if panel[0] != tab_id:
+                result.append(Diagnostic("ERROR", "B013", SourceLocation(path, 1), f'aria-labelledby incorrecto para el panel "{panel_id}".'))
+            if panel[1] is not is_selected:
+                result.append(Diagnostic("ERROR", "B016", SourceLocation(path, 1), f'El estado hidden del panel "{panel_id}" no corresponde a su pestaña.'))
+            if tabindex != ("0" if is_selected else "-1"):
+                result.append(Diagnostic("ERROR", "B017", SourceLocation(path, 1), f'tabindex incorrecto para la pestaña "{tab_id}".'))
+    if len(inspector.routes) != len(set(inspector.routes)):
+        result.append(Diagnostic("ERROR", "B018", SourceLocation(path, 1), "Los destinos de hash de las pestañas deben ser únicos."))
     if inspector.inline_handlers:
         result.append(Diagnostic("ERROR", "B006", SourceLocation(path, 1), f"Se encontraron manejadores inline: {', '.join(sorted(set(inspector.inline_handlers)))}."))
     if inspector.external_assets or re.search(r"url\(\s*['\"]?https?://", html, re.I):
@@ -122,6 +145,7 @@ def _load_sources(verbose: bool = False):
         phenomena = load_phenomena(phenomena_path)
     except Exception as exc:
         return {}, [], [Diagnostic("ERROR", "B020", SourceLocation(phenomena_path, 1), f"No se pudo cargar el registro de fenómenos: {exc}")]
+    diagnostics.extend(validate_phenomena(phenomena, phenomena_path))
     definitions = phenomena.get("marks", {})
     readings = []
     paths = sorted((ROOT / "content" / "readings").glob("*.phon.md"))
@@ -153,6 +177,7 @@ def _write_outputs(outputs: dict[Path, str]) -> None:
                 handle.flush()
                 os.fsync(handle.fileno())
                 temporary.append((Path(handle.name), destination))
+                os.chmod(handle.name, 0o644)
         for temp_path, destination in temporary:
             os.replace(temp_path, destination)
     finally:
@@ -169,30 +194,34 @@ def build(*, check: bool = False, strict: bool = False, verbose: bool = False) -
         return 1
 
     try:
-        guide = render_guide(ROOT, phenomena)
-        practice = render_practice(ROOT, readings, phenomena)
+        app = render_app(ROOT, readings, phenomena)
     except Exception as exc:
         print(f"ERROR B030 {exc}", file=sys.stderr)
         return 1
-    diagnostics.extend(_html_diagnostics("guia.html", guide))
-    diagnostics.extend(_html_diagnostics("practica.html", practice))
+    diagnostics.extend(_html_diagnostics("ipa.html", app))
     if has_errors(diagnostics, strict=strict):
         for item in diagnostics:
             print(format_diagnostic(item, strict=strict), file=sys.stderr)
         return 1
 
-    outputs = {
-        ROOT / "dist" / "guia.html": guide,
-        ROOT / "dist" / "practica.html": practice,
-    }
+    outputs = {ROOT / "dist" / "ipa.html": app}
     if check:
         stale = [path.relative_to(ROOT) for path, content in outputs.items() if not path.exists() or path.read_text(encoding="utf-8") != content]
+        stale.extend(
+            path.relative_to(ROOT)
+            for path in (ROOT / "dist" / "guia.html", ROOT / "dist" / "practica.html")
+            if path.exists()
+        )
         if stale:
             for path in stale:
-                print(f"ERROR B040 {path}: el archivo generado no está actualizado.", file=sys.stderr)
+                code = "B041" if path.name in {"guia.html", "practica.html"} else "B040"
+                message = "salida separada obsoleta; solo se distribuye dist/ipa.html" if code == "B041" else "el archivo generado no está actualizado"
+                print(f"ERROR {code} {path}: {message}.", file=sys.stderr)
             return 1
     else:
         _write_outputs(outputs)
+        for old_output in (ROOT / "dist" / "guia.html", ROOT / "dist" / "practica.html"):
+            old_output.unlink(missing_ok=True)
 
     print(f"✓ {len(readings)} lecturas válidas")
     print(f"✓ {len(sorted((ROOT / 'content' / 'guide').glob('*.md')))} secciones de guía válidas")
@@ -207,7 +236,7 @@ def build(*, check: bool = False, strict: bool = False, verbose: bool = False) -
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Valida y genera la guía y práctica autónomas de fonética.")
+    parser = argparse.ArgumentParser(description="Valida y genera la guía y práctica unificadas en un HTML autónomo.")
     parser.add_argument("--check", action="store_true", help="Comprueba que dist/ esté actualizado sin modificar archivos.")
     parser.add_argument("--strict", action="store_true", help="Convierte advertencias en errores.")
     parser.add_argument("--verbose", action="store_true", help="Muestra archivos y hashes generados.")

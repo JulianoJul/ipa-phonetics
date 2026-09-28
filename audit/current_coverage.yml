@@ -1,0 +1,33 @@
+schemaVersion: 1
+status: baseline-before-audit
+description: Conteo confirmado de marcas explícitas antes de esta auditoría; no cuenta oportunidades fonéticas.
+readings: [daily-life, science, travel, story, dialogue]
+counts:
+  flap:
+    byReading: {daily-life: 2, science: 0, travel: 2, story: 0, dialogue: 4}
+    total: 8
+    unit: marked-occurrences
+  glottalization:
+    byReading: {daily-life: 0, science: 0, travel: 0, story: 1, dialogue: 0}
+    total: 1
+    unit: marked-occurrences
+  assimilation:
+    byReading: {daily-life: 0, science: 0, travel: 0, story: 0, dialogue: 3}
+    total: 3
+    unit: marked-occurrences
+  elision:
+    byReading: {daily-life: 0, science: 0, travel: 0, story: 0, dialogue: 0}
+    total: 0
+    unit: marked-occurrences
+  yod-drop:
+    byReading: {daily-life: 1, science: 2, travel: 1, story: 0, dialogue: 0}
+    total: 4
+    unit: marked-occurrences
+  combination:
+    byReading: {daily-life: 0, science: 0, travel: 0, story: 0, dialogue: 0}
+    total: 0
+    unit: marked-boundaries
+  linking:
+    byReading: {daily-life: 21, science: 17, travel: 12, story: 13, dialogue: 11}
+    total: 74
+    unit: connected-boundaries

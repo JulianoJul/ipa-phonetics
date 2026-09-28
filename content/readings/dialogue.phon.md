@@ -16,11 +16,14 @@ focus:
 - assimilation
 - weak-form
 - intonation
-instructions: Did you → dɪdʒə (asimilación violeta). Don't you → doʊntʃə. Gonna = going to reducido. Las preguntas sí/no suben al final (↗); las afirmaciones bajan (↘).
+- flap
+- glottalization
+- combination
+instructions: Did you y don't you muestran asimilación. Want me ejemplifica la sustitución de /t/ por [ʔ] en una variante conversacional. Las preguntas sí/no ascienden; las afirmaciones descienden.
 ---
 ::: block speaker="ALEX"
 @phrase tone=rise
-[stress:Hey]{[stress:heɪ]}, did{[assimilation:dɪdʒ]} you{[weak-form:ə]}~[stress:or]der{[stress:ˈɔːrd][rhotic+weak-form:ər]}~al[stress:read]y{[weak-form:ɔːl][stress:ˈrɛ][flap:ɾ][weak-form:i]}?
+[stress:Hey]{[stress:heɪ]}, did{dɪdʒ}~[assimilation]you{[weak-form:ə]}~[stress:or]der{[stress:ˈɔːrd][rhotic+weak-form:ər]}~al[stress:read]y{[weak-form:ɔːl][stress:ˈrɛ][flap:ɾ][weak-form:i]}?
 @note (did you → dɪdʒə asimilación)
 :::
 
@@ -28,7 +31,8 @@ instructions: Did you → dɪdʒə (asimilación violeta). Don't you → doʊnt�
 @phrase tone=fall
 [stress:Yeah]{[stress:jɛ]}, I{[stress:aɪ]} [stress:got]{[stress:gɑ][flap:ɾ]}~a{[weak-form:ə]} cappu[stress:cci]no{[weak-form:ˌkæpə][stress:ˈtʃiː][weak-form:noʊ]}.
 @phrase tone=rise pauseBefore=short
-D'you{[assimilation:dʒə]} [stress:want]{[stress:wɑnt]} me{[weak-form:mi]} to{[weak-form:tə]} [stress:grab]{[stress:græb]} [stress:some]thing{[stress:ˈsʌm][weak-form:θɪŋ]} for{[weak-form:fər]} [stress:you]{[stress:juː]}?
+D'you{[assimilation:dʒə]} [stress:want]{[stress:wɑn][glottal-replacement:ʔ]} me{[weak-form:mi]} to{[weak-form:tə]} [stress:grab]{[stress:græb]} [stress:some]thing{[stress:ˈsʌm][weak-form:θɪŋ]} for{[weak-form:fər]} [stress:you]{[stress:juː]}?
+@note Realización conversacional seleccionada: /t/ se sustituye por [ʔ] en want me.
 :::
 
 ::: block speaker="ALEX"
@@ -40,7 +44,7 @@ I've{[stress:aɪv]} [stress:kind]a{[stress:ˈkaɪnd][weak-form:ə]} been{[weak-f
 
 ::: block speaker="SAM"
 @phrase tone=rise
-Don't{[assimilation:doʊntʃ]} you{[weak-form:ə]} [stress:think]{[stress:θɪŋk]}~it's{[weak-form:ɪts]}~a{[weak-form:ə]} [stress:lit]tle{[stress:ˈlɪ][flap:ɾ][weak-form:əl]} [stress:strong]{[stress:strɔːŋ]} for{[weak-form:fər]} the{[weak-form:ðə]}~after[stress:noon]{[weak-form:ˌæftər][stress:ˈnuːn]}?
+Don't{doʊntʃ}~[assimilation]you{[weak-form:ə]} [stress:think]{[stress:θɪŋk]}~it's{[weak-form:ɪts]}~a{[weak-form:ə]} [stress:lit]tle{[stress:ˈlɪ][flap:ɾ][weak-form:əl]} [stress:strong]{[stress:strɔːŋ]} for{[weak-form:fər]} the{[weak-form:ðə]}~after[stress:noon]{[weak-form:ˌæftər][stress:ˈnuːn]}?
 @note (don't you → doʊntʃə)
 :::
 
@@ -48,7 +52,7 @@ Don't{[assimilation:doʊntʃ]} you{[weak-form:ə]} [stress:think]{[stress:θɪŋ
 @phrase tone=fall
 [stress:Fair]{[rhotic+stress:fɛr]}~e[stress:nough]{[weak-form:ɪ][stress:ˈnʌf]}!
 @phrase tone=rise pauseBefore=short
-Are{[weak-form:ər]} you{[weak-form:jə]} [stress:still]{[stress:stɪl]} [stress:com]ing{[stress:ˈkʌm][weak-form:ɪŋ]} to{[weak-form:tə]} [stress:Mar]cos's{[stress:ˈmɑːr][weak-form:koʊsɪz]} [stress:place]{[stress:pleɪs]} to[stress:night]{[weak-form:tə][stress:ˈnaɪt]}?
+Are{[weak-form:ər]} you{[weak-form:jə]} [stress:still]{[stress:stɪl]} [stress:com]ing{[stress:ˈkʌm][weak-form:ɪŋ]}~[combination]to{[weak-form:tə]} [stress:Mar]cos's{[stress:ˈmɑːr][weak-form:koʊsɪz]} [stress:place]{[stress:pleɪs]} to[stress:night]{[weak-form:tə][stress:ˈnaɪt]}?
 :::
 
 ::: block speaker="SAM"

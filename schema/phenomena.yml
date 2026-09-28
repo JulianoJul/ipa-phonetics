@@ -3,98 +3,243 @@ marks:
     cssClass: sp-stress
     targets: [orthography, ipa]
     label: Sílaba tónica
+    legend:
+      group: Vocales y acento
+      text: ˈsɪ
+      explanation: Sílaba con acento principal
   unstressed:
     cssClass: sp-weak
     targets: [ipa]
     label: Segmento átono
+    legend:
+      group: Vocales y acento
+      text: kən
+      explanation: Vocal o sílaba sin acento principal
   weak-form:
     cssClass: sp-weak
     targets: [ipa]
     label: Forma débil
+    legend:
+      group: Vocales y acento
+      text: kən
+      explanation: Pronunciación reducida de una palabra funcional
   schwa:
     cssClass: sp-weak
     targets: [ipa]
     label: Schwa
+    legend:
+      group: Vocales y acento
+      text: ə
+      explanation: Vocal central átona
   tense:
     cssClass: sp-tense
     targets: [ipa]
     label: Vocal tensa
+    legend:
+      group: Vocales y acento
+      text: iː
+      explanation: Vocal tensa o larga
   lax:
     cssClass: sp-lax
     targets: [ipa]
     label: Vocal relajada
+    legend:
+      group: Vocales y acento
+      text: ɪ
+      explanation: Vocal relajada o breve
   rhotic:
     cssClass: sp-rhotic
     targets: [orthography, ipa]
     label: Vocal rótica o R americana
+    legend:
+      group: Vocales y acento
+      text: ɜ˞
+      explanation: Vocal con coloración de R en GA
   yod-drop:
     cssClass: sp-yod
     targets: [ipa]
-    label: Yod omitida
+    focusKey: yod-drop
+    label: Yod /j/ omitida
+    legend:
+      group: Consonantes y procesos
+      text: j̶
+      explanation: El sonido /j/ no se realiza
   flap:
     cssClass: sp-flap
     targets: [orthography, ipa]
+    focusKey: flap
     label: Flap T/D
-  glottal:
+    legend:
+      group: Consonantes y procesos
+      text: ɾ
+      explanation: /t/ o /d/ realizado como flap
+  glottal-replacement:
     cssClass: sp-glot
-    targets: [orthography, ipa]
-    label: Glottal stop
+    targets: [ipa]
+    auditGroup: glottalization
+    focusKey: glottalization
+    label: Glotalización — sustitución por [ʔ]
+    legend:
+      group: Consonantes y procesos
+      text: ʔ
+      explanation: "[ʔ] sustituye a /t/"
+  glottal-reinforcement:
+    cssClass: sp-glot
+    targets: [ipa]
+    auditGroup: glottalization
+    focusKey: glottalization
+    label: Glotalización — refuerzo [ʔt]
+    legend:
+      group: Consonantes y procesos
+      text: ʔt
+      explanation: "[ʔ] refuerza a /t/, que se conserva"
   elision:
     cssClass: sp-elision
     targets: [orthography, ipa]
+    focusKey: elision
     label: Elisión
+    legend:
+      group: Consonantes y procesos
+      text: t̶ → ∅
+      explanation: Un segmento no se realiza
   assimilation:
     cssClass: sp-assim
-    targets: [orthography, ipa]
+    targets: [ipa, boundary]
+    focusKey: assimilation
     label: Asimilación
+    boundaryMarker: ≈
+    legend:
+      group: Consonantes y procesos
+      text: n→m · tʃ · dʒ
+      explanation: Un sonido adopta rasgos del sonido vecino
   combination:
     cssClass: sp-comb
-    targets: [orthography, ipa]
-    label: Combinación consonántica
+    targets: [boundary]
+    focusKey: combination
+    label: Combinación consonántica en el límite
+    boundaryMarker: C⌣C
+    legend:
+      group: Consonantes y procesos
+      text: C⌣C
+      explanation: Dos consonantes distintas se conservan en el límite
+  cluster:
+    cssClass: sp-cluster
+    targets: [ipa]
+    focusKey: cluster
+    label: Grupo consonántico dentro de una palabra
+    legend:
+      group: Consonantes y procesos
+      text: kt
+      explanation: Dos consonantes distintas dentro de una palabra
   nucleus:
     cssClass: int-nucleus
     targets: [ipa]
     label: Núcleo tonal
+    legend:
+      group: Entonación
+      text: núcleo
+      explanation: Sílaba que concentra el movimiento tonal
   ph-short:
     cssClass: ph-short
     targets: [orthography]
     label: Vocal corta o relajada
+    legend:
+      group: Phonics — Ortografía
+      text: a
+      explanation: Vocal corta en una sílaba cerrada
   ph-long:
     cssClass: ph-long
     targets: [orthography]
     label: Vocal larga o patrón Magic E
+    legend:
+      group: Phonics — Ortografía
+      text: a_e
+      explanation: Vocal larga por patrón silábico
   ph-me:
     cssClass: ph-me
     targets: [orthography]
     label: Magic E muda
+    legend:
+      group: Phonics — Ortografía
+      text: e
+      explanation: Letra final que modifica la vocal anterior
   ph-team:
     cssClass: ph-team
     targets: [orthography]
     label: Vowel team
+    legend:
+      group: Phonics — Ortografía
+      text: ai
+      explanation: Dos letras que representan un sonido vocálico
   ph-dip:
     cssClass: ph-dip
     targets: [orthography]
     label: Diptongo especial
+    legend:
+      group: Phonics — Ortografía
+      text: ow
+      explanation: Patrón ortográfico de diptongo
   ph-bossy:
     cssClass: ph-bossy
     targets: [orthography]
     label: Bossy R
+    legend:
+      group: Phonics — Ortografía
+      text: ar
+      explanation: Vocal seguida de R en una misma sílaba
   ph-hard:
     cssClass: ph-hard
     targets: [orthography]
     label: C o G dura
+    legend:
+      group: Phonics — Ortografía
+      text: c
+      explanation: C o G con sonido duro
   ph-soft:
     cssClass: ph-soft
     targets: [orthography]
     label: C o G suave
+    legend:
+      group: Phonics — Ortografía
+      text: c
+      explanation: C o G con sonido suave
   ph-silent:
     cssClass: ph-silent
     targets: [orthography]
     label: Letra muda
+    legend:
+      group: Phonics — Ortografía
+      text: k
+      explanation: Letra escrita que no se pronuncia
   ph-suffix:
     cssClass: ph-suffix
     targets: [orthography]
+    focusKey: suffix-ed
     label: Sufijo
+    legend:
+      group: Phonics — Ortografía
+      text: -ed
+      explanation: Terminación con función gramatical
+
+boundaries:
+  linking:
+    cssClass: sp-link
+    marker: ⌣
+    label: Linking entre palabras
+    focusKey: linking
+    legend:
+      group: Consonantes y procesos
+      text: ⌣
+      explanation: Continuidad de una palabra a la siguiente
+
+auditTargets:
+  flap: {minimum: 8}
+  glottalization: {minimum: 2}
+  assimilation: {minimum: 3, minimumReadings: 2}
+  elision: {minimum: 3, minimumReadings: 2}
+  yod-drop: {minimum: 4}
+  combination: {minimum: 3, minimumReadings: 2}
+  cluster: {minimum: 2, minimumReadings: 2}
 
 focus:
   schwa: Schwa
@@ -105,8 +250,10 @@ focus:
   linking: Linking
   intonation: Entonación
   assimilation: Asimilación
-  glottal: Glottal stop
+  glottalization: Glotalización
   elision: Elisión
+  combination: Combinación consonántica
+  cluster: Grupo consonántico
   stress: Acento tónico
   diphthongs: Diptongos
   suffix-ed: Sufijo -ed
