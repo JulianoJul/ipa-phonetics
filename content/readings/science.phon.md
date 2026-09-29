@@ -16,11 +16,13 @@ focus:
 - stress
 - schwa
 - yod-drop
-instructions: 'El acento tónico en palabras largas; las sílabas átonas suelen reducirse, pero no todas se convierten en schwa. El yod-dropping en GA: new = nuː (sin /j/). Observa los grupos de entonación: el punto suele cerrar una afirmación con caída; la coma marca un límite breve cuyo tono depende del contexto.'
+- intrusion
+- gemination
+instructions: 'El acento tónico en palabras largas; las sílabas átonas suelen reducirse, pero no todas se convierten en schwa. El yod-dropping en GA: new = nuː (sin /j/). En remarkably adaptive se realiza [j] entre vocales; en sleep plays se mantiene una sola [pː] prolongada. El punto suele cerrar una afirmación con caída; la coma marca un límite breve cuyo tono depende del contexto.'
 ---
 ::: block
 @phrase tone=fall
-The{[weak-form:ðə]} [stress:hu]man{[stress:ˈhjuː][weak-form:mən]} [stress:brain]{[stress:breɪn]}~is{[weak-form:ɪz]} re[stress:mark]ably{[weak-form:rɪ][stress:ˈmɑːrk][weak-form:əbli]}~a[stress:dap]tive{[weak-form:ə][stress:ˈdæp][weak-form:tɪv]}.
+The{[weak-form:ðə]} [stress:hu]man{[stress:ˈhjuː][weak-form:mən]} [stress:brain]{[stress:breɪn]}~is{[weak-form:ɪz]} re[stress:mark]ably{[weak-form:rɪ][stress:ˈmɑːrk][weak-form:əbli]j}~[intrusion]a[stress:dap]tive{[weak-form:ə][stress:ˈdæp][weak-form:tɪv]}.
 :::
 
 ::: block
@@ -37,7 +39,7 @@ This{[weak-form:ðɪs]} [stress:pro]cess{[stress:ˈprɑ][weak-form:sɛs]}~is{[we
 
 ::: block
 @phrase tone=fall
-[stress:Sleep]{[tense+stress:sliːp]} [stress:plays]{[stress:pleɪz]}~a{[weak-form:ə]} [stress:cru]cial{[stress:ˈkruː][weak-form:ʃəl]} [stress:role]{[stress:roʊl]}~in{[weak-form:ɪn]} this{[weak-form:ðɪs]} [stress:pro]cess{[stress:ˈprɑ][weak-form:sɛs]}.
+[stress:Sleep]{[tense+stress:sliːpː]}~[gemination][stress:plays]{[stress:leɪz]}~a{[weak-form:ə]} [stress:cru]cial{[stress:ˈkruː][weak-form:ʃəl]} [stress:role]{[stress:roʊl]}~in{[weak-form:ɪn]} this{[weak-form:ðɪs]} [stress:pro]cess{[stress:ˈprɑ][weak-form:sɛs]}.
 @phrase tone=fall pauseBefore=short
 While{[weak-form:waɪl]} we{[weak-form:wi]} [stress:sleep]{[tense+stress:sliːp]}, the{[weak-form:ðə]} [stress:brain]{[stress:breɪn]} con[stress:sol]idates{[weak-form:kən][stress:ˈsɑlɪ][weak-form:deɪts]} [stress:mem]ories{[stress:ˈmɛm][weak-form:əriz]}~and{[weak-form:ən]} re[stress:moves]{[weak-form:rɪ][stress:ˈmuːvz]}~un[stress:want]ed{[weak-form:ʌn][stress:ˈwɑn][weak-form:tɪd]}~infor[stress:ma]tion{[weak-form:ˌɪnfər][stress:ˈmeɪ][weak-form:ʃən]}.
 :::

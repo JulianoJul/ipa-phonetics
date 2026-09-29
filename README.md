@@ -52,10 +52,13 @@ walked{wɔːkt}~[combination]down{daʊn}.
 - Cada palabra se escribe `ORTOGRAFÍA{IPA}`. La puntuación va después de `}`.
 - Una marca dentro de la palabra usa `[marca:texto]`; se pueden combinar marcas con `+`. Por ejemplo, `[elision:h]er{[weak-form:ər]}` marca la /h/ omitida en la ortografía y la forma débil en el IPA.
 - `~` une palabras contiguas y señala linking. Puede llevar una marca de límite, como `~[combination]` o `~[assimilation]`; una marca de límite no lleva `:texto`.
+- `~[intrusion]` requiere [j] o [w] escrito al final del IPA de la palabra izquierda y una vocal inicial a la derecha. `~[gemination]` requiere consonantes idénticas y [Cː] escrito una sola vez en el IPA unido; la consonante de la palabra derecha se integra en esa articulación y no se repite en su columna IPA. `[unreleased-stop:t̚]` señala un cierre que se conserva sin liberación; nunca equivale a `[elision:t]`.
 - `@phrase` admite `tone` (`none`, `fall`, `rise`, `fall-rise`, `level` o `high-rise`), `pauseBefore` (`none`, `short` o `medium`) y `toneTarget` (`last` o el índice de una palabra, desde 1). En bloques de diálogo se indica el hablante: `::: block speaker="Nombre"`.
 - Los nombres de marcas y el alcance donde se permiten se definen en `schema/phenomena.yml`; el build valida la sintaxis y los datos.
 
 `make audit` resume marcas por alcance y cobertura por lectura. El recuento sirve para detectar huecos, no sustituye una revisión fonética. Las variantes de pronunciación nuevas se documentan y requieren aprobación antes de incorporarse.
+
+En **Práctica → Ajustes de lectura** están juntos los controles para mostrar IPA, marcar el acento, ampliar el IPA y elegir entre la vista interlineal (palabra e IPA juntos) o toda la lectura ortográfica seguida de toda la transcripción IPA. Las preferencias se guardan localmente. Al pasar el ratón, enfocar o tocar una palabra en cualquier vista, aparece una ficha offline con su transcripción y las marcas explícitas aplicadas (o la indicación de que no hay marcas); se cierra con Escape o al tocar fuera.
 
 ## Offline y tipografías
 

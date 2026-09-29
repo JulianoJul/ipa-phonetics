@@ -15,11 +15,15 @@
 .sp-lax { color: var(--col-lax); font-weight: 700; text-decoration: underline dashed var(--col-lax) 1.5px; text-underline-offset: 3px; }
 .sp-rhotic { color: var(--col-rhotic); font-weight: 700; }
 .sp-yod { color: var(--col-yod); font-weight: 700; }
+.lg-sym.sp-yod, .lgd-row .sp-yod { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .sp-flap { color: var(--col-flap); text-decoration: underline solid var(--col-flap) 1.5px; text-underline-offset: 3px; }
 .sp-glot { color: var(--col-glottal); }
 .sp-link { color: var(--col-link); margin: 0 1px; }
 .sp-elision { color: var(--col-elision); text-decoration: line-through; }
 .sp-assim { color: var(--col-assim); font-weight: 700; }
+.sp-intrusion { color: var(--col-link); font-weight: 700; }
+.sp-gemination { color: var(--col-comb); font-weight: 700; text-decoration: underline solid var(--col-comb) 1.5px; text-underline-offset: 4px; }
+.sp-unreleased { color: var(--col-glottal); font-weight: 700; }
 .sp-comb { color: var(--col-comb); font-weight: 700; text-decoration: underline double var(--col-comb) 1.5px; text-underline-offset: 4px; }
 .sp-cluster { color: var(--col-comb); font-weight: 700; text-decoration: underline dotted var(--col-comb) 1.5px; text-underline-offset: 4px; }
 .boundary-mark { display: inline-flex; align-items: baseline; gap: .08em; margin: 0 3px .62em -2px; font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: .72rem; line-height: 1.35; vertical-align: bottom; white-space: nowrap; }

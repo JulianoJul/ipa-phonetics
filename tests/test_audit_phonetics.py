@@ -37,10 +37,15 @@ def test_audit_reports_confirmed_process_totals_and_scopes() -> None:
         "yod-drop": 4,
         "combination": 4,
         "cluster": 2,
-        "linking": 81,
+        "linking": 82,
     }
     assert reports["daily-life"]["marks"]["elision"]["orthography"] == 3
     assert reports["daily-life"]["marks"]["assimilation"]["boundary"] == 1
+    assert reports["daily-life"]["marks"]["intrusion"]["boundary"] == 2
+    assert reports["science"]["marks"]["intrusion"]["boundary"] == 1
+    assert reports["science"]["marks"]["gemination"]["boundary"] == 1
+    assert reports["travel"]["marks"]["unreleased-stop"]["ipa"] == 1
+    assert reports["travel"]["marks"]["cluster"]["ipa"] == 1
     assert "Sufijo -ed" in format_audit(readings, phenomena)
     assert coverage_violations(readings, phenomena) == []
 

@@ -1,9 +1,25 @@
-<div class="controls" aria-label="Controles de lectura">
-  <label><input type="checkbox" data-show-ipa checked> Mostrar IPA</label>
-  <span class="controls-sep" aria-hidden="true"></span>
-  <label><input type="checkbox" data-show-stress checked> Marcar acento tónico</label>
-  <span class="controls-tip">Oculta el IPA, lee en voz alta y luego revélalo para comprobar.</span>
+<div class="controls" data-preview-definitions="{{ preview_definitions|tojson|forceescape }}">
+  <details class="ipa-settings">
+    <summary>Ajustes de lectura</summary>
+    <div class="ipa-settings-panel">
+      <div class="ipa-visibility-setting">
+        <label><input type="checkbox" data-show-ipa checked> Mostrar IPA</label>
+        <label><input type="checkbox" data-show-stress checked> Marcar acento tónico</label>
+      </div>
+      <p class="controls-tip">Oculta el IPA, lee en voz alta y luego revélalo para comprobar.</p>
+      <label for="ipa-font-scale">Tamaño de las transcripciones IPA <output data-ipa-font-scale-output for="ipa-font-scale">100%</output></label>
+      <input id="ipa-font-scale" type="range" min="100" max="200" step="10" value="100" data-ipa-font-scale aria-describedby="ipa-font-scale-hint">
+      <span id="ipa-font-scale-hint" class="ipa-scale-hint">Ajusta solo el tamaño del IPA. Se guarda en este navegador.</span>
+      <fieldset class="ipa-layout-setting">
+        <legend>Presentación de las lecturas</legend>
+        <label><input type="radio" name="ipa-layout" value="interlinear" data-ipa-layout checked> Palabra e IPA juntos (actual)</label>
+        <label><input type="radio" name="ipa-layout" value="paired" data-ipa-layout> Lectura completa arriba, IPA completo debajo</label>
+      </fieldset>
+      <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas.</p>
+    </div>
+  </details>
 </div>
+<div id="ipa-word-preview" class="ipa-word-preview" role="tooltip" hidden></div>
 
 <details class="legend" open>
   <summary class="legend-title">Simbología — colores de la guía fonética</summary>
@@ -46,8 +62,12 @@
   <div class="info-box"><strong>Qué practicar:</strong> {{ reading.instructions }}</div>
   <div class="reading-section">
     <h2>{{ reading.title }} — {{ reading.subtitle }}</h2>
-    <div class="read-block">
+    <div class="read-block reading-interlinear">
       {% for block in reading.blocks %}{{ block }}{% endfor %}
+    </div>
+    <div class="read-block reading-full">
+      <div class="reading-full-text">{% for block in reading.full_orthography %}{{ block }}{% endfor %}</div>
+      <div class="reading-full-ipa">{% for block in reading.full_ipa %}{{ block }}{% endfor %}</div>
     </div>
   </div>
 </section>

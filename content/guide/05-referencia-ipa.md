@@ -29,6 +29,11 @@ El fonema /t/ tiene al menos cinco realizaciones en GA:
 | /p/    | [pʰ] vs. [p̚]           | Aspirado en inicio tónico: *pen* /pʰɛn/; sin explosión final: *top* /tɑp̚/ |
 | /æ/    | [æ] vs. [æː]            | [æː] más larga ante consonante sonora: *bad* /bæːd/ vs. *bat* /bæt/ |
 
+La falta de liberación también puede representarse en [p̚], [t̚] y [k̚], según la oclusiva
+que se haya seleccionado ante la consonante siguiente. El diacrítico de [t̚] indica cierre sin
+explosión audible, **no** desaparición del segmento; no se aplica automáticamente a toda
+oclusiva final.
+
 ---
 
 ## Apéndice: Tablas Fonéticas de Referencia

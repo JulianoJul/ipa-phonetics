@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +14,7 @@ from tools.models import Diagnostic, Reading, SourceLocation
 from tools.audit_phonetics import reading_audit
 
 
-REVIEWABLE_FOCUS = {"flap", "glottalization", "assimilation", "elision", "yod-drop", "combination", "cluster"}
+REVIEWABLE_FOCUS = {"flap", "glottalization", "assimilation", "elision", "yod-drop", "combination", "cluster", "intrusion", "gemination", "unreleased-stop"}
 IPA_VOWELS = set("aeiouæɑɒɔəɚɜɝɛɪʊʌɨɯɵœøɐɤɶɞ")
 
 
@@ -58,7 +59,7 @@ def validate_phenomena(phenomena: dict[str, Any], path: Path) -> list[Diagnostic
 
 def _ipa_edge(segments: list[Any], *, first: bool) -> str:
     text = "".join(segment.value for segment in segments)
-    text = text.replace("ˈ", "").replace("ˌ", "").replace("ː", "").strip()
+    text = text.replace("ˈ", "").replace("ˌ", "").replace("ː", "").replace("̚", "").strip()
     if not text:
         return ""
     return text[0] if first else text[-1]
@@ -145,13 +146,28 @@ def validate_readings(
                             diagnostics.append(Diagnostic("ERROR", "V017", boundary.location or loc, f'Marca de límite no registrada: "{mark}".'))
                         elif "boundary" not in phenomena["marks"][mark].get("targets", []):
                             diagnostics.append(Diagnostic("ERROR", "V018", boundary.location or loc, f'La marca "{mark}" no está permitida en un límite.'))
-                        elif mark == "combination" and not boundary.connected:
-                            diagnostics.append(Diagnostic("ERROR", "V020", boundary.location or loc, "La combinación consonántica debe declararse en un límite conectado con '~'."))
+                        elif mark in {"combination", "intrusion", "gemination"} and not boundary.connected:
+                            diagnostics.append(Diagnostic("ERROR", "V020", boundary.location or loc, f'La marca "{mark}" requiere un límite conectado con "~".'))
                         elif mark == "combination" and token_index + 1 < len(phrase.tokens):
                             left = _ipa_edge(token.ipa, first=False)
                             right = _ipa_edge(phrase.tokens[token_index + 1].ipa, first=True)
                             if not left or not right or left in IPA_VOWELS or right in IPA_VOWELS or left == right:
                                 diagnostics.append(Diagnostic("ERROR", "V024", boundary.location or loc, "La combinación requiere consonantes distintas conservadas a ambos lados del límite."))
+                        elif mark == "intrusion" and token_index + 1 < len(phrase.tokens):
+                            left_ipa = "".join(segment.value for segment in token.ipa).replace("ˈ", "").replace("ˌ", "")
+                            right = _ipa_edge(phrase.tokens[token_index + 1].ipa, first=True)
+                            if not re.search(r"[aeiouæɑɒɔəɚɜɝɛɪʊʌɨɯɵœøɐɤ](?:ː)?[jw]$", left_ipa) or right not in IPA_VOWELS:
+                                diagnostics.append(Diagnostic("ERROR", "V026", boundary.location or loc, "La intrusión requiere un [j] o [w] tras vocal en el IPA izquierdo y una vocal inicial en el derecho."))
+                        elif mark == "gemination" and token_index + 1 < len(phrase.tokens):
+                            left_ipa = "".join(segment.value for segment in token.ipa)
+                            right_token = phrase.tokens[token_index + 1]
+                            left_orth = "".join(segment.value for segment in token.orthography).lower()
+                            right_orth = "".join(segment.value for segment in right_token.orthography).lower()
+                            first_right_ipa = _ipa_edge(right_token.ipa, first=True)
+                            if not (re.search(r"([ptkbdgfszmnŋl])ː$", left_ipa)
+                                    and left_orth and right_orth and left_orth[-1] == right_orth[0] == left_ipa[-2]
+                                    and first_right_ipa != left_ipa[-2]):
+                                diagnostics.append(Diagnostic("ERROR", "V027", boundary.location or loc, "La geminación requiere consonantes iguales en la grafía, [Cː] en el IPA izquierdo y ninguna segunda C en el derecho."))
                     if not token.orthography or not "".join(seg.value for seg in token.orthography).strip():
                         diagnostics.append(Diagnostic("ERROR", "V014", loc, "Falta el texto escrito del token."))
                     if not token.ipa or not "".join(seg.value for seg in token.ipa).strip():
@@ -172,6 +188,8 @@ def validate_readings(
                                     diagnostics.append(Diagnostic("ERROR", "V023", segment.location or loc, f'La marca "{mark}" requiere que [ʔ] esté escrito explícitamente en el IPA.'))
                                 elif mark == "glottal-reinforcement" and "t" not in segment.value:
                                     diagnostics.append(Diagnostic("ERROR", "V023", segment.location or loc, "El refuerzo glotal requiere que [ʔ] y [t] estén escritos en el IPA."))
+                                elif mark == "unreleased-stop" and not re.fullmatch(r"[ptk]̚", segment.value):
+                                    diagnostics.append(Diagnostic("ERROR", "V028", segment.location or loc, "La oclusiva sin liberación debe marcar exactamente [p̚], [t̚] o [k̚] en el IPA."))
     return diagnostics
 
 

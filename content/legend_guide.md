@@ -29,17 +29,20 @@ El color ayuda a localizar patrones, pero el significado debe poder entenderse p
 
 | Clave | Muestra | Alcance | Qué significa |
 |---|---|---|---|
-| `yod-drop` | `j̶` | IPA | Indica que el sonido /j/ no se realiza. La muestra tachada representa ausencia; no se añade /j/ a la transcripción. |
+| `yod-drop` | <del>j</del> | IPA | Indica que el sonido /j/ no se realiza. La muestra tachada representa ausencia; no se añade /j/ a la transcripción. |
 | `flap` | `ɾ` | Ortografía e IPA | Señala /t/ o /d/ realizado como el flap alveolar [ɾ], parecido a la r suave de *pero* en español. |
 | `glottal-replacement` | `ʔ` | IPA | La oclusión glotal [ʔ] sustituye a /t/: la realización marcada contiene [ʔ], no una /t/ conservada. |
 | `glottal-reinforcement` | `ʔt` | IPA | La oclusión glotal [ʔ] refuerza a /t/ y la /t/ se conserva. No es intercambiable con la sustitución. |
-| `elision` | `t̶ → ∅` | Ortografía e IPA | Un segmento de referencia no se realiza. El segmento ausente se señala en la grafía o en el IPA, mientras que la transcripción muestra la realización resultante, sin reinsertarlo. La `t` de la muestra es genérica. |
-| `assimilation` | `n→m · tʃ · dʒ` | IPA o límite | Un sonido adopta rasgos del sonido vecino. Las muestras ilustran, entre otros casos, /n/ realizado como [m] y coalescencias como [tʃ] o [dʒ]. El IPA debe escribir el resultado que se está marcando. |
+| `elision` | `t → ∅` | Ortografía e IPA | Un segmento de referencia no se realiza. El segmento ausente se señala en la grafía o en el IPA, mientras que la transcripción muestra la realización resultante, sin reinsertarlo. La `t` de la muestra es genérica. |
+| `assimilation` | `n→m · tʃ · dʒ` | IPA o límite | Un sonido adopta rasgos del sonido vecino: asimilación de lugar (/n/ → [m] ante bilabial, /n/ → [ŋ] ante velar) o coalescencia (/t, d, s, z/ + /j/ → [tʃ, dʒ, ʃ, ʒ]). El IPA debe escribir el resultado seleccionado. |
+| `intrusion` | `j/w` | Límite | Entre dos vocales se realiza un glide [j] o [w]. El IPA debe incluir el glide; el contexto vocálico por sí solo no basta. |
+| `gemination` | `tː` | Límite | Dos consonantes iguales contiguas se realizan como una sola articulación sostenida. El IPA muestra la duración [ː], no la elisión de una consonante. |
+| `unreleased-stop` | `t̚` | IPA | Una oclusiva [p̚], [t̚] o [k̚] se articula sin liberación audible ante otra consonante; no es elisión. |
 | `combination` | `C⌣C` | Límite | Dos consonantes distintas se conservan a ambos lados de un límite conectado. Es una relación entre palabras, no un grupo interno de una palabra. |
 | `cluster` | `kt` | IPA | Señala un grupo de consonantes distintas dentro de una misma palabra, como /kt/ en *walked*. No es la combinación entre palabras. |
 | `linking` | `⌣` | Límite | Señala continuidad de una palabra a la siguiente, sin una pausa en ese límite. No afirma por sí sola que haya asimilación ni combinación consonántica. |
 
-En las fuentes, `~` representa el límite conectado que se muestra como linking. Una anotación como `~[combination]` añade que las dos consonantes se conservan; pueden aparecer juntas las dos señales porque describen aspectos distintos del mismo límite.
+En las fuentes, `~` representa el límite conectado que se muestra como linking. `~[intrusion]` y `~[gemination]` añaden procesos realizados en ese límite; `~[combination]` indica que dos consonantes distintas se conservan. Pueden aparecer juntas linking y otra marca porque describen aspectos distintos del mismo límite. `cluster` sigue siendo exclusivamente interno a una palabra. Un límite V→C también puede ser continuo, pero no necesita otra categoría.
 
 ## Phonics — ortografía
 

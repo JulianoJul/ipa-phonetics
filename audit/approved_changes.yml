@@ -82,11 +82,11 @@ changes:
     block: 3
     text: walked down
     before: /wɔːkt daʊn/
-    after: /wɔːkt daʊn/
+    after: /wɔːkt̚ daʊn/
     phenomenon: combination
     marks: [combination, cluster, ph-suffix]
     category: selected-boundary
-    rationale: /t/ y /d/ se conservan como consonantes distintas a través del límite enlazado.
+    rationale: /t/ y /d/ se conservan como consonantes distintas a través del límite enlazado; la selección posterior [t̚] conserva ambas y está registrada más abajo.
     status: approved
 
   - reading: travel
@@ -275,3 +275,60 @@ changes:
     category: candidate-variant
     rationale: Oportunidad de refuerzo glotal; se conserva la realización cuidadosa hasta una aprobación específica.
     status: proposed
+
+  # Segunda integración solicitada: se seleccionan únicamente las realizaciones
+  # explícitas que se muestran en el contenido; el resto de límites sigue igual.
+  - reading: daily-life
+    block: 3
+    text: She always
+    before: /ʃi ˈɔːlweɪz/
+    after: /ʃij ˈɔːlweɪz/
+    phenomenon: intrusion
+    marks: [intrusion]
+    category: selected-variant
+    rationale: Se selecciona [j] en el límite V+V y se escribe el glide en el IPA; no es obligatorio en todo límite vocálico.
+    status: approved
+
+  - reading: daily-life
+    block: 5
+    text: window and
+    before: /ˈwɪndoʊ ən/
+    after: /ˈwɪndoʊw ən/
+    phenomenon: intrusion
+    marks: [intrusion]
+    category: selected-variant
+    rationale: Se selecciona [w] en el límite V+V y se escribe en el IPA.
+    status: approved
+
+  - reading: science
+    block: 1
+    text: remarkably adaptive
+    before: /rɪˈmɑːrkəbli əˈdæptɪv/
+    after: /rɪˈmɑːrkəblij əˈdæptɪv/
+    phenomenon: intrusion
+    marks: [intrusion]
+    category: selected-variant
+    rationale: Se selecciona [j] tras /i/ final y se señala solo porque está escrito en el IPA.
+    status: approved
+
+  - reading: science
+    block: 4
+    text: sleep plays
+    before: /sliːp pleɪz/
+    after: /sliːpː leɪz/
+    phenomenon: gemination
+    marks: [gemination]
+    category: selected-variant
+    rationale: /p+p/ se realiza como un único cierre prolongado [pː], no como elisión ni combinación.
+    status: approved
+
+  - reading: travel
+    block: 3
+    text: walked down
+    before: /wɔːkt daʊn/
+    after: /wɔːkt̚ daʊn/
+    phenomenon: unreleased-stop
+    marks: [unreleased-stop]
+    category: selected-variant
+    rationale: Se conserva la /t/ final del grupo /kt/ y la relación t+d; [t̚] indica solo ausencia de liberación audible.
+    status: approved

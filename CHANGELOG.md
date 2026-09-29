@@ -1,5 +1,14 @@
 # Historial del proyecto
 
+## En desarrollo — 2026-09-29
+
+- Integradas intrusión [j]/[w], geminación y oclusiva sin liberación en la guía y ejemplos seleccionados de Daily Life, Science y Travel; IPA y marcas nuevas registradas en `audit/approved_changes.yml`.
+- Reorganizada la asimilación en coalescencia y cambio de lugar; la intrusión de /r/ queda fuera del modelo GA rótico.
+- La muestra de yod omitida usa una `j` tachada mediante CSS, no una marca Unicode combinante, para renderizarse en móvil y Firefox.
+- Corregido el contraste de las cabeceras de tablas de la Guía IPA en tema oscuro: la tinta sigue el fondo del tema en lugar de permanecer blanca sobre el acento azul claro.
+- Añadido en Práctica un ajuste de tamaño IPA (100–200%), persistente por navegador y aplicado solo a las transcripciones fonéticas.
+- Añadida una presentación alternativa con toda la lectura ortográfica primero y todo el IPA después; la vista interlineal sigue siendo la predeterminada. Se reunieron los cuatro ajustes de lectura y se añadieron fichas offline de fenómenos por palabra para ratón, teclado y toque.
+
 ## 0.2.0 — 2026-09-27
 
 - Unificadas Guía y Práctica en `dist/ipa.html`, con navegación principal, pestañas internas y hashes profundos.
@@ -43,6 +52,7 @@ No son bloqueos del compilador y no deben corregirse sin una decisión fonética
 |---|---|---|
 | Yod-dropping | La fuente Markdown original afirma que /j/ se omite tras varias coronales; la guía HTML auditada dice que suele omitirse en GA y que otras variedades pueden conservarla. | El contenido actual adopta provisionalmente la formulación auditada. Confirmar variedad objetivo, alcance y ejemplos. |
 | Flap T/D | La fuente original limita el flap a posición intervocálica; la guía auditada lo describe tras sílaba tónica y antes de vocal átona, incluso entre palabras. | El contenido actual adopta provisionalmente la formulación auditada. Decidir si se conserva además una regla pedagógica simplificada. |
-| Intrusión de /r/ | La fuente Markdown presenta /r/ intrusiva y ejemplos como *saw it* e *idea of*; la guía auditada solo presenta transiciones [w] y [j]. | Las filas de /r/ se omitieron provisionalmente. Revisar la variedad objetivo antes de reincorporarlas. |
+
+Para esta guía GA rótica, la /r/ intrusiva de algunas fuentes no forma parte de la regla de intrusión: la /r/ pronunciada ya pertenece a su palabra. Los ejemplos de otras variedades permanecen únicamente en las fuentes históricas.
 
 Estas cuestiones son una revisión didáctica independiente del parser y del renderizador. Las fuentes originales y sus formulaciones alternativas siguen disponibles en el historial Git.

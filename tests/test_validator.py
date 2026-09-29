@@ -46,3 +46,23 @@ def test_bad_tone_target_is_rejected(tmp_path: Path) -> None:
     reading, _ = parse_reading(path, PHENOMENA["marks"])
     diagnostics = validate_readings([reading], PHENOMENA, SCHEMA)
     assert any(item.code == "V012" for item in diagnostics)
+
+
+def test_new_boundary_marks_require_realizations_in_ipa(tmp_path: Path) -> None:
+    cases = (
+        ("she{ʃi}~[intrusion]always{ˈɔːlweɪz}", "V026"),
+        ("sleep{sliːp}~[gemination]plays{pleɪz}", "V027"),
+        ("sleep{sliːpː}~[gemination]plays{pleɪz}", "V027"),
+    )
+    for index, (body, expected) in enumerate(cases):
+        path = source(tmp_path / f"invalid-{index}.phon.md", ident=f"invalid-{index}", order=index + 1, body=f"::: block\n@phrase\n{body}\n:::\n")
+        reading, parse_diagnostics = parse_reading(path, PHENOMENA["marks"])
+        assert parse_diagnostics == []
+        assert expected in {item.code for item in validate_readings([reading], PHENOMENA, SCHEMA)}
+
+
+def test_unreleased_stop_must_contain_the_no_release_diacritic(tmp_path: Path) -> None:
+    path = source(tmp_path / "stop.phon.md", ident="stop", order=1, body="::: block\n@phrase\nwalked{wɔːk[unreleased-stop:t]}~down{daʊn}\n:::\n")
+    reading, parse_diagnostics = parse_reading(path, PHENOMENA["marks"])
+    assert parse_diagnostics == []
+    assert "V028" in {item.code for item in validate_readings([reading], PHENOMENA, SCHEMA)}

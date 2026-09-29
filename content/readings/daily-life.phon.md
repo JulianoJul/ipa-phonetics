@@ -19,7 +19,8 @@ focus:
 - yod-drop
 - elision
 - assimilation
-instructions: Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. En ten minutes, /n/ se asimila opcionalmente a [m]. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA.
+- intrusion
+instructions: Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. En ten minutes, /n/ se asimila opcionalmente a [m]. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA. En She always y window and se seleccionan glides [j] y [w] entre vocales.
 ---
 ::: block
 @phrase tone=fall
@@ -35,7 +36,7 @@ she{[weak-form:ʃi]} [stress:turns]{[stress:tɜːrnz]}~[stress:off]{[stress:ɔː
 
 ::: block
 @phrase tone=fall
-She{[weak-form:ʃi]}~[stress:al]ways{[stress:ˈɔːl][weak-form:weɪz]} [stress:drinks]{[stress:drɪŋks]}~a{[weak-form:ə]} [stress:glass]{[stress:glæs]}~of{[weak-form:əv]} [stress:wa]ter{[stress:ˈwɑː][flap:ɾ][weak-form:ər]} be[stress:fore]{[weak-form:bɪ][stress:ˈfɔːr]} [stress:break]fast{[stress:ˈbrɛk][weak-form:fəst]}.
+She{[weak-form:ʃi]j}~[intrusion][stress:al]ways{[stress:ˈɔːl][weak-form:weɪz]} [stress:drinks]{[stress:drɪŋks]}~a{[weak-form:ə]} [stress:glass]{[stress:glæs]}~of{[weak-form:əv]} [stress:wa]ter{[stress:ˈwɑː][flap:ɾ][weak-form:ər]} be[stress:fore]{[weak-form:bɪ][stress:ˈfɔːr]} [stress:break]fast{[stress:ˈbrɛk][weak-form:fəst]}.
 :::
 
 ::: block
@@ -47,7 +48,7 @@ She{[weak-form:ʃi]} [stress:makes]{[stress:meɪks]} [stress:scram]bled{[stress:
 
 ::: block
 @phrase tone=fall
-She{[weak-form:ʃi]} [stress:sits]{[stress:sɪts]} by{[weak-form:baɪ]} the{[weak-form:ðə]} [stress:win]dow{[stress:ˈwɪn][weak-form:doʊ]}~and{[weak-form:ən]} [stress:reads]{[tense:riːdz]} the{[weak-form:ðə]} [stress:news]{[yod-drop:n][tense:uːz]}.
+She{[weak-form:ʃi]} [stress:sits]{[stress:sɪts]} by{[weak-form:baɪ]} the{[weak-form:ðə]} [stress:win]dow{[stress:ˈwɪn][weak-form:doʊ]w}~[intrusion]and{[weak-form:ən]} [stress:reads]{[tense:riːdz]} the{[weak-form:ðə]} [stress:news]{[yod-drop:n][tense:uːz]}.
 :::
 
 ::: block

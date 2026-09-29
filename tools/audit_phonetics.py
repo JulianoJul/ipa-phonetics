@@ -48,9 +48,15 @@ def reading_audit(reading: Reading, phenomena: dict[str, Any]) -> dict[str, Coun
                 for segment in token.orthography:
                     for name in segment.marks:
                         add_mark(name, "orthography")
+                # A single annotated sound can be split into adjacent segments
+                # when one part carries another mark (e.g. /k/ + /t̚/ in /kt̚/).
+                # Count the contiguous span once, not once per segment.
+                preceding: set[str] = set()
                 for segment in token.ipa:
-                    for name in segment.marks:
+                    current = set(segment.marks)
+                    for name in current - preceding:
                         add_mark(name, "ipa")
+                    preceding = current
                 ipa = "".join(segment.value for segment in token.ipa)
                 schwas = ipa.count("ə")
                 diphthongs = sum(ipa.count(symbol) for symbol in DIPHTHONGS)

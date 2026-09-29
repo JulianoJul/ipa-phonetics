@@ -62,7 +62,7 @@ marks:
     label: Yod /j/ omitida
     legend:
       group: Consonantes y procesos
-      text: j̶
+      text: j
       explanation: El sonido /j/ no se realiza
   flap:
     cssClass: sp-flap
@@ -100,7 +100,7 @@ marks:
     label: Elisión
     legend:
       group: Consonantes y procesos
-      text: t̶ → ∅
+      text: t → ∅
       explanation: Un segmento no se realiza
   assimilation:
     cssClass: sp-assim
@@ -112,6 +112,35 @@ marks:
       group: Consonantes y procesos
       text: n→m · tʃ · dʒ
       explanation: Un sonido adopta rasgos del sonido vecino
+  intrusion:
+    cssClass: sp-intrusion
+    targets: [boundary]
+    focusKey: intrusion
+    label: Intrusión vocálica [j] o [w]
+    boundaryMarker: j/w
+    legend:
+      group: Consonantes y procesos
+      text: j/w
+      explanation: Entre vocales se realiza [j] o [w]; el IPA incluye el glide
+  gemination:
+    cssClass: sp-gemination
+    targets: [boundary]
+    focusKey: gemination
+    label: Geminación consonántica
+    boundaryMarker: Cː
+    legend:
+      group: Consonantes y procesos
+      text: tː
+      explanation: Dos consonantes iguales forman una articulación sostenida
+  unreleased-stop:
+    cssClass: sp-unreleased
+    targets: [ipa]
+    focusKey: unreleased-stop
+    label: Oclusiva sin liberación
+    legend:
+      group: Consonantes y procesos
+      text: t̚
+      explanation: La oclusiva se articula sin liberación audible; no desaparece
   combination:
     cssClass: sp-comb
     targets: [boundary]
@@ -240,6 +269,9 @@ auditTargets:
   yod-drop: {minimum: 4}
   combination: {minimum: 3, minimumReadings: 2}
   cluster: {minimum: 2, minimumReadings: 2}
+  intrusion: {minimum: 2}
+  gemination: {minimum: 1}
+  unreleased-stop: {minimum: 1}
 
 focus:
   schwa: Schwa
@@ -250,6 +282,9 @@ focus:
   linking: Linking
   intonation: Entonación
   assimilation: Asimilación
+  intrusion: Intrusión vocálica
+  gemination: Geminación
+  unreleased-stop: Oclusiva sin liberación
   glottalization: Glotalización
   elision: Elisión
   combination: Combinación consonántica

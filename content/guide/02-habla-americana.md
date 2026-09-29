@@ -112,6 +112,7 @@ nativo** y para **sonar natural**.
 #### 4.1 Concatenación (Linking)
 
 Las palabras se unen sin pausa. El patrón más frecuente es **consonante final + vocal inicial**.
+También puede haber continuidad en un límite vocal → consonante, sin necesitar otra marca fonética.
 
 | Tipo                  | Ejemplo escrito    | Se escucha como      |
 |-----------------------|--------------------|----------------------|
@@ -121,17 +122,19 @@ Las palabras se unen sin pausa. El patrón más frecuente es **consonante final 
 
 #### 4.2 Intrusión
 
-Se inserta un sonido de transición /w/, /j/ o /r/ **entre dos vocales** de palabras distintas
-para facilitar la articulación:
+En una realización seleccionada, puede aparecer una transición **[j]** o **[w]** entre las
+vocales de dos palabras distintas. En GA rótico la /r/ pronunciada pertenece a la palabra
+que la contiene; aquí no se postula una /r/ intrusa. Una secuencia V + V no obliga a insertar
+un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción.
 
-| Sonido intrusivo | Contexto               | Ejemplo                        |
+| Glide realizado | Contexto               | Ejemplo                        |
 |-----------------|------------------------|--------------------------------|
 | /w/             | Tras /uː/, /oʊ/, /aʊ/  | *do(w) it* /duːwɪt/ · *go(w) on* /goʊwɑn/ |
 | /j/             | Tras /iː/, /eɪ/, /aɪ/  | *see(j) it* /siːjɪt/ · *I(j) am* /aɪjæm/ |
 
 #### 4.3 Elisión
 
-**Eliminación de sonidos** en habla rápida:
+**Eliminación real de sonidos** en habla rápida (no equivale a conservar una oclusiva sin liberarla):
 
 | Sonido elidido | Contexto                | Ejemplo                               |
 |---------------|-------------------------|---------------------------------------|
@@ -142,7 +145,10 @@ para facilitar la articulación:
 
 #### 4.4 Asimilación
 
-Dos sonidos adyacentes **se fusionan en uno nuevo**:
+La influencia de un sonido vecino puede manifestarse como **coalescencia** o como cambio de
+**lugar de articulación**. Solo se anota cuando la realización seleccionada escribe el resultado.
+
+**Coalescencia con /j/** (la secuencia produce un sonido nuevo):
 
 | Combinación    | Resultado | Ejemplo                              |
 |----------------|-----------|--------------------------------------|
@@ -150,12 +156,20 @@ Dos sonidos adyacentes **se fusionan en uno nuevo**:
 | /d/ + /j/      | /dʒ/      | *did you* → /dɪ**dʒ**ə/              |
 | /s/ + /j/      | /ʃ/       | *miss you* → /mɪ**ʃ**ə/              |
 | /z/ + /j/      | /ʒ/       | *as you* → /æ**ʒ**ə/                 |
-| /n/ + /m/      | /m:/      | *ten men* → /tɛ**m:**ɛn/             |
+
+**Asimilación de lugar** (el sonido cambia de lugar ante el vecino):
+
+| Secuencia | Resultado seleccionado | Ejemplo |
+|-----------|-------------------------|---------|
+| /n/ + /m/ | [m] + [m] | *ten minutes* → [tɛm ˈmɪnɪts] |
+| /n/ + /k/ | [ŋ] + [k] | *in case* → [ɪŋ keɪs] (variante posible) |
 
 #### 4.5 Geminación
 
 Cuando dos consonantes **idénticas** se encuentran en los límites de dos palabras, se fusionan
 en un sonido **único y alargado**, no se pronuncian dos veces separadas:
+
+La duración [ː] debe figurar en el IPA para marcar `gemination`; no se trata de elisión.
 
 | Ejemplo       | Se escucha       | Nota                      |
 |---------------|-----------------|---------------------------|
@@ -163,10 +177,17 @@ en un sonido **único y alargado**, no se pronuncian dos veces separadas:
 | *bad dog*     | /bæ**dː**ɑg/    | Una sola /d/ larga        |
 | *black cat*   | /blæ**kː**æt/   | Una sola /k/ larga        |
 
-#### 4.6 Combinación Consonántica
+#### 4.6 Oclusiva sin liberación
+
+Una oclusiva [p̚], [t̚] o [k̚] conserva su cierre ante otra consonante, pero no tiene una
+liberación audible. Por ejemplo, *that day* [ðæt̚ deɪ]. La /t/ **no desaparece**: no debe
+confundirse con la elisión de /t/ ni con una sustitución glotal [ʔ].
+
+#### 4.7 Combinación Consonántica
 
 Cuando dos consonantes **diferentes** se encuentran en límites de palabras y **no hay
-asimilación ni elisión**, ambas deben pronunciarse íntegras. Es lo opuesto a la geminación.
+asimilación ni elisión**, ambas deben conservarse. La primera puede no tener liberación audible;
+esto no la convierte en una consonante omitida. Es diferente de la geminación.
 
 | Ejemplo        | Pronunciación            | Nota                          |
 |----------------|--------------------------|-------------------------------|

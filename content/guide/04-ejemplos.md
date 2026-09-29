@@ -41,12 +41,12 @@ Estos ejemplos combinan transcripción fonémica, realizaciones frecuentes y con
 
 **GA natural:**
 
-`ˈlæst ˈnaɪt, ðə ˈwɑɾɚ ˈmeɪ dʒə ˈsɪk`
+`ˈlæs ˈnaɪt, ðə ˈwɑɾɚ ˈmeɪ dʒə ˈsɪk`
 
 **Notas de pronunciación:**
 - Nivelado en last night: sintagma inicial suspendido.
 - Descendente en el resto: declarativa, núcleo en sick.
-- Elisión: /t/ de last puede omitirse ante /n/ en habla rápida; la /t/ de night se conserva aquí antes de la pausa.
+- Elisión seleccionada: /t/ de last no aparece ante /n/; la /t/ de night se conserva aquí antes de la pausa.
 - Flap ɾ en water.
 - Asimilación: made you /d/+/j/ → [dʒ].
 
@@ -93,3 +93,36 @@ Estos ejemplos combinan transcripción fonémica, realizaciones frecuentes y con
 - Caída-subida: implica "pero no todo lo demás me gustó".
 - Rhoticidad: /ɔ˞/ en story.
 - /ˈɪntrəstɪŋ/ — pronunciación común de 3 sílabas en GA, con reducción en la sílaba media.
+
+## Ejemplo 7 — Intrusión [j]
+
+**Texto:** She always drinks water.
+
+**Forma sin glide señalado:** `/ʃi ˈɔːlweɪz drɪŋks ˈwɑːɾər/`
+
+**Realización seleccionada:** `[ʃij ˈɔːlweɪz drɪŋks ˈwɑːɾər]`
+
+**Nota:** En *She always*, [j] conecta dos vocales. Linking indica continuidad; `intrusion`
+solo se usa porque [j] está escrito en la realización seleccionada.
+
+## Ejemplo 8 — Geminación [pː]
+
+**Texto:** Sleep plays a crucial role.
+
+**Forma sin duración señalada:** `/sliːp pleɪz ə ˈkruːʃəl roʊl/`
+
+**Realización seleccionada:** `[sliːpːleɪz ə ˈkruːʃəl roʊl]`
+
+**Nota:** En *sleep plays*, /p + p/ se articula una sola vez con duración [pː]; no se
+etiqueta como elisión ni como combinación de consonantes distintas.
+
+## Ejemplo 9 — Oclusiva sin liberación [t̚]
+
+**Texto:** That day.
+
+**Forma cuidadosa:** `/ðæt deɪ/`
+
+**Realización seleccionada:** `[ðæt̚ deɪ]`
+
+**Nota:** [t̚] sigue siendo una /t/ articulada antes de /d/: no equivale a [ðæ deɪ]
+ni a una sustitución por [ʔ].

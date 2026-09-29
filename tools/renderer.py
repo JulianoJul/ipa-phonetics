@@ -28,6 +28,23 @@ def _render_segments(segments: list[Segment], target: str, phenomena: dict[str, 
     return "".join(_segment_html(segment, target, phenomena) for segment in segments)
 
 
+def _preview_attributes(token: Token, tone: str) -> str:
+    effects = [mark for segment in token.orthography + token.ipa for mark in segment.marks]
+    if token.boundary_after.connected:
+        effects.append("linking")
+    effects.extend(token.boundary_after.phenomena)
+    if tone != "none":
+        effects.append(f"tone-{tone}")
+    orth = "".join(segment.value for segment in token.orthography)
+    ipa = "".join(segment.value for segment in token.ipa)
+    return (
+        f' data-preview-word="{escape(orth, quote=True)}"'
+        f' data-preview-ipa="{escape(ipa, quote=True)}"'
+        f' data-preview-effects="{escape(" ".join(dict.fromkeys(effects)), quote=True)}"'
+        ' tabindex="0" role="button"'
+    )
+
+
 def _token_html(token: Token, tone: str, phenomena: dict[str, Any]) -> str:
     orth = _render_segments(token.orthography, "orthography", phenomena)
     ipa = _render_segments(token.ipa, "ipa", phenomena)
@@ -37,9 +54,26 @@ def _token_html(token: Token, tone: str, phenomena: dict[str, Any]) -> str:
     if tone_class:
         ipa = f'<span class="{escape(tone_class, quote=True)}">{ipa}</span>'
     return (
-        f'<span class="wt"><span class="el">{before}{orth}{after}</span>'
+        f'<span class="wt"{_preview_attributes(token, tone)}><span class="el">{before}{orth}{after}</span>'
         f'<span class="fl">{before}{ipa}{after}</span></span>'
     )
+
+
+def _token_orthography_line_html(token: Token, tone: str, phenomena: dict[str, Any]) -> str:
+    orth = _render_segments(token.orthography, "orthography", phenomena)
+    before = escape(token.punctuation_before, quote=False)
+    after = escape(token.punctuation_after, quote=False)
+    return f'<span class="ipa-line-word el"{_preview_attributes(token, tone)}>{before}{orth}{after}</span>'
+
+
+def _token_ipa_line_html(token: Token, tone: str, phenomena: dict[str, Any]) -> str:
+    ipa = _render_segments(token.ipa, "ipa", phenomena)
+    before = escape(token.punctuation_before, quote=False)
+    after = escape(token.punctuation_after, quote=False)
+    tone_class = phenomena["tones"].get(tone, {}).get("cssClass")
+    if tone_class:
+        ipa = f'<span class="{escape(tone_class, quote=True)}">{ipa}</span>'
+    return f'<span class="ipa-line-word fl"{_preview_attributes(token, tone)}>{before}{ipa}{after}</span>'
 
 
 def _boundary_html(token: Token, phenomena: dict[str, Any]) -> str:
@@ -54,8 +88,14 @@ def _boundary_html(token: Token, phenomena: dict[str, Any]) -> str:
     for name in boundary.phenomena:
         definition = phenomena["marks"].get(name, {})
         css_class = escape(definition.get("cssClass", ""), quote=True)
-        text = escape(definition.get("boundaryMarker", name), quote=False)
-        label = escape(definition.get("label", name), quote=True)
+        text = definition.get("boundaryMarker", name)
+        left_ipa = "".join(segment.value for segment in token.ipa)
+        if name == "intrusion" and left_ipa.endswith(("j", "w")):
+            text = left_ipa[-1]
+        elif name == "gemination" and left_ipa.endswith("ː"):
+            text = left_ipa[-2:]
+        text = escape(text, quote=False)
+        label = escape(f'{definition.get("label", name)}: [{text}]' if name in {"intrusion", "gemination"} else definition.get("label", name), quote=True)
         pieces.append(f'<span class="{css_class}" data-mark="{escape(name, quote=True)}" aria-label="{label}" title="{label}">{text}</span>')
     if not pieces:
         return ""
@@ -92,6 +132,35 @@ def render_block(block: Block, phenomena: dict[str, Any]) -> Markup:
     return Markup("\n".join(pieces))
 
 
+def _full_block_html(block: Block, target: str, phenomena: dict[str, Any]) -> Markup:
+    pieces = ['<p class="reading-full-paragraph">']
+    if block.speaker:
+        pieces.append(f'<span class="speaker">{escape(block.speaker, quote=False)}:</span>&#32;')
+    for phrase_index, phrase in enumerate(block.phrases):
+        if phrase_index:
+            pieces.append("&#32;")
+        if phrase.pause_before != "none":
+            pause = escape(phrase.pause_before, quote=True)
+            pieces.append(f'<span class="pause pause-{pause}" aria-label="pausa breve"> </span>')
+        tone_index = _tone_index(phrase)
+        for index, token in enumerate(phrase.tokens):
+            if index:
+                pieces.append("&#32;")
+            tone = phrase.tone if index == tone_index else "none"
+            if target == "orthography":
+                pieces.append(_token_orthography_line_html(token, tone, phenomena))
+            else:
+                pieces.append(_token_ipa_line_html(token, tone, phenomena))
+                boundary = _boundary_html(token, phenomena)
+                if boundary:
+                    pieces.append(boundary)
+    pieces.append("</p>")
+    if target == "ipa":
+        for note in block.notes:
+            pieces.append(f'<span class="fnote">{escape(note, quote=False)}</span>')
+    return Markup("\n".join(pieces))
+
+
 def render_reading(reading: Reading, phenomena: dict[str, Any]) -> dict[str, Any]:
     meta = reading.metadata
     focus_labels = phenomena.get("focus", {})
@@ -107,6 +176,8 @@ def render_reading(reading: Reading, phenomena: dict[str, Any]) -> dict[str, Any
         "focus": [focus_labels.get(item, item) for item in meta.focus],
         "instructions": meta.instructions,
         "blocks": [render_block(block, phenomena) for block in reading.blocks],
+        "full_orthography": [_full_block_html(block, "orthography", phenomena) for block in reading.blocks],
+        "full_ipa": [_full_block_html(block, "ipa", phenomena) for block in reading.blocks],
     }
 
 
@@ -193,5 +264,11 @@ def render_app(root: Path, readings: list[Reading], phenomena: dict[str, Any]) -
         "marks": phenomena["marks"],
         "legend_groups": _legend_groups(phenomena),
         "tones": {key: value for key, value in phenomena["tones"].items() if key != "none"},
+        "preview_definitions": {
+            **{key: {"label": definition["label"], "explanation": definition["legend"]["explanation"]}
+               for key, definition in {**phenomena["marks"], **phenomena.get("boundaries", {})}.items() if "legend" in definition},
+            **{f"tone-{key}": {"label": f"Entonación: {definition['label']}", "explanation": "Movimiento tonal de la palabra marcada."}
+               for key, definition in phenomena["tones"].items() if key != "none"},
+        },
     }
     return build_environment(root).get_template("app.html.j2").render(**context)
