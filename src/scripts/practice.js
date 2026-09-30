@@ -155,7 +155,7 @@
     const layoutControls = [...document.querySelectorAll("[data-ipa-layout]")];
     if (layoutControls.length) {
       const saved = get(IPA_LAYOUT_KEY);
-      const initial = saved === "paired" ? "paired" : "interlinear";
+      const initial = saved === "interlinear" ? "interlinear" : "paired";
       for (const control of layoutControls) {
         control.checked = control.value === initial;
         control.addEventListener("change", () => {

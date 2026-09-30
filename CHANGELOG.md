@@ -5,9 +5,10 @@
 - Integradas intrusión [j]/[w], geminación y oclusiva sin liberación en la guía y ejemplos seleccionados de Daily Life, Science y Travel; IPA y marcas nuevas registradas en `audit/approved_changes.yml`.
 - Reorganizada la asimilación en coalescencia y cambio de lugar; la intrusión de /r/ queda fuera del modelo GA rótico.
 - La muestra de yod omitida usa una `j` tachada mediante CSS, no una marca Unicode combinante, para renderizarse en móvil y Firefox.
+- La presentación completa queda primera y predeterminada en Ajustes de lectura; se quita «(actual)» de la opción interlineal.
 - Corregido el contraste de las cabeceras de tablas de la Guía IPA en tema oscuro: la tinta sigue el fondo del tema en lugar de permanecer blanca sobre el acento azul claro.
 - Añadido en Práctica un ajuste de tamaño IPA (100–200%), persistente por navegador y aplicado solo a las transcripciones fonéticas.
-- Añadida una presentación alternativa con toda la lectura ortográfica primero y todo el IPA después; la vista interlineal sigue siendo la predeterminada. Se reunieron los cuatro ajustes de lectura y se añadieron fichas offline de fenómenos por palabra para ratón, teclado y toque.
+- Añadida una presentación con toda la lectura ortográfica primero y todo el IPA después; la vista interlineal sigue disponible como alternativa. Se reunieron los cuatro ajustes de lectura y se añadieron fichas offline de fenómenos por palabra para ratón, teclado y toque.
 
 ## 0.2.0 — 2026-09-27
 

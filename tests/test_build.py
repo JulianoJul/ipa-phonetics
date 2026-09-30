@@ -23,8 +23,9 @@ def test_build_generates_one_self_contained_document() -> None:
     assert 'min="100" max="200" step="10" value="100" data-ipa-font-scale' in app
     assert "phonetics.ipaScale" in app
     assert "--ipa-font-scale" in app
-    assert 'name="ipa-layout" value="interlinear"' in app
-    assert 'name="ipa-layout" value="paired"' in app
+    assert 'name="ipa-layout" value="paired" data-ipa-layout checked> Lectura completa arriba, IPA completo debajo' in app
+    assert 'name="ipa-layout" value="interlinear" data-ipa-layout> Palabra e IPA juntos</label>' in app
+    assert "Palabra e IPA juntos (actual)" not in app
     assert "phonetics.ipaLayout" in app
     assert 'class="read-block reading-full"' in app
     assert 'class="reading-full-text"' in app and 'class="reading-full-ipa"' in app
