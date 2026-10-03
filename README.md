@@ -1,46 +1,101 @@
-# IPA — Fonética del inglés americano
+# IPA Phonetics — American English Guide & Practice Toolkit
 
-Herramientas para generar una guía de pronunciación y lecturas fonéticas offline. El proyecto produce un único HTML autónomo que se puede abrir directamente con `file://`:
+A Python static compiler, schema validator, and phonetic auditing toolkit for building a self-contained, 100% offline General American (GA) English pronunciation guide and reading-practice application.
 
-- `dist/ipa.html` (Guía y Práctica en una sola aplicación)
+Running the compiler produces a single standalone HTML file that opens directly via `file://` with zero external requests, zero local server requirements, and embedded typography:
 
-## Requisitos
+- `dist/ipa.html` — unified Pronunciation Guide (in Spanish) and interactive Reading Practice app (five annotated English passages with connected-speech IPA)
 
-- Python 3.11 o superior.
-- Dependencias del proyecto instaladas en un entorno virtual.
+## Features
 
-## Preparar el entorno
+- **Single-file offline build (`tools/build.py`)**: Compiles Markdown guide chapters, custom `.phon.md` annotated readings, Jinja2 templates, CSS/JS, and WOFF2 font subsets (`Source Serif 4` and `Source Code Pro`) into `dist/ipa.html`.
+- **Custom `.phon.md` parser & schema validation (`tools/phon_parser.py`, `tools/validator.py`)**:
+  - Parses `WORD{IPA}` tokens, inline/combined phonetic marks (`[mark:text]`, `+`), connected-speech boundary links (`~`, `~[combination]`, `~[assimilation]`, `~[intrusion]`, `~[gemination]`), and `@phrase` intonation/pause directives.
+  - Validates YAML frontmatter against [`schema/reading.schema.json`](schema/reading.schema.json) and enforces phenomenon definitions and scopes from [`schema/phenomena.yml`](schema/phenomena.yml) with file, line, and column diagnostics.
+- **Strict HTML & accessibility verification**: `--strict` and `--check` validate single-document integrity, ARIA tab/panel bindings, zero external assets, and zero inline event handlers. Atomic output guarantees `dist/ipa.html` stays intact if validation fails.
+- **Phonetic audit pipeline (`tools/audit_phonetics.py`)**:
+  - `make audit` reports phenomenon distribution across all five readings and verifies that every declared pedagogical focus has real examples.
+  - `make audit-boundaries` inventories every contiguous word-to-word boundary across all passages into [`audit/boundaries.md`](audit/boundaries.md).
+  - [`audit/approved_changes.yml`](audit/approved_changes.yml) maintains an auditable changelog of approved IPA realizations, cross-checked against historical baseline transcripts by `tests/test_legacy_parity.py`.
+- **Accessible offline reading UX**:
+  - Paired full-text/full-IPA layout (default) alongside interlinear word-by-word view.
+  - Toggleable IPA visibility, stress highlighting, light/dark themes, and 100%–200% IPA font scaling with graceful degradation when browser storage is blocked.
+  - Interactive word-detail popovers accessible via mouse hover, keyboard focus, and touch.
+
+## Project Structure
+
+```text
+.
+├── content/
+│   ├── guide/                 # Five GA phonetics guide chapters (Markdown)
+│   ├── readings/              # Five annotated reading passages (.phon.md)
+│   └── legend_guide.md        # Canonical reference for phonetic legend marks
+├── schema/
+│   ├── phenomena.yml          # Registered phonetic marks, boundaries, tones, and scopes
+│   └── reading.schema.json    # JSON Schema for reading YAML frontmatter
+├── audit/
+│   ├── approved_changes.yml   # Traceable manifest of approved IPA variants
+│   ├── boundaries.md          # Generated word-boundary inventory across all readings
+│   ├── current_coverage.yml   # Phenomenon coverage baseline
+│   └── interface-review.md    # Offline UI & accessibility verification notes
+├── src/
+│   ├── templates/             # Jinja2 HTML templates (app, base, guide, practice)
+│   ├── styles/                # Theme tokens, layout, typography, and phonetic styles
+│   ├── scripts/               # Offline tab routing, reading settings, and word popovers
+│   └── fonts/                 # Embedded WOFF2 subsets and SIL OFL licenses
+├── tools/                     # Parser, validator, renderer, CLI builder, phonetic auditor
+├── tests/                     # Pytest suite covering parser, validation, build, audit, parity
+├── dist/
+│   └── ipa.html               # Prebuilt standalone offline application (generated)
+├── PRODUCT.md                 # Product scope, users, constraints, and principles
+├── CHANGELOG.md               # Project history and migration provenance
+├── Makefile                   # Audit and review-bundle helper targets
+└── pyproject.toml             # Python 3.11+ package and test configuration
+```
+
+## Setup
+
+Requires **Python 3.11+**.
+
+Using [uv](https://docs.astral.sh/uv/) (recommended):
+
+```bash
+uv sync --extra dev
+```
+
+Or with standard `venv` and `pip`:
 
 ```bash
 python3 -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-## Validar, compilar y probar
+## Build, Test & Audit
 
 ```bash
-python -m pytest
-python3 -m tools.build --strict
-python3 -m tools.build --check
-make audit
+# Run the full test suite (parser, validator, renderer, build, audit, legacy parity)
+uv run pytest
+
+# Validate all sources and rebuild dist/ipa.html
+uv run python -m tools.build --strict
+
+# Verify dist/ipa.html is up to date without writing
+uv run python -m tools.build --check
+
+# Run strict phonetic coverage audit across all five readings
+uv run python -m tools.audit_phonetics --strict
+# or: make audit
+
+# Regenerate the contiguous word-boundary inventory in audit/boundaries.md
+make audit-boundaries
 ```
 
-El build valida todas las fuentes antes de escribir resultados. Si encuentra errores, conserva intactos los HTML anteriores de `dist/`.
+> **Note:** `dist/ipa.html` is a generated artifact. Edit content under `content/`, schemas under `schema/`, or UI templates/styles/scripts under `src/`, then rebuild with `python -m tools.build --strict`.
 
-## Editar contenido
+## Reading Format (`.phon.md`)
 
-- Guía: `content/guide/*.md`
-- Lecturas: `content/readings/*.phon.md`
-- Fenómenos y clases disponibles: `schema/phenomena.yml`
-- Variantes fonéticas aprobadas: `audit/approved_changes.yml`
-- Plantillas, estilos y JavaScript: `src/`
-
-Los archivos de `dist/` son generados. No se editan a mano.
-
-### Formato de las lecturas
-
-Cada archivo `.phon.md` comienza con metadatos YAML entre `---`; los campos obligatorios y sus valores están definidos en `schema/reading.schema.json`. El contenido se organiza en bloques `::: block ... :::` y frases introducidas por `@phrase`:
+Each `.phon.md` file starts with YAML frontmatter validated by [`schema/reading.schema.json`](schema/reading.schema.json), followed by `::: block ... :::` sections (with optional `speaker="Name"` for dialogues) and `@phrase` directives:
 
 ```text
 ::: block
@@ -49,71 +104,14 @@ walked{wɔːkt}~[combination]down{daʊn}.
 :::
 ```
 
-- Cada palabra se escribe `ORTOGRAFÍA{IPA}`. La puntuación va después de `}`.
-- El IPA de cada token es su fragmento de la realización conectada, no una entrada de diccionario. En `sleep{sliːpː}~[gemination]plays{leɪz}`, [pː] es compartida y se escribe una sola vez a la izquierda; los glides de intrusión también se asignan a la izquierda. Los espacios entre fragmentos no representan pausas.
-- Una marca dentro de la palabra usa `[marca:texto]`; se pueden combinar marcas con `+`. Por ejemplo, `[elision:h]er{[weak-form:ər]}` marca la /h/ omitida en la ortografía y la forma débil en el IPA.
-- `~` une palabras contiguas y señala linking. Puede llevar una marca de límite, como `~[combination]` o `~[assimilation]`; una marca de límite no lleva `:texto`.
-- `~[intrusion]` requiere [j] o [w] escrito al final del IPA de la palabra izquierda y una vocal inicial a la derecha. `~[gemination]` requiere consonantes idénticas y [Cː] escrito una sola vez en el IPA unido; la consonante de la palabra derecha se integra en esa articulación y no se repite en su columna IPA. `[unreleased-stop:t̚]` señala un cierre que se conserva sin liberación; nunca equivale a `[elision:t]`.
-- `@phrase` admite `tone` (`none`, `fall`, `rise`, `fall-rise`, `level` o `high-rise`), `pauseBefore` (`none`, `short` o `medium`) y `toneTarget` (`last` o el índice de una palabra, desde 1). En bloques de diálogo se indica el hablante: `::: block speaker="Nombre"`.
-- Los nombres de marcas y el alcance donde se permiten se definen en `schema/phenomena.yml`; el build valida la sintaxis y los datos.
+- **Tokens**: Written `ORTHOGRAPHY{IPA}` with trailing punctuation placed after `}`. Each token stores its connected-speech IPA fragment rather than an isolated dictionary citation.
+- **Inline marks**: Written `[mark:text]` and combinable with `+` (e.g., `[elision:h]er{[weak-form:ər]}`).
+- **Boundaries**: `~` connects adjacent words for linking and accepts boundary marks without `:text`, such as `~[combination]`, `~[assimilation]`, `~[intrusion]` (requiring final `[j]`/`[w]` before a vowel), or `~[gemination]` (requiring shared `[Cː]` without duplicating the consonant on the right token).
+- **Phrases**: `@phrase` supports `tone` (`none`, `fall`, `rise`, `fall-rise`, `level`, `high-rise`), `pauseBefore` (`none`, `short`, `medium`), and `toneTarget` (`last` or a 1-based word index).
+- **Registry**: Allowed mark keys, scopes, and canonical labels are defined in [`schema/phenomena.yml`](schema/phenomena.yml) and documented in [`content/legend_guide.md`](content/legend_guide.md).
 
-`make audit` resume marcas por alcance y cobertura por lectura. El recuento sirve para detectar huecos, no sustituye una revisión fonética. Las variantes de pronunciación nuevas se documentan y requieren aprobación antes de incorporarse.
+## Documentation & Licenses
 
-`make audit-boundaries` revisa **todos** los pares de palabras contiguas de las cinco lecturas y genera `audit/boundaries.md`, incluidas las transiciones de frase y bloque. Clasifica los bordes del IPA seleccionado y enumera las marcas sin añadirlas automáticamente. `combination` y las demás marcas son ejemplos didácticos seleccionados; `focus` solo recoge objetivos pedagógicos. La geminación exige [Cː] explícita sin duplicar C en el token siguiente; su origen se revisa fonéticamente, no comparando letras. En `audit/approved_changes.yml`, `supersededBy` enlaza una variante anterior con la selección aprobada posterior sin borrar el historial.
-
-En **Práctica → Ajustes de lectura** están juntos los controles para mostrar IPA, marcar el acento, ampliar el IPA y elegir entre la vista interlineal (palabra e IPA juntos) o toda la lectura ortográfica seguida de toda la transcripción IPA. Las preferencias se guardan localmente. Al pasar el ratón, enfocar o tocar una palabra en cualquier vista, aparece una ficha offline con su transcripción y las marcas explícitas aplicadas (o la indicación de que no hay marcas); se cierra con Escape o al tocar fuera.
-
-La selección de lectura aparece primero; la simbología y los objetivos detallados se despliegan cuando se necesitan. El IPA parte de 16 px con la configuración normal del navegador, también en móvil, y admite ampliación hasta el 200%. Las tablas de la guía tienen desplazamiento horizontal propio y acceso por teclado. Los controles siguen funcionando cuando el navegador bloquea el almacenamiento, aunque entonces las preferencias no se conservan al recargar.
-
-## Offline y tipografías
-
-CSS, JavaScript, contenido y subsets WOFF2 se incrustan durante la generación. Las licencias SIL Open Font License están en `src/fonts/`. No se requieren Google Fonts, `fetch()` ni servidor local.
-
-## Preparar paquetes para revisión por IA
-
-### Proyecto completo: código y contenido
-
-```bash
-make ai-review-all
-```
-
-Genera `revision_ia.md` con código, contenido, configuración, pruebas y documentación; añade `legacy/` si está disponible. Excluye los binarios y el HTML generado.
-
-### Solo contenido editorial
-
-```bash
-make ai-review-content
-```
-
-Genera `revision_contenido_ia.md` con las cinco secciones de la Guía, las cinco prácticas y `content/legend_guide.md`. Puedes cambiar la ruta con `AI_CONTENT_REVIEW_FILE=/ruta/archivo.md`. Este paquete está pensado para revisar corrección, coherencia y correspondencia entre las lecturas y las leyendas.
-
-### Solo código y configuración técnica
-
-```bash
-make ai-review-code
-```
-
-Genera `revision_codigo_ia.md` con `src/`, `tools/`, `tests/`, `schema/`, `Makefile` y `pyproject.toml`. Excluye la guía editorial, las prácticas, los manifiestos de auditoría y el producto compilado.
-
-Los tres paquetes se ignoran en Git. Puedes cambiar sus rutas con `AI_REVIEW_FILE`, `AI_CONTENT_REVIEW_FILE` y `AI_CODE_REVIEW_FILE`, respectivamente.
-
-## Diseño de interfaz con Impeccable (OpenCode)
-
-Impeccable está instalado solo para este proyecto en `.opencode/`, sin hooks automáticos. Abre OpenCode desde esta carpeta y usa estos comandos en el chat, no en Bash:
-
-```text
-/impeccable init
-/impeccable audit src/
-/impeccable critique la interfaz de la guía y la práctica
-/impeccable polish la interfaz, conservando el contenido fonético y el funcionamiento offline
-```
-
-`init` prepara el contexto del producto; `audit` y `critique` revisan sin aplicar cambios. Para mejoras, trabaja sobre `src/` y regenera el HTML con el build habitual. No edites `dist/` a mano ni cambies las transcripciones IPA como parte de un ajuste visual.
-
-La instalación usa el CLI oficial (`npx impeccable install --providers=opencode --scope=project --no-hooks`). El ejecutable local de Impeccable se ignora en Git; la skill y sus referencias se pueden versionar. No se han modificado las dependencias de Python ni la interfaz durante la configuración.
-
-## Migración
-
-Los documentos previos no se distribuyen como producto. Si se dispone de una copia local en `legacy/`, los scripts `tools/migrate_legacy.py` y `tools/migrate_guide.py` son utilidades puntuales para repetir la extracción; no forman parte del build normal.
-
-El estado, los hashes originales y las discrepancias de contenido detectadas están en **Registro de migración**, en `CHANGELOG.md`.
+- **Product specification & principles**: [`PRODUCT.md`](PRODUCT.md)
+- **Release history & migration hashes**: [`CHANGELOG.md`](CHANGELOG.md)
+- **Embedded font licenses**: SIL Open Font License files under `src/fonts/` (`SourceSerif4-OFL.txt`, `SourceCodePro-OFL.txt`)
