@@ -22,11 +22,12 @@ focus:
 - combination
 - cluster
 - unreleased-stop
-instructions: Distingue los diptongos aɪ y aʊ y la R americana. New muestra yod-dropping y cities incluye un flap. Se practican dos elisiones de /t/, el grupo /kt/ de walked y combinaciones de consonantes conservadas en límites entre palabras. En walked down la [t̚] final se conserva sin liberación audible antes de [d]; no es una tercera elisión.
+- gemination
+instructions: Distingue los diptongos aɪ y aʊ y la R americana. New muestra yod-dropping y cities incluye un flap. Se practican dos elisiones de /t/, el grupo /kt/ de walked y ejemplos de combinaciones de consonantes conservadas. En Last summer, tras elidir /t/, se selecciona una sola [sː] prolongada. En walked down la [t̚] final se conserva sin liberación audible antes de [d]; no es una tercera elisión.
 ---
 ::: block
 @phrase tone=fall
-[stress:Las][elision:t]{[stress:læs]} [stress:sum]mer{[stress:ˈsʌm][weak-form:ər]}, my{[stress:maɪ]} [stress:fam]ily{[stress:ˈfæm][weak-form:əli]}~and{[weak-form:ən]}~I{[stress:aɪ]} de[stress:cid]ed{[weak-form:dɪ][stress:ˈsaɪ][flap:ɾ][weak-form:ɪd]} to{[weak-form:tə]} [stress:drive]{[stress:draɪv]}~[combination]from{[weak-form:frəm]} New{[yod-drop:n][tense:uː]} [stress:York]{[rhotic+stress:jɔːrk]}~[combination]to{[weak-form:tə]} Los{[stress:lɑːs]}~[stress:An]geles{[stress:ˈæn][weak-form:dʒələs]}.
+[stress:Las][elision:t]{[stress:læsː]}~[gemination][stress:sum]mer{[stress:ˈʌm][weak-form:ər]}, my{[stress:maɪ]} [stress:fam]ily{[stress:ˈfæm][weak-form:əli]}~and{[weak-form:ən]}~I{[stress:aɪ]} de[stress:cid]ed{[weak-form:dɪ][stress:ˈsaɪ][flap:ɾ][weak-form:ɪd]} to{[weak-form:tə]} [stress:drive]{[stress:draɪv]}~[combination]from{[weak-form:frəm]} New{[yod-drop:n][tense:uː]} [stress:York]{[rhotic+stress:jɔːrk]}~[combination]to{[weak-form:tə]} Los{[stress:lɑːs]}~[stress:An]geles{[stress:ˈæn][weak-form:dʒələs]}.
 :::
 
 ::: block

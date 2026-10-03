@@ -19,6 +19,7 @@
   --accent: #173c70;
   --radius: 6px;
   --radius-lg: 10px;
+  --ipa-font-size: 1rem;
   --col-short: #146b36;
   --col-long: #0756a8;
   --col-team: #790078;
@@ -26,7 +27,7 @@
   --col-bossy: #995000;
   --col-hard: #820000;
   --col-soft: #a9005c;
-  --col-silent: #767676;
+  --col-silent: #6e6e6e;
   --col-suffix: #663900;
   --col-stress: #003090;
   --col-weak: #696969;
@@ -180,15 +181,17 @@ body {
   padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
 }
 button, input { font: inherit; }
-button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 200; padding: 8px 14px; background: var(--surface); color: var(--accent); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, .tw:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .page-wrap { max-width: 980px; margin: 0 auto; padding: 26px 20px 64px; }
 .site-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; border-bottom: 2.5px solid var(--accent); padding-bottom: 13px; margin-bottom: 24px; }
 .site-header h1 { margin: 0; color: var(--accent); font-size: 1.5rem; line-height: 1.25; }
 .site-header .subtitle { margin: 4px 0 0; color: var(--muted); font-size: .82rem; font-style: italic; }
-.theme-btn { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); padding: 5px 12px; cursor: pointer; font-size: .82rem; }
+.theme-btn { min-height: 44px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); padding: 5px 12px; cursor: pointer; font-size: .82rem; }
 .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 .tab-nav { display: flex; flex-wrap: wrap; gap: 3px; border-bottom: 2px solid var(--border); margin: 0 0 24px; }
-.tab-btn { color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 13px; cursor: pointer; font-size: .84rem; font-weight: 650; white-space: nowrap; }
+.tab-btn { min-height: 44px; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 13px; cursor: pointer; font-size: .84rem; font-weight: 650; white-space: nowrap; }
 .tab-btn:hover, .tab-btn[aria-selected="true"] { color: var(--accent); }
 .tab-btn[aria-selected="true"] { border-bottom-color: var(--accent); }
 .tab-panel[hidden] { display: none !important; }
@@ -207,7 +210,6 @@ code { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size:
   .tab-nav { gap: 0; }
   .tab-btn { padding: 8px 9px; font-size: .78rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 
 .guide-content { font-size: .91rem; }
 .guide-content > :first-child { margin-top: 0; }
@@ -217,6 +219,7 @@ code { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size:
 .guide-content h3 { margin: 20px 0 8px; font-size: 1.02rem; }
 .guide-content h4 { margin: 16px 0 6px; font-size: .94rem; }
 .guide-content p, .guide-content ul, .guide-content ol, .guide-content blockquote { margin: 9px 0 13px; }
+.guide-content > p, .guide-content > ul, .guide-content > ol, .guide-content > blockquote { max-width: 72ch; }
 .guide-content ul, .guide-content ol { padding-left: 1.5rem; }
 .guide-content li { margin: 3px 0; }
 .guide-content blockquote { padding: 8px 14px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); }
@@ -232,19 +235,20 @@ code { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size:
 .legend-tones { margin-top: 15px; }
 .lgd-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 13px 15px; }
 .lgd-card h3 { margin: 0 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--border); color: var(--accent); font-size: .77rem; letter-spacing: .06em; text-transform: uppercase; }
-.lgd-row { display: flex; align-items: baseline; gap: 9px; margin: 4px 0; font-size: .81rem; }
+.lgd-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; gap: 9px; margin: 4px 0; font-size: .875rem; }
+.lgd-row .desc strong { color: var(--text); }
 .lgd-row .desc, .desc { color: var(--muted); }
 .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .int-strip { display: flex; flex-wrap: wrap; gap: 9px 17px; }
 .int-strip-item { display: inline-flex; align-items: baseline; gap: 7px; font-size: .82rem; }
 @media (max-width: 600px) { .legend-grid { grid-template-columns: 1fr; } .guide-content th, .guide-content td { padding: 5px 7px; } }
 
-.controls { margin-bottom: 18px; padding: 11px 15px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.controls { margin-bottom: 10px; padding: 3px 15px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .83rem; cursor: pointer; }
 .controls input { width: 16px; height: 16px; accent-color: var(--accent); }
 .controls-tip { margin: 0; color: var(--muted); font-size: .78rem; }
 .legend { margin: 0 0 22px; }
-.legend-title { display: flex; justify-content: space-between; align-items: center; padding-bottom: 7px; border-bottom: 1px solid var(--border); color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; list-style: none; }
+.legend-title { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--border); color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; list-style: none; }
 .legend-title::-webkit-details-marker { display: none; }
 .legend-title::after { content: "▾"; color: var(--muted); transition: transform .15s ease; }
 .legend[open] > .legend-title::after { transform: rotate(180deg); }
@@ -262,11 +266,16 @@ code { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size:
 .meta-badge { padding: 3px 9px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--muted); font-size: .7rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; }
 .reading-section { margin: 0 0 34px; }
 .reading-section h2 { margin: 0 0 13px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--accent); font-size: 1.08rem; }
+.reading-objectives { margin-bottom: 12px; }
+.reading-objectives summary { min-height: 44px; padding: 8px 0; color: var(--accent); font-size: .875rem; cursor: pointer; }
+.reading-focus { margin: 0 0 10px; color: var(--muted); font-size: .875rem; }
 .read-block { margin-bottom: 1.5em; overflow-x: auto; }
 .rp { display: block; margin: 0 0 .18em; }
 .wt { display: inline-flex; flex-direction: column; align-items: center; margin: 0 3px .62em 0; line-height: 1; vertical-align: bottom; }
 .wt .el { font-size: 1.04rem; line-height: 1.5; white-space: nowrap; }
-.wt .fl { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: calc(.72rem * var(--ipa-font-scale, 1)); line-height: 1.35; white-space: nowrap; transition: opacity .15s; }
+.wt .fl { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: calc(var(--ipa-font-size) * var(--ipa-font-scale, 1)); line-height: 1.65; white-space: nowrap; transition: opacity .15s; }
+.read-block .sp-weak { font-size: 1em; }
+.read-block .boundary-mark { font-size: calc(var(--ipa-font-size) * var(--ipa-font-scale, 1)); }
 body.hide-ipa .wt .fl { visibility: hidden; }
 body.hide-ipa .wt:hover .fl, body.hide-ipa .wt:focus-within .fl { visibility: visible; }
 body.no-stress .sp-stress { color: inherit; font-weight: inherit; }
@@ -275,16 +284,17 @@ body.no-stress .sp-stress { color: inherit; font-weight: inherit; }
 .speaker { display: inline-block; margin-right: 5px; color: var(--accent); font-size: .86rem; font-weight: 750; vertical-align: bottom; }
 .fnote { display: inline-block; margin: 0 0 .55em 5px; color: var(--muted); font-size: .77rem; font-style: italic; vertical-align: bottom; }
 .ipa-settings { width: 100%; }
-.ipa-settings summary { width: fit-content; color: var(--accent); font-size: .8rem; font-weight: 650; cursor: pointer; }
+.ipa-settings summary { min-height: 44px; padding: 8px 0; color: var(--accent); font-size: .875rem; font-weight: 650; cursor: pointer; }
 .ipa-settings-panel { display: grid; gap: 10px; padding: 12px 0 2px; }
 .ipa-visibility-setting { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.ipa-settings-panel label { display: inline-flex; align-items: baseline; gap: 8px; color: var(--text); font-size: .82rem; }
+.ipa-settings-panel label { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--text); font-size: .875rem; }
 .ipa-settings-panel output { min-width: 4ch; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
 .ipa-settings-panel input[type="range"] { width: min(100%, 320px); height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.ipa-scale-hint, .ipa-preview-hint { margin: 0; color: var(--muted); font-size: .74rem; }
+.ipa-scale-hint, .ipa-preview-hint { margin: 0; color: var(--muted); font-size: .875rem; }
+.reading-section > .ipa-preview-hint { max-width: 72ch; margin-bottom: 18px; }
 .ipa-layout-setting { display: grid; gap: 7px; margin: 3px 0 0; padding: 9px 0 0; border: 0; border-top: 1px solid var(--border); }
 .ipa-layout-setting legend { padding: 0 0 4px; color: var(--text); font-size: .82rem; font-weight: 650; }
-.ipa-layout-setting label { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--muted); cursor: pointer; }
+.ipa-layout-setting label { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); cursor: pointer; }
 .ipa-layout-setting input[type="radio"] { flex: 0 0 16px; margin: 0; }
 .reading-full { display: none; }
 body.ipa-lines-mode .reading-interlinear,
@@ -292,7 +302,7 @@ body:has([data-ipa-layout="paired"]:checked) .reading-interlinear { display: non
 body.ipa-lines-mode .reading-full,
 body:has([data-ipa-layout="paired"]:checked) .reading-full { display: block !important; }
 .reading-full-text { font-size: 1.04rem; line-height: 1.6; }
-.reading-full-ipa { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--accent); font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: calc(.72rem * var(--ipa-font-scale, 1)); line-height: 1.6; }
+.reading-full-ipa { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--accent); font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: calc(var(--ipa-font-size) * var(--ipa-font-scale, 1)); line-height: 1.9; }
 .reading-full-paragraph { margin: 0 0 .85em; }
 .reading-full .ipa-line-word { white-space: nowrap; }
 .reading-full .boundary-mark { margin: 0 3px 0 -2px; vertical-align: baseline; }
@@ -303,6 +313,7 @@ body.hide-ipa .reading-full-paragraph:focus-within .ipa-line-word.fl { visibilit
 .read-block [data-preview-word]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ipa-word-preview:not([hidden]) { position: fixed; z-index: 100; width: min(310px, calc(100vw - 24px)); max-height: min(55vh, 330px); overflow-y: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: 0 8px 26px #0004; font-size: .82rem; line-height: 1.45; }
 .ipa-word-preview strong { display: block; margin-bottom: 6px; color: var(--accent); }
+.ipa-word-preview .preview-ipa { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size: calc(var(--ipa-font-size) * var(--ipa-font-scale, 1)); overflow-wrap: anywhere; }
 .ipa-word-preview ul { margin: 0; padding-left: 18px; }
 .ipa-word-preview li + li { margin-top: 5px; }
 .ipa-word-preview small { display: block; color: var(--muted); }
@@ -311,14 +322,15 @@ body.hide-ipa .reading-full-paragraph:focus-within .ipa-line-word.fl { visibilit
   .legend-group:nth-child(n) { border: 1px solid var(--border); border-radius: 0; }
   .legend-group:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
   .legend-group:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
-  .wt .el { font-size: .94rem; }
-  .wt .fl { font-size: calc(.65rem * var(--ipa-font-scale, 1)); }
-  .reading-full-text { font-size: .94rem; }
-  .reading-full-ipa { font-size: calc(.65rem * var(--ipa-font-scale, 1)); }
+  .wt .el, .reading-full-text { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legend-title::after, .wt .fl { transition: none; }
 }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-wrap">
     <header class="site-header">
       <div>
@@ -327,6 +339,7 @@ body.hide-ipa .reading-full-paragraph:focus-within .ipa-line-word.fl { visibilit
       </div>
       <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
     </header>
+    <main id="main-content" tabindex="-1">
 <nav class="tab-nav main-nav" role="tablist" aria-label="Secciones principales" data-tab-group="main">
   <button class="tab-btn active" id="main-tab-guide" type="button" role="tab" aria-selected="true" aria-controls="app-panel-guide" tabindex="0" data-tab-target="app-panel-guide" data-tab-route-prefix="guide">Guía</button>
   <button class="tab-btn" id="main-tab-practice" type="button" role="tab" aria-selected="false" aria-controls="app-panel-practice" tabindex="-1" data-tab-target="app-panel-practice" data-tab-route-prefix="practice">Práctica</button>
@@ -347,41 +360,41 @@ body.hide-ipa .reading-full-paragraph:focus-within .ipa-line-word.fl { visibilit
   <div class="legend-grid">
     <div class="lgd-card">
       <h3>Vocales y acento</h3>
-      <div class="lgd-row"><span class="sp-stress">ˈsɪ</span><span class="desc">Sílaba tónica <span class="legend-explanation">Sílaba con acento principal</span></span></div>
-      <div class="lgd-row"><span class="sp-weak">kən</span><span class="desc">Segmento átono <span class="legend-explanation">Vocal o sílaba sin acento principal</span></span></div>
-      <div class="lgd-row"><span class="sp-weak">kən</span><span class="desc">Forma débil <span class="legend-explanation">Pronunciación reducida de una palabra funcional</span></span></div>
-      <div class="lgd-row"><span class="sp-weak">ə</span><span class="desc">Schwa <span class="legend-explanation">Vocal central átona</span></span></div>
-      <div class="lgd-row"><span class="sp-tense">iː</span><span class="desc">Vocal tensa <span class="legend-explanation">Vocal tensa o larga</span></span></div>
-      <div class="lgd-row"><span class="sp-lax">ɪ</span><span class="desc">Vocal relajada <span class="legend-explanation">Vocal relajada o breve</span></span></div>
-      <div class="lgd-row"><span class="sp-rhotic">ɜ˞</span><span class="desc">Vocal rótica o R americana <span class="legend-explanation">Vocal con coloración de R en GA</span></span></div>
+      <div class="lgd-row"><span class="sp-stress">ˈsɪ</span><span class="desc"><strong>Sílaba tónica</strong> — <span class="legend-explanation">Sílaba con acento principal</span></span></div>
+      <div class="lgd-row"><span class="sp-weak">kən</span><span class="desc"><strong>Segmento átono</strong> — <span class="legend-explanation">Vocal o sílaba sin acento principal</span></span></div>
+      <div class="lgd-row"><span class="sp-weak">kən</span><span class="desc"><strong>Forma débil</strong> — <span class="legend-explanation">Pronunciación reducida de una palabra funcional</span></span></div>
+      <div class="lgd-row"><span class="sp-weak">ə</span><span class="desc"><strong>Schwa</strong> — <span class="legend-explanation">Vocal central átona</span></span></div>
+      <div class="lgd-row"><span class="sp-tense">iː</span><span class="desc"><strong>Vocal tensa</strong> — <span class="legend-explanation">Vocal tensa o larga</span></span></div>
+      <div class="lgd-row"><span class="sp-lax">ɪ</span><span class="desc"><strong>Vocal relajada</strong> — <span class="legend-explanation">Vocal relajada o breve</span></span></div>
+      <div class="lgd-row"><span class="sp-rhotic">ɜ˞</span><span class="desc"><strong>Vocal rótica o R americana</strong> — <span class="legend-explanation">Vocal con coloración de R en GA</span></span></div>
     </div>
     <div class="lgd-card">
       <h3>Consonantes y procesos</h3>
-      <div class="lgd-row"><span class="sp-yod">j</span><span class="desc">Yod /j/ omitida <span class="legend-explanation">El sonido /j/ no se realiza</span></span></div>
-      <div class="lgd-row"><span class="sp-flap">ɾ</span><span class="desc">Flap T/D <span class="legend-explanation">/t/ o /d/ realizado como flap</span></span></div>
-      <div class="lgd-row"><span class="sp-glot">ʔ</span><span class="desc">Glotalización — sustitución por [ʔ] <span class="legend-explanation">[ʔ] sustituye a /t/</span></span></div>
-      <div class="lgd-row"><span class="sp-glot">ʔt</span><span class="desc">Glotalización — refuerzo [ʔt] <span class="legend-explanation">[ʔ] refuerza a /t/, que se conserva</span></span></div>
-      <div class="lgd-row"><span class="sp-elision">t → ∅</span><span class="desc">Elisión <span class="legend-explanation">Un segmento no se realiza</span></span></div>
-      <div class="lgd-row"><span class="sp-assim">n→m · tʃ · dʒ</span><span class="desc">Asimilación <span class="legend-explanation">Un sonido adopta rasgos del sonido vecino</span></span></div>
-      <div class="lgd-row"><span class="sp-intrusion">j/w</span><span class="desc">Intrusión vocálica [j] o [w] <span class="legend-explanation">Entre vocales se realiza [j] o [w]; el IPA incluye el glide</span></span></div>
-      <div class="lgd-row"><span class="sp-gemination">tː</span><span class="desc">Geminación consonántica <span class="legend-explanation">Dos consonantes iguales forman una articulación sostenida</span></span></div>
-      <div class="lgd-row"><span class="sp-unreleased">t̚</span><span class="desc">Oclusiva sin liberación <span class="legend-explanation">La oclusiva se articula sin liberación audible; no desaparece</span></span></div>
-      <div class="lgd-row"><span class="sp-comb">C⌣C</span><span class="desc">Combinación consonántica en el límite <span class="legend-explanation">Dos consonantes distintas se conservan en el límite</span></span></div>
-      <div class="lgd-row"><span class="sp-cluster">kt</span><span class="desc">Grupo consonántico dentro de una palabra <span class="legend-explanation">Dos consonantes distintas dentro de una palabra</span></span></div>
-      <div class="lgd-row"><span class="sp-link">⌣</span><span class="desc">Linking entre palabras <span class="legend-explanation">Continuidad de una palabra a la siguiente</span></span></div>
+      <div class="lgd-row"><span class="sp-yod">j</span><span class="desc"><strong>Yod /j/ omitida</strong> — <span class="legend-explanation">El sonido /j/ no se realiza</span></span></div>
+      <div class="lgd-row"><span class="sp-flap">ɾ</span><span class="desc"><strong>Flap T/D</strong> — <span class="legend-explanation">/t/ o /d/ realizado como flap</span></span></div>
+      <div class="lgd-row"><span class="sp-glot">ʔ</span><span class="desc"><strong>Glotalización — sustitución por [ʔ]</strong> — <span class="legend-explanation">[ʔ] sustituye a /t/</span></span></div>
+      <div class="lgd-row"><span class="sp-glot">ʔt</span><span class="desc"><strong>Glotalización — refuerzo [ʔt]</strong> — <span class="legend-explanation">[ʔ] refuerza a /t/, que se conserva</span></span></div>
+      <div class="lgd-row"><span class="sp-elision">t → ∅</span><span class="desc"><strong>Elisión</strong> — <span class="legend-explanation">Un segmento no se realiza</span></span></div>
+      <div class="lgd-row"><span class="sp-assim">n→m · tʃ · dʒ</span><span class="desc"><strong>Asimilación</strong> — <span class="legend-explanation">Un sonido adopta rasgos del sonido vecino</span></span></div>
+      <div class="lgd-row"><span class="sp-intrusion">j/w</span><span class="desc"><strong>Intrusión vocálica [j] o [w]</strong> — <span class="legend-explanation">Entre vocales se realiza [j] o [w]; el IPA incluye el glide</span></span></div>
+      <div class="lgd-row"><span class="sp-gemination">tː</span><span class="desc"><strong>Geminación consonántica</strong> — <span class="legend-explanation">Dos consonantes iguales forman una articulación sostenida</span></span></div>
+      <div class="lgd-row"><span class="sp-unreleased">t̚</span><span class="desc"><strong>Oclusiva sin liberación</strong> — <span class="legend-explanation">La oclusiva se articula sin liberación audible; no desaparece</span></span></div>
+      <div class="lgd-row"><span class="sp-comb">C⌣C</span><span class="desc"><strong>Combinación consonántica en el límite</strong> — <span class="legend-explanation">Dos consonantes distintas se conservan en el límite</span></span></div>
+      <div class="lgd-row"><span class="sp-cluster">kt</span><span class="desc"><strong>Grupo consonántico dentro de una palabra</strong> — <span class="legend-explanation">Dos consonantes distintas dentro de una palabra</span></span></div>
+      <div class="lgd-row"><span class="sp-link">⌣</span><span class="desc"><strong>Linking entre palabras</strong> — <span class="legend-explanation">Continuidad de una palabra a la siguiente</span></span></div>
     </div>
     <div class="lgd-card">
       <h3>Phonics — Ortografía</h3>
-      <div class="lgd-row"><span class="ph-short">a</span><span class="desc">Vocal corta o relajada <span class="legend-explanation">Vocal corta en una sílaba cerrada</span></span></div>
-      <div class="lgd-row"><span class="ph-long">a_e</span><span class="desc">Vocal larga o patrón Magic E <span class="legend-explanation">Vocal larga por patrón silábico</span></span></div>
-      <div class="lgd-row"><span class="ph-me">e</span><span class="desc">Magic E muda <span class="legend-explanation">Letra final que modifica la vocal anterior</span></span></div>
-      <div class="lgd-row"><span class="ph-team">ai</span><span class="desc">Vowel team <span class="legend-explanation">Dos letras que representan un sonido vocálico</span></span></div>
-      <div class="lgd-row"><span class="ph-dip">ow</span><span class="desc">Diptongo especial <span class="legend-explanation">Patrón ortográfico de diptongo</span></span></div>
-      <div class="lgd-row"><span class="ph-bossy">ar</span><span class="desc">Bossy R <span class="legend-explanation">Vocal seguida de R en una misma sílaba</span></span></div>
-      <div class="lgd-row"><span class="ph-hard">c</span><span class="desc">C o G dura <span class="legend-explanation">C o G con sonido duro</span></span></div>
-      <div class="lgd-row"><span class="ph-soft">c</span><span class="desc">C o G suave <span class="legend-explanation">C o G con sonido suave</span></span></div>
-      <div class="lgd-row"><span class="ph-silent">k</span><span class="desc">Letra muda <span class="legend-explanation">Letra escrita que no se pronuncia</span></span></div>
-      <div class="lgd-row"><span class="ph-suffix">-ed</span><span class="desc">Sufijo <span class="legend-explanation">Terminación con función gramatical</span></span></div>
+      <div class="lgd-row"><span class="ph-short">a</span><span class="desc"><strong>Vocal corta o relajada</strong> — <span class="legend-explanation">Vocal corta en una sílaba cerrada</span></span></div>
+      <div class="lgd-row"><span class="ph-long">a_e</span><span class="desc"><strong>Vocal larga o patrón Magic E</strong> — <span class="legend-explanation">Vocal larga por patrón silábico</span></span></div>
+      <div class="lgd-row"><span class="ph-me">e</span><span class="desc"><strong>Magic E muda</strong> — <span class="legend-explanation">Letra final que modifica la vocal anterior</span></span></div>
+      <div class="lgd-row"><span class="ph-team">ai</span><span class="desc"><strong>Vowel team</strong> — <span class="legend-explanation">Dos letras que representan un sonido vocálico</span></span></div>
+      <div class="lgd-row"><span class="ph-dip">ow</span><span class="desc"><strong>Diptongo especial</strong> — <span class="legend-explanation">Patrón ortográfico de diptongo</span></span></div>
+      <div class="lgd-row"><span class="ph-bossy">ar</span><span class="desc"><strong>Bossy R</strong> — <span class="legend-explanation">Vocal seguida de R en una misma sílaba</span></span></div>
+      <div class="lgd-row"><span class="ph-hard">c</span><span class="desc"><strong>C o G dura</strong> — <span class="legend-explanation">C o G con sonido duro</span></span></div>
+      <div class="lgd-row"><span class="ph-soft">c</span><span class="desc"><strong>C o G suave</strong> — <span class="legend-explanation">C o G con sonido suave</span></span></div>
+      <div class="lgd-row"><span class="ph-silent">k</span><span class="desc"><strong>Letra muda</strong> — <span class="legend-explanation">Letra escrita que no se pronuncia</span></span></div>
+      <div class="lgd-row"><span class="ph-suffix">-ed</span><span class="desc"><strong>Sufijo</strong> — <span class="legend-explanation">Terminación con función gramatical</span></span></div>
     </div>
   </div>
   <div class="lgd-card legend-tones">
@@ -416,7 +429,7 @@ estructurales, fonética avanzada (IPA), entonación y habla conectada.</p>
 <p>El inglés distingue pares de vocales por la <strong>tensión muscular y duración</strong>. Este contraste
 cambia completamente el significado de una palabra (par mínimo).</p>
 <h4>Vocales Relajadas (Lax) — Sílabas Cerradas CVC</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Letra</th>
@@ -457,9 +470,9 @@ cambia completamente el significado de una palabra (par mínimo).</p>
 <td>c<strong>u</strong>p /kʌp/ · b<strong>u</strong>s /bʌs/ · l<strong>o</strong>ve /lʌv/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>Vocales Tensas (Tense) — Mayor duración y energía muscular</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Patrón</th>
@@ -494,7 +507,7 @@ cambia completamente el significado de una palabra (par mínimo).</p>
 <td>n<strong>igh</strong>t /naɪt/ · t<strong>i</strong>m<strong>e</strong> /taɪm/ · sk<strong>y</strong> /skaɪ/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Par mínimo clave:</strong> <em>sheep</em> /ʃiːp/ vs. <em>ship</em> /ʃɪp/ — mismas consonantes, distinta
 tensión vocal → diferente palabra.</p>
@@ -504,7 +517,7 @@ tensión vocal → diferente palabra.</p>
 <p>La <strong>e final es muda</strong>, pero hace que la vocal anterior suene como su nombre en el
 abecedario (vocal tensa o diptongo). Es la primera regla de decodificación que aprenden los
 hablantes nativos.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Patrón</th>
@@ -545,13 +558,14 @@ hablantes nativos.</p>
 <td>th<strong>e</strong>s<strong>e</strong> /ðiːz/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h3>3. Equipos de Vocales (Vowel Teams) y Diptongos Especiales</h3>
-<p><strong>Regla general:</strong> <em>"Cuando dos vocales caminan juntas, la primera habla y la segunda calla."</em>
-Esta regla tiene excepciones, pero cubre la mayoría de los casos.</p>
+<p>Dos letras vocálicas pueden representar juntas un sonido, pero no hay una regla general
+según la cual siempre «habla la primera». Conviene aprender cada patrón con sus ejemplos
+y excepciones: una misma grafía puede tener pronunciaciones diferentes.</p>
 <h4>Vowel Teams regulares</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Grafía</th>
@@ -586,9 +600,12 @@ Esta regla tiene excepciones, pero cubre la mayoría de los casos.</p>
 <td>bl<strong>ue</strong> /bluː/ · s<strong>ui</strong>t /suːt/</td>
 </tr>
 </tbody>
-</table>
-<h4>Diptongos Especiales — Ambas vocales suenan simultáneamente</h4>
-<table>
+</table></div>
+<h4>Otros patrones vocálicos — Diptongos y vocales simples</h4>
+<p>En un diptongo la lengua se desplaza de una calidad vocálica a otra dentro de la misma
+sílaba; no son dos vocales simultáneas. Los patrones <em>au/aw</em> de esta tabla representan
+una vocal simple en la transcripción seleccionada.</p>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Grafía</th>
@@ -617,7 +634,7 @@ Esta regla tiene excepciones, pero cubre la mayoría de los casos.</p>
 <td>Vocal redondeada larga</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Cuidado:</strong> <em>ow</em> puede ser /oʊ/ (<em>snow</em> /snoʊ/) o /aʊ/ (<em>cow</em> /kaʊ/) — depende del contexto.
 <em>ou</em> también varía: <em>you</em> /uː/ · <em>could</em> /kʊd/ · <em>country</em> /ˈkʌntri/.</p>
@@ -626,7 +643,7 @@ Esta regla tiene excepciones, pero cubre la mayoría de los casos.</p>
 <h3>4. La Bossy R — Vocales controladas por la R</h3>
 <p>La letra <strong>R domina a la vocal que la precede</strong> y la transforma. En inglés americano (GA),
 esta R siempre se pronuncia (rhoticidad — ver Parte 2).</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Patrón</th>
@@ -666,7 +683,7 @@ esta R siempre se pronuncia (rhoticidad — ver Parte 2).</p>
 <td>h<strong>our</strong> /aʊr/ · fl<strong>ower</strong> /ˈflaʊr/ · p<strong>ower</strong> /ˈpaʊr/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><em>er, ir, ur</em> suenan exactamente igual en GA: /ɜːr/. Es un punto de confusión ortográfica
 frecuente incluso para hablantes nativos.</p>
@@ -674,7 +691,7 @@ frecuente incluso para hablantes nativos.</p>
 <hr>
 <h3>5. Doble Personalidad de C y G / Letras Mudas</h3>
 <h4>C y G: duras o suaves según la vocal que sigue</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Contexto</th>
@@ -697,12 +714,12 @@ frecuente incluso para hablantes nativos.</p>
 <td>c<strong>i</strong>ty /ˈsɪti/ · c<strong>e</strong>nt /sɛnt/ · g<strong>e</strong>m /dʒɛm/ · g<strong>y</strong>m /dʒɪm/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Excepción notable:</strong> <em>get</em> /gɛt/ · <em>give</em> /gɪv/ · <em>girl</em> /gɜːrl/ · <em>gift</em> /gɪft/ → G dura antes de e/i (memorizables).</p>
 </blockquote>
 <h4>Letras Mudas más comunes</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Letra muda</th>
@@ -723,8 +740,13 @@ frecuente incluso para hablantes nativos.</p>
 </tr>
 <tr>
 <td>B</td>
-<td>Después de M, antes de T</td>
-<td>com<strong>b</strong> /koʊm/ · lam<strong>b</strong> /læm/ · dou<strong>bt</strong> /daʊt/</td>
+<td>En -mb final</td>
+<td>com<strong>b</strong> /koʊm/ · lam<strong>b</strong> /læm/</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ante T en palabras como doubt</td>
+<td>dou<strong>b</strong>t /daʊt/</td>
 </tr>
 <tr>
 <td>L</td>
@@ -738,16 +760,16 @@ frecuente incluso para hablantes nativos.</p>
 </tr>
 <tr>
 <td>H</td>
-<td>En who-, wh-</td>
+<td>Inicial en palabras como hour y honest</td>
 <td><strong>h</strong>our /aʊr/ · <strong>h</strong>onest /ˈɑnɪst/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h3>6. Sufijos -ed y -s</h3>
 <h4>Sufijo -ed (pasado simple y participio)</h4>
 <p>La ortografía es siempre <em>-ed</em>, pero la pronunciación tiene <strong>tres realizaciones</strong>:</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Pronunciación</th>
@@ -772,13 +794,13 @@ frecuente incluso para hablantes nativos.</p>
 <td>lov<strong>ed</strong> /lʌvd/ · play<strong>ed</strong> /pleɪd/ · call<strong>ed</strong> /kɔːld/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Truco:</strong> /ɪd/ solo tras T o D porque si no se pronunciaría /tt/ o /dd/ — incómodo
 articulatoriamente.</p>
 </blockquote>
 <h4>Sufijo -s / -es (plural y 3.ª persona)</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Pronunciación</th>
@@ -803,7 +825,7 @@ articulatoriamente.</p>
 <td>dog<strong>s</strong> /dɑgz/ · run<strong>s</strong> /rʌnz/ · play<strong>s</strong> /pleɪz/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr></article>
 </section>
 <section class="tab-panel" id="guide-panel-habla-americana" role="tabpanel" aria-labelledby="guide-tab-habla-americana" data-tab-panel hidden>
@@ -814,7 +836,7 @@ articulatoriamente.</p>
 <p>El inglés americano (GA) es <strong>estrictamente rótico</strong>: la /r/ se pronuncia en <strong>todas las
 posiciones</strong> — inicial, medial y final. Esto contrasta con el inglés británico RP, donde la /r/
 solo suena ante vocal.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Posición</th>
@@ -844,9 +866,9 @@ solo suena ante vocal.</p>
 <td>b<strong>ir</strong>d /bɜːrd/ · h<strong>er</strong> /hɜːr/ · t<strong>ur</strong>n /tɜːrn/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Vocales róticas</strong> — la R colorea la vocal que la precede:</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>IPA</th>
@@ -876,11 +898,11 @@ solo suena ante vocal.</p>
 <td>wat<strong>er</strong> /ˈwɑːɾər/ · bett<strong>er</strong> /ˈbɛɾər/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>2.2 Yod-Dropping</h4>
 <p>En GA, el sonido /j/ <strong>suele omitirse</strong> después de varias consonantes coronales, especialmente
 /t, d, n, s, z, l/, en palabras donde otras variedades pueden conservarlo.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Palabra</th>
@@ -915,13 +937,13 @@ solo suena ante vocal.</p>
 <td>/nuːz/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>2.3 Flap T y D (Alófono [ɾ])</h4>
 <p>/t/ o /d/ suele realizarse como un <strong>flap alveolar [ɾ]</strong> después de una sílaba tónica y antes de
 una vocal átona, incluso a través de un límite de palabra. Es parecido a la "r" suave del español
 en <em>pero</em>.</p>
 <p><strong>Condición:</strong> /t/ o /d/ → [ɾ] cuando está entre vocales y la sílaba siguiente es átona.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Palabra</th>
@@ -956,11 +978,11 @@ en <em>pero</em>.</p>
 <td>/pʊɾɪɾɑn/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>2.4 Glottal Stop [ʔ]</h4>
 <p>La /t/ puede realizarse como un <strong>corte glotal</strong> (cierre y apertura rápida de las cuerdas
 vocales) en ciertos entornos:</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Contexto</th>
@@ -985,13 +1007,13 @@ vocales) en ciertos entornos:</p>
 <td>Corte sin soltura de aire</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h3>3. Reducciones Vocálicas</h3>
 <h4>3.1 El Schwa /ə/ — La vocal más frecuente del inglés</h4>
-<p>El <strong>schwa</strong> es un sonido neutro, central, sin tensión. Aparece en cualquier vocal que se
-encuentra en sílaba <strong>no acentuada</strong>. Es el sonido más frecuente en inglés hablado.</p>
-<table>
+<p>El <strong>schwa</strong> es un sonido neutro, central, sin tensión. Una vocal en sílaba <strong>no acentuada</strong>
+puede reducirse a schwa, pero no todas lo hacen. Es muy frecuente en inglés hablado.</p>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Palabra</th>
@@ -1032,13 +1054,13 @@ encuentra en sílaba <strong>no acentuada</strong>. Es el sonido más frecuente 
 <td>/səˈpɔːrt/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
-<p>En <em>family</em> /ˈfæməlɪ/, la vocal media puede reducirse completamente: /ˈfæmlɪ/ — tres sílabas.
+<p>En <em>family</em> /ˈfæməlɪ/ — tres sílabas — puede elidirse la vocal media: /ˈfæmlɪ/ — dos sílabas.
 El habla rápida comprime las sílabas átonas más aún que el habla cuidadosa.</p>
 </blockquote>
 <h4>3.2 Tensas vs. Relajadas — Resumen completo</h4>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Par mínimo</th>
@@ -1068,8 +1090,8 @@ El habla rápida comprime las sílabas átonas más aún que el habla cuidadosa.
 <td>/fɪl/</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Par mínimo</th>
@@ -1094,7 +1116,7 @@ El habla rápida comprime las sílabas átonas más aún que el habla cuidadosa.
 <td>/lʊk/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h3>4. Habla Conectada (Connected Speech)</h3>
 <p>En habla natural y rápida, las palabras no se pronuncian de forma aislada: se encadenan,
@@ -1103,7 +1125,7 @@ nativo</strong> y para <strong>sonar natural</strong>.</p>
 <h4>4.1 Concatenación (Linking)</h4>
 <p>Las palabras se unen sin pausa. El patrón más frecuente es <strong>consonante final + vocal inicial</strong>.
 También puede haber continuidad en un límite vocal → consonante, sin necesitar otra marca fonética.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Tipo</th>
@@ -1128,13 +1150,13 @@ También puede haber continuidad en un límite vocal → consonante, sin necesit
 <td>/siː<strong>j</strong>ɪt/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>4.2 Intrusión</h4>
 <p>En una realización seleccionada, puede aparecer una transición <strong>[j]</strong> o <strong>[w]</strong> entre las
 vocales de dos palabras distintas. En GA rótico la /r/ pronunciada pertenece a la palabra
 que la contiene; aquí no se postula una /r/ intrusa. Una secuencia V + V no obliga a insertar
 un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Glide realizado</th>
@@ -1154,10 +1176,10 @@ un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción
 <td><em>see(j) it</em> /siːjɪt/ · <em>I(j) am</em> /aɪjæm/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>4.3 Elisión</h4>
 <p><strong>Eliminación real de sonidos</strong> en habla rápida (no equivale a conservar una oclusiva sin liberarla):</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Sonido elidido</th>
@@ -1187,12 +1209,12 @@ un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción
 <td><em>int(e)resting</em> /ˈɪntrɪstɪŋ/ → 3 sílabas</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>4.4 Asimilación</h4>
 <p>La influencia de un sonido vecino puede manifestarse como <strong>coalescencia</strong> o como cambio de
 <strong>lugar de articulación</strong>. Solo se anota cuando la realización seleccionada escribe el resultado.</p>
 <p><strong>Coalescencia con /j/</strong> (la secuencia produce un sonido nuevo):</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Combinación</th>
@@ -1222,9 +1244,9 @@ un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción
 <td><em>as you</em> → /æ<strong>ʒ</strong>ə/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Asimilación de lugar</strong> (el sonido cambia de lugar ante el vecino):</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Secuencia</th>
@@ -1244,12 +1266,13 @@ un glide: si se marca intrusión, debe escribirse [j] o [w] en la transcripción
 <td><em>in case</em> → [ɪŋ keɪs] (variante posible)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>4.5 Geminación</h4>
-<p>Cuando dos consonantes <strong>idénticas</strong> se encuentran en los límites de dos palabras, se fusionan
-en un sonido <strong>único y alargado</strong>, no se pronuncian dos veces separadas:</p>
+<p>Cuando dos consonantes <strong>idénticas</strong> se encuentran en los límites de dos palabras, pueden
+realizarse como una articulación <strong>única y alargada</strong>, en vez de dos articulaciones separadas.
+Es una realización posible, no una obligación en todos los contextos:</p>
 <p>La duración [ː] debe figurar en el IPA para marcar <code>gemination</code>; no se trata de elisión.</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Ejemplo</th>
@@ -1274,16 +1297,29 @@ en un sonido <strong>único y alargado</strong>, no se pronuncian dos veces sepa
 <td>Una sola /k/ larga</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>En las lecturas se seleccionan [sː] en <em>lighthouse stood</em>, <em>Last summer</em> (tras elidir /t/)
+y <em>makes scrambled</em>, [tː] en <em>about ten</em>, y [mː] en <em>ten minutes</em> tras la asimilación
+/n/ → [m]. En <em>lighthouse stood</em> se prolonga /s/, no el grupo /st/.</p>
+<p>El IPA por palabra es un <strong>fragmento de la realización conectada</strong>, no necesariamente
+la pronunciación aislada. Escribimos [Cː] una sola vez al final del token izquierdo:
+<em>sleep</em> [sliːpː] + <em>plays</em> [leɪz] representa [sliːpːleɪz], sin elidir /p/.
+La misma convención asigna los glides [j]/[w] al token izquierdo. Los espacios entre
+tokens y las marcas de acento no indican una pausa.</p>
 <h4>4.6 Oclusiva sin liberación</h4>
 <p>Una oclusiva [p̚], [t̚] o [k̚] conserva su cierre ante otra consonante, pero no tiene una
 liberación audible. Por ejemplo, <em>that day</em> [ðæt̚ deɪ]. La /t/ <strong>no desaparece</strong>: no debe
 confundirse con la elisión de /t/ ni con una sustitución glotal [ʔ].</p>
 <h4>4.7 Combinación Consonántica</h4>
-<p>Cuando dos consonantes <strong>diferentes</strong> se encuentran en límites de palabras y <strong>no hay
-asimilación ni elisión</strong>, ambas deben conservarse. La primera puede no tener liberación audible;
+<p>La marca señala dos consonantes <strong>diferentes</strong> conservadas a ambos lados de un límite
+conectado en la realización seleccionada. La primera puede no tener liberación audible;
 esto no la convierte en una consonante omitida. Es diferente de la geminación.</p>
-<table>
+<p>La relación se evalúa después de los procesos seleccionados: en <em>best barbecue</em>, tras
+elidir /t/, quedan /s#b/. En <em>longest stretch</em>, /st#str/ enfrenta /t#s/, no dos grupos
+/st/ geminados. Ambos son candidatos a <code>combination</code>, no a <code>gemination</code>.
+Las marcas destacan <strong>ejemplos didácticos seleccionados</strong>, no todos los límites C→C.
+La auditoría recorre todos los límites, pero no añade variantes ni marcas automáticamente.</p>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Ejemplo</th>
@@ -1308,7 +1344,7 @@ esto no la convierte en una consonante omitida. Es diferente de la geminación.<
 <td>Tres consonantes completas</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr></article>
 </section>
 <section class="tab-panel" id="guide-panel-entonacion" role="tabpanel" aria-labelledby="guide-tab-entonacion" data-tab-panel hidden>
@@ -1323,7 +1359,7 @@ ritmo (a diferencia del español, que es <em>syllable-timed</em>).</p>
 <li>Las <strong>palabras de función</strong> (artículos, preposiciones, conjunciones, pronombres átonos) se
   reducen y pierden su vocal de diccionario.</li>
 </ul>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Palabra</th>
@@ -1370,10 +1406,10 @@ ritmo (a diferencia del español, que es <em>syllable-timed</em>).</p>
 <td><em>can</em> (modal)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4>Esquemas de entonación</h4>
 <p>El inglés americano usa cinco patrones de entonación principales:</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Patrón</th>
@@ -1408,7 +1444,7 @@ ritmo (a diferencia del español, que es <em>syllable-timed</em>).</p>
 <td><em>He WHAT?</em> /hiː wʌt/ ↑↗</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Núcleo tonal:</strong> La sílaba de mayor prominencia en una frase entonacional. Normalmente cae
 sobre la <strong>última palabra de contenido</strong>, salvo énfasis contrastivo o foco especial.</p>
@@ -1463,7 +1499,7 @@ sobre la <strong>última palabra de contenido</strong>, salvo énfasis contrasti
 <p><strong>Contexto:</strong> A le dice a B que se comió todo el pastel. B responde:</p>
 <p><strong>Texto:</strong> You ate the WHOLE thing?</p>
 <p><strong>GA natural:</strong></p>
-<p><code>jə ˈeɪt ðə ˈhoʊl θɪŋ /jə eɪt ðə ˈhoʊl θɪŋ/</code></p>
+<p><code>jə ˈeɪt ðə ˈhoʊl θɪŋ</code></p>
 <p><strong>Notas de pronunciación:</strong>
 - High-rise: subida muy alta → sorpresa, incredulidad.
 - Núcleo en whole: contraste enfático en la cantidad.
@@ -1472,7 +1508,7 @@ sobre la <strong>última palabra de contenido</strong>, salvo énfasis contrasti
 <p><strong>Contexto:</strong> Te preguntan si te gustó la película.</p>
 <p><strong>Texto:</strong> The story was interesting…</p>
 <p><strong>GA natural:</strong></p>
-<p><code>ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ… /ðə ˈstɔːri wəz ˈɪntrəstɪŋ/</code></p>
+<p><code>ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ…</code></p>
 <p><strong>Notas de pronunciación:</strong>
 - Caída-subida: implica "pero no todo lo demás me gustó".
 - Rhoticidad: /ɔ˞/ en story.
@@ -1500,10 +1536,12 @@ ni a una sustitución por [ʔ].</p></article>
   <article class="guide-content"><h2>PARTE 3: Fonema vs. Alófono</h2>
 <p>Un <strong>fonema</strong> es una unidad sonora abstracta que distingue significados. Un <strong>alófono</strong> es una
 realización fonética concreta de ese fonema, que no cambia el significado aunque sí suena
-diferente. La distribución de los alófonos es predecible (complementaria): nunca contrastiva.</p>
+diferente. Muchos alófonos tienen una distribución condicionada por el contexto; otros
+pueden solaparse o presentar variación. No establecen un contraste de significado entre
+sí como realizaciones del mismo fonema.</p>
 <h3>El caso de /t/ en inglés americano</h3>
 <p>El fonema /t/ tiene al menos cinco realizaciones en GA:</p>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Alófono</th>
@@ -1544,14 +1582,14 @@ diferente. La distribución de los alófonos es predecible (complementaria): nun
 <td>bu<strong>tt</strong>on /ˈbʌʔən/ · wha<strong>t</strong> /wʌʔ/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Ninguno de estos alófonos cambia el significado: siempre es el fonema /t/. El contexto
-fonológico determina cuál se usa — el hablante nativo lo hace de forma automática e
-inconsciente.</p>
+fonológico favorece unas realizaciones u otras; también influyen el hablante, el estilo
+y la velocidad del habla. No siempre hay una única realización posible.</p>
 </blockquote>
 <h3>Otros pares fonema/alófono importantes</h3>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>Fonema</th>
@@ -1581,7 +1619,7 @@ inconsciente.</p>
 <td>[æː] más larga ante consonante sonora: <em>bad</em> /bæːd/ vs. <em>bat</em> /bæt/</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>La falta de liberación también puede representarse en [p̚], [t̚] y [k̚], según la oclusiva
 que se haya seleccionado ante la consonante siguiente. El diacrítico de [t̚] indica cierre sin
 explosión audible, <strong>no</strong> desaparición del segmento; no se aplica automáticamente a toda
@@ -1589,7 +1627,7 @@ oclusiva final.</p>
 <hr>
 <h2>Apéndice: Tablas Fonéticas de Referencia</h2>
 <h3>Consonantes del Inglés Americano</h3>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>IPA</th>
@@ -1744,9 +1782,9 @@ oclusiva final.</p>
 <td>Fricativa glotal sorda</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Vocales del Inglés Americano (GA)</h3>
-<table>
+<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>
 <thead>
 <tr>
 <th>IPA</th>
@@ -1841,10 +1879,18 @@ oclusiva final.</p>
 <td>c<strong>oi</strong>n /kɔɪn/ · b<strong>oy</strong> /bɔɪ/ · v<strong>oi</strong>ce /vɔɪs/</td>
 </tr>
 </tbody>
-</table></article>
+</table></div></article>
 </section>
 </section>
 <section class="tab-panel" id="app-panel-practice" role="tabpanel" aria-labelledby="main-tab-practice" data-tab-panel hidden>
+<nav class="tab-nav" role="tablist" aria-label="Lecturas fonéticas" data-tab-group="practice">
+  <button class="tab-btn active" id="practice-tab-daily-life" type="button" role="tab" aria-selected="true" aria-controls="practice-panel-daily-life" tabindex="0" data-tab-target="practice-panel-daily-life" data-tab-route="practice/daily-life">Daily Life</button>
+  <button class="tab-btn" id="practice-tab-science" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-science" tabindex="-1" data-tab-target="practice-panel-science" data-tab-route="practice/science">Science</button>
+  <button class="tab-btn" id="practice-tab-travel" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-travel" tabindex="-1" data-tab-target="practice-panel-travel" data-tab-route="practice/travel">Travel</button>
+  <button class="tab-btn" id="practice-tab-story" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-story" tabindex="-1" data-tab-target="practice-panel-story" data-tab-route="practice/story">Short Story</button>
+  <button class="tab-btn" id="practice-tab-dialogue" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-dialogue" tabindex="-1" data-tab-target="practice-panel-dialogue" data-tab-route="practice/dialogue">Dialogue</button>
+</nav>
+
 <div class="controls" data-preview-definitions="{&#34;assimilation&#34;: {&#34;explanation&#34;: &#34;Un sonido adopta rasgos del sonido vecino&#34;, &#34;label&#34;: &#34;Asimilaci\u00f3n&#34;}, &#34;cluster&#34;: {&#34;explanation&#34;: &#34;Dos consonantes distintas dentro de una palabra&#34;, &#34;label&#34;: &#34;Grupo conson\u00e1ntico dentro de una palabra&#34;}, &#34;combination&#34;: {&#34;explanation&#34;: &#34;Dos consonantes distintas se conservan en el l\u00edmite&#34;, &#34;label&#34;: &#34;Combinaci\u00f3n conson\u00e1ntica en el l\u00edmite&#34;}, &#34;elision&#34;: {&#34;explanation&#34;: &#34;Un segmento no se realiza&#34;, &#34;label&#34;: &#34;Elisi\u00f3n&#34;}, &#34;flap&#34;: {&#34;explanation&#34;: &#34;/t/ o /d/ realizado como flap&#34;, &#34;label&#34;: &#34;Flap T/D&#34;}, &#34;gemination&#34;: {&#34;explanation&#34;: &#34;Dos consonantes iguales forman una articulaci\u00f3n sostenida&#34;, &#34;label&#34;: &#34;Geminaci\u00f3n conson\u00e1ntica&#34;}, &#34;glottal-reinforcement&#34;: {&#34;explanation&#34;: &#34;[\u0294] refuerza a /t/, que se conserva&#34;, &#34;label&#34;: &#34;Glotalizaci\u00f3n \u2014 refuerzo [\u0294t]&#34;}, &#34;glottal-replacement&#34;: {&#34;explanation&#34;: &#34;[\u0294] sustituye a /t/&#34;, &#34;label&#34;: &#34;Glotalizaci\u00f3n \u2014 sustituci\u00f3n por [\u0294]&#34;}, &#34;intrusion&#34;: {&#34;explanation&#34;: &#34;Entre vocales se realiza [j] o [w]; el IPA incluye el glide&#34;, &#34;label&#34;: &#34;Intrusi\u00f3n voc\u00e1lica [j] o [w]&#34;}, &#34;lax&#34;: {&#34;explanation&#34;: &#34;Vocal relajada o breve&#34;, &#34;label&#34;: &#34;Vocal relajada&#34;}, &#34;linking&#34;: {&#34;explanation&#34;: &#34;Continuidad de una palabra a la siguiente&#34;, &#34;label&#34;: &#34;Linking entre palabras&#34;}, &#34;nucleus&#34;: {&#34;explanation&#34;: &#34;S\u00edlaba que concentra el movimiento tonal&#34;, &#34;label&#34;: &#34;N\u00facleo tonal&#34;}, &#34;ph-bossy&#34;: {&#34;explanation&#34;: &#34;Vocal seguida de R en una misma s\u00edlaba&#34;, &#34;label&#34;: &#34;Bossy R&#34;}, &#34;ph-dip&#34;: {&#34;explanation&#34;: &#34;Patr\u00f3n ortogr\u00e1fico de diptongo&#34;, &#34;label&#34;: &#34;Diptongo especial&#34;}, &#34;ph-hard&#34;: {&#34;explanation&#34;: &#34;C o G con sonido duro&#34;, &#34;label&#34;: &#34;C o G dura&#34;}, &#34;ph-long&#34;: {&#34;explanation&#34;: &#34;Vocal larga por patr\u00f3n sil\u00e1bico&#34;, &#34;label&#34;: &#34;Vocal larga o patr\u00f3n Magic E&#34;}, &#34;ph-me&#34;: {&#34;explanation&#34;: &#34;Letra final que modifica la vocal anterior&#34;, &#34;label&#34;: &#34;Magic E muda&#34;}, &#34;ph-short&#34;: {&#34;explanation&#34;: &#34;Vocal corta en una s\u00edlaba cerrada&#34;, &#34;label&#34;: &#34;Vocal corta o relajada&#34;}, &#34;ph-silent&#34;: {&#34;explanation&#34;: &#34;Letra escrita que no se pronuncia&#34;, &#34;label&#34;: &#34;Letra muda&#34;}, &#34;ph-soft&#34;: {&#34;explanation&#34;: &#34;C o G con sonido suave&#34;, &#34;label&#34;: &#34;C o G suave&#34;}, &#34;ph-suffix&#34;: {&#34;explanation&#34;: &#34;Terminaci\u00f3n con funci\u00f3n gramatical&#34;, &#34;label&#34;: &#34;Sufijo&#34;}, &#34;ph-team&#34;: {&#34;explanation&#34;: &#34;Dos letras que representan un sonido voc\u00e1lico&#34;, &#34;label&#34;: &#34;Vowel team&#34;}, &#34;rhotic&#34;: {&#34;explanation&#34;: &#34;Vocal con coloraci\u00f3n de R en GA&#34;, &#34;label&#34;: &#34;Vocal r\u00f3tica o R americana&#34;}, &#34;schwa&#34;: {&#34;explanation&#34;: &#34;Vocal central \u00e1tona&#34;, &#34;label&#34;: &#34;Schwa&#34;}, &#34;stress&#34;: {&#34;explanation&#34;: &#34;S\u00edlaba con acento principal&#34;, &#34;label&#34;: &#34;S\u00edlaba t\u00f3nica&#34;}, &#34;tense&#34;: {&#34;explanation&#34;: &#34;Vocal tensa o larga&#34;, &#34;label&#34;: &#34;Vocal tensa&#34;}, &#34;tone-fall&#34;: {&#34;explanation&#34;: &#34;Movimiento tonal de la palabra marcada.&#34;, &#34;label&#34;: &#34;Entonaci\u00f3n: Descendente&#34;}, &#34;tone-fall-rise&#34;: {&#34;explanation&#34;: &#34;Movimiento tonal de la palabra marcada.&#34;, &#34;label&#34;: &#34;Entonaci\u00f3n: Ca\u00edda-subida&#34;}, &#34;tone-high-rise&#34;: {&#34;explanation&#34;: &#34;Movimiento tonal de la palabra marcada.&#34;, &#34;label&#34;: &#34;Entonaci\u00f3n: Subida alta&#34;}, &#34;tone-level&#34;: {&#34;explanation&#34;: &#34;Movimiento tonal de la palabra marcada.&#34;, &#34;label&#34;: &#34;Entonaci\u00f3n: Nivelado&#34;}, &#34;tone-rise&#34;: {&#34;explanation&#34;: &#34;Movimiento tonal de la palabra marcada.&#34;, &#34;label&#34;: &#34;Entonaci\u00f3n: Ascendente&#34;}, &#34;unreleased-stop&#34;: {&#34;explanation&#34;: &#34;La oclusiva se articula sin liberaci\u00f3n audible; no desaparece&#34;, &#34;label&#34;: &#34;Oclusiva sin liberaci\u00f3n&#34;}, &#34;unstressed&#34;: {&#34;explanation&#34;: &#34;Vocal o s\u00edlaba sin acento principal&#34;, &#34;label&#34;: &#34;Segmento \u00e1tono&#34;}, &#34;weak-form&#34;: {&#34;explanation&#34;: &#34;Pronunciaci\u00f3n reducida de una palabra funcional&#34;, &#34;label&#34;: &#34;Forma d\u00e9bil&#34;}, &#34;yod-drop&#34;: {&#34;explanation&#34;: &#34;El sonido /j/ no se realiza&#34;, &#34;label&#34;: &#34;Yod /j/ omitida&#34;}}">
   <details class="ipa-settings">
     <summary>Ajustes de lectura</summary>
@@ -1856,19 +1902,18 @@ oclusiva final.</p>
       <p class="controls-tip">Oculta el IPA, lee en voz alta y luego revélalo para comprobar.</p>
       <label for="ipa-font-scale">Tamaño de las transcripciones IPA <output data-ipa-font-scale-output for="ipa-font-scale">100%</output></label>
       <input id="ipa-font-scale" type="range" min="100" max="200" step="10" value="100" data-ipa-font-scale aria-describedby="ipa-font-scale-hint">
-      <span id="ipa-font-scale-hint" class="ipa-scale-hint">Ajusta solo el tamaño del IPA. Se guarda en este navegador.</span>
+      <span id="ipa-font-scale-hint" class="ipa-scale-hint">Ajusta solo el tamaño del IPA. Se guarda si este navegador permite el almacenamiento local.</span>
       <fieldset class="ipa-layout-setting">
         <legend>Presentación de las lecturas</legend>
         <label><input type="radio" name="ipa-layout" value="paired" data-ipa-layout checked> Lectura completa arriba, IPA completo debajo</label>
         <label><input type="radio" name="ipa-layout" value="interlinear" data-ipa-layout> Palabra e IPA juntos</label>
       </fieldset>
-      <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas.</p>
     </div>
   </details>
 </div>
 <div id="ipa-word-preview" class="ipa-word-preview" role="tooltip" hidden></div>
 
-<details class="legend" open>
+<details class="legend">
   <summary class="legend-title">Simbología — colores de la guía fonética</summary>
   <div class="legend-grid">
     <div class="legend-group">
@@ -1929,24 +1974,20 @@ oclusiva final.</p>
   </div>
 </details>
 
-<nav class="tab-nav" role="tablist" aria-label="Lecturas fonéticas" data-tab-group="practice">
-  <button class="tab-btn active" id="practice-tab-daily-life" type="button" role="tab" aria-selected="true" aria-controls="practice-panel-daily-life" tabindex="0" data-tab-target="practice-panel-daily-life" data-tab-route="practice/daily-life">Daily Life</button>
-  <button class="tab-btn" id="practice-tab-science" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-science" tabindex="-1" data-tab-target="practice-panel-science" data-tab-route="practice/science">Science</button>
-  <button class="tab-btn" id="practice-tab-travel" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-travel" tabindex="-1" data-tab-target="practice-panel-travel" data-tab-route="practice/travel">Travel</button>
-  <button class="tab-btn" id="practice-tab-story" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-story" tabindex="-1" data-tab-target="practice-panel-story" data-tab-route="practice/story">Short Story</button>
-  <button class="tab-btn" id="practice-tab-dialogue" type="button" role="tab" aria-selected="false" aria-controls="practice-panel-dialogue" tabindex="-1" data-tab-target="practice-panel-dialogue" data-tab-route="practice/dialogue">Dialogue</button>
-</nav>
-
 <section class="tab-panel active" id="practice-panel-daily-life" role="tabpanel" aria-labelledby="practice-tab-daily-life" data-tab-panel>
-  <div class="reading-meta">
-    <span class="meta-badge">Nivel: A2–B1</span>
-    <span class="meta-badge">Tema: Rutina diaria</span>
-    <span class="meta-badge">Schwa · Flap T/D · Formas débiles · Yod-dropping · Elisión · Asimilación · Intrusión vocálica</span>
-  </div>
-  <div class="info-box"><strong>Qué practicar:</strong> Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. En ten minutes, /n/ se asimila opcionalmente a [m]. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA. En She always y window and se seleccionan glides [j] y [w] entre vocales.</div>
   <div class="reading-section">
     <h2>A Morning Routine — Una rutina matutina</h2>
-    <div class="read-block reading-interlinear">
+    <div class="reading-meta">
+      <span class="meta-badge">Nivel: A2–B1</span>
+      <span class="meta-badge">Tema: Rutina diaria</span>
+    </div>
+    <details class="reading-objectives">
+      <summary>Qué practicar en esta lectura</summary>
+      <p class="reading-focus">Schwa · Flap T/D · Formas débiles · Yod-dropping · Elisión · Asimilación · Intrusión vocálica · Geminación</p>
+      <div class="info-box"><strong>Qué practicar:</strong> Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. Se seleccionan [sː] en makes scrambled y [tː] en about ten; en ten minutes, la asimilación /n/ → [m] se combina con geminación [mː]. No son realizaciones obligatorias. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA. En She always y window and se seleccionan glides [j] y [w] entre vocales.</div>
+    </details>
+    <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas. Cierra la ficha con Escape o tocando fuera.</p>
+    <div class="read-block reading-interlinear" lang="en-US">
 <div class="rp">
 <span class="wt" data-preview-word="Every" data-preview-ipa="ˈɛvri" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">Ev</span>ery</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈɛv</span><span class="sp-weak" data-mark="weak-form">ri</span></span></span>
 <span class="wt" data-preview-word="morning" data-preview-ipa="ˈmɔːrnɪŋ" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">morn</span>ing,</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈmɔːrn</span><span class="sp-weak" data-mark="weak-form">ɪŋ</span>,</span></span>
@@ -2003,8 +2044,9 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="day" data-preview-ipa="deɪ" data-preview-effects="stress tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">day</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">deɪ</span></span>.</span></span>
 <span class="pause pause-short" aria-label="pausa breve"> </span>
 <span class="wt" data-preview-word="She" data-preview-ipa="ʃi" data-preview-effects="weak-form" tabindex="0" role="button"><span class="el">She</span><span class="fl"><span class="sp-weak" data-mark="weak-form">ʃi</span></span></span>
-<span class="wt" data-preview-word="makes" data-preview-ipa="meɪks" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">makes</span></span><span class="fl"><span class="sp-stress" data-mark="stress">meɪks</span></span></span>
-<span class="wt" data-preview-word="scrambled" data-preview-ipa="ˈskræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">scram</span>bled</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈskræm</span><span class="sp-weak" data-mark="weak-form">bəld</span></span></span>
+<span class="wt" data-preview-word="makes" data-preview-ipa="meɪksː" data-preview-effects="stress linking gemination" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">makes</span></span><span class="fl"><span class="sp-stress" data-mark="stress">meɪksː</span></span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
+<span class="wt" data-preview-word="scrambled" data-preview-ipa="ˈkræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">scram</span>bled</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈkræm</span><span class="sp-weak" data-mark="weak-form">bəld</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 <span class="wt" data-preview-word="eggs" data-preview-ipa="ɛgz" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">eggs</span>,</span><span class="fl"><span class="sp-stress" data-mark="stress">ɛgz</span>,</span></span>
 <span class="wt" data-preview-word="toast" data-preview-ipa="toʊst" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">toast</span>,</span><span class="fl"><span class="sp-stress" data-mark="stress">toʊst</span>,</span></span>
@@ -2040,12 +2082,13 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="walk" data-preview-ipa="wɔːk" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">walk</span></span><span class="fl"><span class="sp-stress" data-mark="stress">wɔːk</span></span></span>
 <span class="wt" data-preview-word="takes" data-preview-ipa="teɪks" data-preview-effects="stress linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">takes</span></span><span class="fl"><span class="sp-stress" data-mark="stress">teɪks</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
-<span class="wt" data-preview-word="about" data-preview-ipa="əˈbaʊt" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el">a<span class="sp-stress" data-mark="stress">bout</span></span><span class="fl"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈbaʊt</span></span></span>
-<span class="wt" data-preview-word="ten" data-preview-ipa="tɛm" data-preview-effects="stress linking assimilation" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">ten</span></span><span class="fl"><span class="sp-stress" data-mark="stress">tɛm</span></span></span>
-<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-assim" data-mark="assimilation" aria-label="Asimilación" title="Asimilación">≈</span></span>
-<span class="wt" data-preview-word="minutes" data-preview-ipa="ˈmɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">min</span>utes.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">ˈmɪn</span><span class="sp-weak" data-mark="weak-form">ɪts</span></span>.</span></span>
+<span class="wt" data-preview-word="about" data-preview-ipa="əˈbaʊtː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button"><span class="el">a<span class="sp-stress" data-mark="stress">bout</span></span><span class="fl"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈbaʊtː</span></span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [tː]" title="Geminación consonántica: [tː]">tː</span></span>
+<span class="wt" data-preview-word="ten" data-preview-ipa="ɛmː" data-preview-effects="stress linking assimilation gemination" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">ten</span></span><span class="fl"><span class="sp-stress" data-mark="stress">ɛmː</span></span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-assim" data-mark="assimilation" aria-label="Asimilación" title="Asimilación">≈</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [mː]" title="Geminación consonántica: [mː]">mː</span></span>
+<span class="wt" data-preview-word="minutes" data-preview-ipa="ˈɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">min</span>utes.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">ˈɪn</span><span class="sp-weak" data-mark="weak-form">ɪts</span></span>.</span></span>
 </div>    </div>
-    <div class="read-block reading-full">
+    <div class="read-block reading-full" lang="en-US">
       <div class="reading-full-text"><p class="reading-full-paragraph">
 <span class="ipa-line-word el" data-preview-word="Every" data-preview-ipa="ˈɛvri" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">Ev</span>ery</span>
 &#32;
@@ -2120,9 +2163,9 @@ oclusiva final.</p>
 <span class="pause pause-short" aria-label="pausa breve"> </span>
 <span class="ipa-line-word el" data-preview-word="She" data-preview-ipa="ʃi" data-preview-effects="weak-form" tabindex="0" role="button">She</span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="makes" data-preview-ipa="meɪks" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">makes</span></span>
+<span class="ipa-line-word el" data-preview-word="makes" data-preview-ipa="meɪksː" data-preview-effects="stress linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">makes</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="scrambled" data-preview-ipa="ˈskræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">scram</span>bled</span>
+<span class="ipa-line-word el" data-preview-word="scrambled" data-preview-ipa="ˈkræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">scram</span>bled</span>
 &#32;
 <span class="ipa-line-word el" data-preview-word="eggs" data-preview-ipa="ɛgz" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">eggs</span>,</span>
 &#32;
@@ -2177,11 +2220,11 @@ oclusiva final.</p>
 &#32;
 <span class="ipa-line-word el" data-preview-word="takes" data-preview-ipa="teɪks" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">takes</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="about" data-preview-ipa="əˈbaʊt" data-preview-effects="stress weak-form" tabindex="0" role="button">a<span class="sp-stress" data-mark="stress">bout</span></span>
+<span class="ipa-line-word el" data-preview-word="about" data-preview-ipa="əˈbaʊtː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button">a<span class="sp-stress" data-mark="stress">bout</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="ten" data-preview-ipa="tɛm" data-preview-effects="stress linking assimilation" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ten</span></span>
+<span class="ipa-line-word el" data-preview-word="ten" data-preview-ipa="ɛmː" data-preview-effects="stress linking assimilation gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ten</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="minutes" data-preview-ipa="ˈmɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">min</span>utes.</span>
+<span class="ipa-line-word el" data-preview-word="minutes" data-preview-ipa="ˈɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">min</span>utes.</span>
 </p></div>
       <div class="reading-full-ipa"><p class="reading-full-paragraph">
 <span class="ipa-line-word fl" data-preview-word="Every" data-preview-ipa="ˈɛvri" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈɛv</span><span class="sp-weak" data-mark="weak-form">ri</span></span>
@@ -2272,9 +2315,10 @@ oclusiva final.</p>
 <span class="pause pause-short" aria-label="pausa breve"> </span>
 <span class="ipa-line-word fl" data-preview-word="She" data-preview-ipa="ʃi" data-preview-effects="weak-form" tabindex="0" role="button"><span class="sp-weak" data-mark="weak-form">ʃi</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="makes" data-preview-ipa="meɪks" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">meɪks</span></span>
+<span class="ipa-line-word fl" data-preview-word="makes" data-preview-ipa="meɪksː" data-preview-effects="stress linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">meɪksː</span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="scrambled" data-preview-ipa="ˈskræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈskræm</span><span class="sp-weak" data-mark="weak-form">bəld</span></span>
+<span class="ipa-line-word fl" data-preview-word="scrambled" data-preview-ipa="ˈkræmbəld" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈkræm</span><span class="sp-weak" data-mark="weak-form">bəld</span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 &#32;
 <span class="ipa-line-word fl" data-preview-word="eggs" data-preview-ipa="ɛgz" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ɛgz</span>,</span>
@@ -2335,26 +2379,31 @@ oclusiva final.</p>
 <span class="ipa-line-word fl" data-preview-word="takes" data-preview-ipa="teɪks" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">teɪks</span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="about" data-preview-ipa="əˈbaʊt" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈbaʊt</span></span>
+<span class="ipa-line-word fl" data-preview-word="about" data-preview-ipa="əˈbaʊtː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈbaʊtː</span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [tː]" title="Geminación consonántica: [tː]">tː</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="ten" data-preview-ipa="tɛm" data-preview-effects="stress linking assimilation" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">tɛm</span></span>
-<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-assim" data-mark="assimilation" aria-label="Asimilación" title="Asimilación">≈</span></span>
+<span class="ipa-line-word fl" data-preview-word="ten" data-preview-ipa="ɛmː" data-preview-effects="stress linking assimilation gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ɛmː</span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-assim" data-mark="assimilation" aria-label="Asimilación" title="Asimilación">≈</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [mː]" title="Geminación consonántica: [mː]">mː</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="minutes" data-preview-ipa="ˈmɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="int-fall"><span class="sp-stress" data-mark="stress">ˈmɪn</span><span class="sp-weak" data-mark="weak-form">ɪts</span></span>.</span>
+<span class="ipa-line-word fl" data-preview-word="minutes" data-preview-ipa="ˈɪnɪts" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="int-fall"><span class="sp-stress" data-mark="stress">ˈɪn</span><span class="sp-weak" data-mark="weak-form">ɪts</span></span>.</span>
 </p></div>
     </div>
   </div>
 </section>
 <section class="tab-panel" id="practice-panel-science" role="tabpanel" aria-labelledby="practice-tab-science" data-tab-panel hidden>
-  <div class="reading-meta">
-    <span class="meta-badge">Nivel: B1–B2</span>
-    <span class="meta-badge">Tema: Ciencia popular</span>
-    <span class="meta-badge">Acento tónico · Schwa · Yod-dropping · Intrusión vocálica · Geminación</span>
-  </div>
-  <div class="info-box"><strong>Qué practicar:</strong> El acento tónico en palabras largas; las sílabas átonas suelen reducirse, pero no todas se convierten en schwa. El yod-dropping en GA: new = nuː (sin /j/). En remarkably adaptive se realiza [j] entre vocales; en sleep plays se mantiene una sola [pː] prolongada. El punto suele cerrar una afirmación con caída; la coma marca un límite breve cuyo tono depende del contexto.</div>
   <div class="reading-section">
     <h2>How the Brain Learns — Cómo aprende el cerebro</h2>
-    <div class="read-block reading-interlinear">
+    <div class="reading-meta">
+      <span class="meta-badge">Nivel: B1–B2</span>
+      <span class="meta-badge">Tema: Ciencia popular</span>
+    </div>
+    <details class="reading-objectives">
+      <summary>Qué practicar en esta lectura</summary>
+      <p class="reading-focus">Acento tónico · Schwa · Yod-dropping · Intrusión vocálica · Geminación</p>
+      <div class="info-box"><strong>Qué practicar:</strong> El acento tónico en palabras largas; las sílabas átonas suelen reducirse, pero no todas se convierten en schwa. El yod-dropping en GA: new = nuː (sin /j/). En remarkably adaptive se realiza [j] entre vocales; en sleep plays se mantiene una sola [pː] prolongada. El punto suele cerrar una afirmación con caída; la coma marca un límite breve cuyo tono depende del contexto.</div>
+    </details>
+    <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas. Cierra la ficha con Escape o tocando fuera.</p>
+    <div class="read-block reading-interlinear" lang="en-US">
 <div class="rp">
 <span class="wt" data-preview-word="The" data-preview-ipa="ðə" data-preview-effects="weak-form" tabindex="0" role="button"><span class="el">The</span><span class="fl"><span class="sp-weak" data-mark="weak-form">ðə</span></span></span>
 <span class="wt" data-preview-word="human" data-preview-ipa="ˈhjuːmən" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">hu</span>man</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈhjuː</span><span class="sp-weak" data-mark="weak-form">mən</span></span></span>
@@ -2443,7 +2492,7 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="one" data-preview-ipa="wʌn" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">one</span></span><span class="fl"><span class="sp-stress" data-mark="stress">wʌn</span></span></span>
 <span class="wt" data-preview-word="session" data-preview-ipa="ˈsɛʃən" data-preview-effects="stress weak-form tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">ses</span>sion.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">ˈsɛʃ</span><span class="sp-weak" data-mark="weak-form">ən</span></span>.</span></span>
 </div>    </div>
-    <div class="read-block reading-full">
+    <div class="read-block reading-full" lang="en-US">
       <div class="reading-full-text"><p class="reading-full-paragraph">
 <span class="ipa-line-word el" data-preview-word="The" data-preview-ipa="ðə" data-preview-effects="weak-form" tabindex="0" role="button">The</span>
 &#32;
@@ -2720,18 +2769,23 @@ oclusiva final.</p>
   </div>
 </section>
 <section class="tab-panel" id="practice-panel-travel" role="tabpanel" aria-labelledby="practice-tab-travel" data-tab-panel hidden>
-  <div class="reading-meta">
-    <span class="meta-badge">Nivel: A2–B1</span>
-    <span class="meta-badge">Tema: Viajes</span>
-    <span class="meta-badge">Diptongos · Rhoticidad · Linking · Flap T/D · Yod-dropping · Elisión · Combinación consonántica · Grupo consonántico · Oclusiva sin liberación</span>
-  </div>
-  <div class="info-box"><strong>Qué practicar:</strong> Distingue los diptongos aɪ y aʊ y la R americana. New muestra yod-dropping y cities incluye un flap. Se practican dos elisiones de /t/, el grupo /kt/ de walked y combinaciones de consonantes conservadas en límites entre palabras. En walked down la [t̚] final se conserva sin liberación audible antes de [d]; no es una tercera elisión.</div>
   <div class="reading-section">
     <h2>A Road Trip Across America — Un viaje en carretera</h2>
-    <div class="read-block reading-interlinear">
+    <div class="reading-meta">
+      <span class="meta-badge">Nivel: A2–B1</span>
+      <span class="meta-badge">Tema: Viajes</span>
+    </div>
+    <details class="reading-objectives">
+      <summary>Qué practicar en esta lectura</summary>
+      <p class="reading-focus">Diptongos · Rhoticidad · Linking · Flap T/D · Yod-dropping · Elisión · Combinación consonántica · Grupo consonántico · Oclusiva sin liberación · Geminación</p>
+      <div class="info-box"><strong>Qué practicar:</strong> Distingue los diptongos aɪ y aʊ y la R americana. New muestra yod-dropping y cities incluye un flap. Se practican dos elisiones de /t/, el grupo /kt/ de walked y ejemplos de combinaciones de consonantes conservadas. En Last summer, tras elidir /t/, se selecciona una sola [sː] prolongada. En walked down la [t̚] final se conserva sin liberación audible antes de [d]; no es una tercera elisión.</div>
+    </details>
+    <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas. Cierra la ficha con Escape o tocando fuera.</p>
+    <div class="read-block reading-interlinear" lang="en-US">
 <div class="rp">
-<span class="wt" data-preview-word="Last" data-preview-ipa="læs" data-preview-effects="stress elision" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">Las</span><span class="sp-elision" data-mark="elision">t</span></span><span class="fl"><span class="sp-stress" data-mark="stress">læs</span></span></span>
-<span class="wt" data-preview-word="summer" data-preview-ipa="ˈsʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">sum</span>mer,</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈsʌm</span><span class="sp-weak" data-mark="weak-form">ər</span>,</span></span>
+<span class="wt" data-preview-word="Last" data-preview-ipa="læsː" data-preview-effects="stress elision linking gemination" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">Las</span><span class="sp-elision" data-mark="elision">t</span></span><span class="fl"><span class="sp-stress" data-mark="stress">læsː</span></span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
+<span class="wt" data-preview-word="summer" data-preview-ipa="ˈʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">sum</span>mer,</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈʌm</span><span class="sp-weak" data-mark="weak-form">ər</span>,</span></span>
 <span class="wt" data-preview-word="my" data-preview-ipa="maɪ" data-preview-effects="stress" tabindex="0" role="button"><span class="el">my</span><span class="fl"><span class="sp-stress" data-mark="stress">maɪ</span></span></span>
 <span class="wt" data-preview-word="family" data-preview-ipa="ˈfæməli" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">fam</span>ily</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈfæm</span><span class="sp-weak" data-mark="weak-form">əli</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
@@ -2820,11 +2874,11 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="blinding" data-preview-ipa="ˈblaɪndɪŋ" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">blind</span>ing</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈblaɪnd</span><span class="sp-weak" data-mark="weak-form">ɪŋ</span></span></span>
 <span class="wt" data-preview-word="sun" data-preview-ipa="sʌn" data-preview-effects="stress tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">sun</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">sʌn</span></span>.</span></span>
 </div>    </div>
-    <div class="read-block reading-full">
+    <div class="read-block reading-full" lang="en-US">
       <div class="reading-full-text"><p class="reading-full-paragraph">
-<span class="ipa-line-word el" data-preview-word="Last" data-preview-ipa="læs" data-preview-effects="stress elision" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">Las</span><span class="sp-elision" data-mark="elision">t</span></span>
+<span class="ipa-line-word el" data-preview-word="Last" data-preview-ipa="læsː" data-preview-effects="stress elision linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">Las</span><span class="sp-elision" data-mark="elision">t</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="summer" data-preview-ipa="ˈsʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">sum</span>mer,</span>
+<span class="ipa-line-word el" data-preview-word="summer" data-preview-ipa="ˈʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">sum</span>mer,</span>
 &#32;
 <span class="ipa-line-word el" data-preview-word="my" data-preview-ipa="maɪ" data-preview-effects="stress" tabindex="0" role="button">my</span>
 &#32;
@@ -2964,9 +3018,10 @@ oclusiva final.</p>
 <span class="ipa-line-word el" data-preview-word="sun" data-preview-ipa="sʌn" data-preview-effects="stress tone-fall" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">sun</span>.</span>
 </p></div>
       <div class="reading-full-ipa"><p class="reading-full-paragraph">
-<span class="ipa-line-word fl" data-preview-word="Last" data-preview-ipa="læs" data-preview-effects="stress elision" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">læs</span></span>
+<span class="ipa-line-word fl" data-preview-word="Last" data-preview-ipa="læsː" data-preview-effects="stress elision linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">læsː</span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="summer" data-preview-ipa="ˈsʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈsʌm</span><span class="sp-weak" data-mark="weak-form">ər</span>,</span>
+<span class="ipa-line-word fl" data-preview-word="summer" data-preview-ipa="ˈʌmər" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈʌm</span><span class="sp-weak" data-mark="weak-form">ər</span>,</span>
 &#32;
 <span class="ipa-line-word fl" data-preview-word="my" data-preview-ipa="maɪ" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">maɪ</span></span>
 &#32;
@@ -3124,21 +3179,26 @@ oclusiva final.</p>
   </div>
 </section>
 <section class="tab-panel" id="practice-panel-story" role="tabpanel" aria-labelledby="practice-tab-story" data-tab-panel hidden>
-  <div class="reading-meta">
-    <span class="meta-badge">Nivel: B1–B2</span>
-    <span class="meta-badge">Tema: Narrativa</span>
-    <span class="meta-badge">Sufijo -ed · Glotalización · Entonación · Flap T/D · Elisión · Grupo consonántico</span>
-  </div>
-  <div class="info-box"><strong>Qué practicar:</strong> El sufijo -ed tiene tres pronunciaciones. Practica también dos flaps entre palabras, la elisión de /h/ en her, el grupo /kt/ y el refuerzo glotal [ʔt] en out.</div>
   <div class="reading-section">
     <h2>The Old Lighthouse — El viejo faro</h2>
-    <div class="read-block reading-interlinear">
+    <div class="reading-meta">
+      <span class="meta-badge">Nivel: B1–B2</span>
+      <span class="meta-badge">Tema: Narrativa</span>
+    </div>
+    <details class="reading-objectives">
+      <summary>Qué practicar en esta lectura</summary>
+      <p class="reading-focus">Sufijo -ed · Glotalización · Entonación · Flap T/D · Elisión · Grupo consonántico · Geminación</p>
+      <div class="info-box"><strong>Qué practicar:</strong> El sufijo -ed tiene tres pronunciaciones. Practica también dos flaps entre palabras, la elisión de /h/ en her, el grupo /kt/ y el refuerzo glotal [ʔt] en out. En lighthouse stood se selecciona [sː] compartida entre las dos palabras; se prolonga /s/, no todo el grupo /st/.</div>
+    </details>
+    <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas. Cierra la ficha con Escape o tocando fuera.</p>
+    <div class="read-block reading-interlinear" lang="en-US">
 <div class="rp">
 <span class="wt" data-preview-word="The" data-preview-ipa="ðə" data-preview-effects="weak-form linking" tabindex="0" role="button"><span class="el">The</span><span class="fl"><span class="sp-weak" data-mark="weak-form">ðə</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 <span class="wt" data-preview-word="old" data-preview-ipa="oʊld" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">old</span></span><span class="fl"><span class="sp-stress" data-mark="stress">oʊld</span></span></span>
-<span class="wt" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊs" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">light</span>house</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈlaɪt</span><span class="sp-weak" data-mark="weak-form">haʊs</span></span></span>
-<span class="wt" data-preview-word="stood" data-preview-ipa="stʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">stood</span></span><span class="fl"><span class="sp-stress" data-mark="stress">stʊd</span></span></span>
+<span class="wt" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊsː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">light</span>house</span><span class="fl"><span class="sp-stress" data-mark="stress">ˈlaɪt</span><span class="sp-weak" data-mark="weak-form">haʊsː</span></span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
+<span class="wt" data-preview-word="stood" data-preview-ipa="tʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">stood</span></span><span class="fl"><span class="sp-stress" data-mark="stress">tʊd</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 <span class="wt" data-preview-word="alone" data-preview-ipa="əˈloʊn" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="el">a<span class="sp-stress" data-mark="stress">lone</span></span><span class="fl"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈloʊn</span></span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
@@ -3225,15 +3285,15 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="was" data-preview-ipa="wəz" data-preview-effects="weak-form" tabindex="0" role="button"><span class="el">was</span><span class="fl"><span class="sp-weak" data-mark="weak-form">wəz</span></span></span>
 <span class="wt" data-preview-word="gone" data-preview-ipa="gɑːn" data-preview-effects="stress tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">gone</span>.</span><span class="fl"><span class="int-fall"><span class="sp-stress" data-mark="stress">gɑːn</span></span>.</span></span>
 </div>    </div>
-    <div class="read-block reading-full">
+    <div class="read-block reading-full" lang="en-US">
       <div class="reading-full-text"><p class="reading-full-paragraph">
 <span class="ipa-line-word el" data-preview-word="The" data-preview-ipa="ðə" data-preview-effects="weak-form linking" tabindex="0" role="button">The</span>
 &#32;
 <span class="ipa-line-word el" data-preview-word="old" data-preview-ipa="oʊld" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">old</span></span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊs" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">light</span>house</span>
+<span class="ipa-line-word el" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊsː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">light</span>house</span>
 &#32;
-<span class="ipa-line-word el" data-preview-word="stood" data-preview-ipa="stʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">stood</span></span>
+<span class="ipa-line-word el" data-preview-word="stood" data-preview-ipa="tʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">stood</span></span>
 &#32;
 <span class="ipa-line-word el" data-preview-word="alone" data-preview-ipa="əˈloʊn" data-preview-effects="stress weak-form linking" tabindex="0" role="button">a<span class="sp-stress" data-mark="stress">lone</span></span>
 &#32;
@@ -3379,9 +3439,10 @@ oclusiva final.</p>
 &#32;
 <span class="ipa-line-word fl" data-preview-word="old" data-preview-ipa="oʊld" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">oʊld</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊs" data-preview-effects="stress weak-form" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈlaɪt</span><span class="sp-weak" data-mark="weak-form">haʊs</span></span>
+<span class="ipa-line-word fl" data-preview-word="lighthouse" data-preview-ipa="ˈlaɪthaʊsː" data-preview-effects="stress weak-form linking gemination" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">ˈlaɪt</span><span class="sp-weak" data-mark="weak-form">haʊsː</span></span>
+<span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span><span class="sp-gemination" data-mark="gemination" aria-label="Geminación consonántica: [sː]" title="Geminación consonántica: [sː]">sː</span></span>
 &#32;
-<span class="ipa-line-word fl" data-preview-word="stood" data-preview-ipa="stʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">stʊd</span></span>
+<span class="ipa-line-word fl" data-preview-word="stood" data-preview-ipa="tʊd" data-preview-effects="stress linking" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">tʊd</span></span>
 <span class="boundary-mark"><span class="sp-link" data-boundary="linking" aria-label="Linking entre palabras" title="Linking entre palabras">⌣</span></span>
 &#32;
 <span class="ipa-line-word fl" data-preview-word="alone" data-preview-ipa="əˈloʊn" data-preview-effects="stress weak-form linking" tabindex="0" role="button"><span class="sp-weak" data-mark="weak-form">ə</span><span class="sp-stress" data-mark="stress">ˈloʊn</span></span>
@@ -3537,15 +3598,19 @@ oclusiva final.</p>
   </div>
 </section>
 <section class="tab-panel" id="practice-panel-dialogue" role="tabpanel" aria-labelledby="practice-tab-dialogue" data-tab-panel hidden>
-  <div class="reading-meta">
-    <span class="meta-badge">Nivel: A2–B1</span>
-    <span class="meta-badge">Tema: Conversación</span>
-    <span class="meta-badge">Asimilación · Formas débiles · Entonación · Flap T/D · Glotalización · Combinación consonántica</span>
-  </div>
-  <div class="info-box"><strong>Qué practicar:</strong> Did you y don&#39;t you muestran asimilación. Want me ejemplifica la sustitución de /t/ por [ʔ] en una variante conversacional. Las preguntas sí/no ascienden; las afirmaciones descienden.</div>
   <div class="reading-section">
     <h2>At the Coffee Shop — En la cafetería</h2>
-    <div class="read-block reading-interlinear">
+    <div class="reading-meta">
+      <span class="meta-badge">Nivel: A2–B1</span>
+      <span class="meta-badge">Tema: Conversación</span>
+    </div>
+    <details class="reading-objectives">
+      <summary>Qué practicar en esta lectura</summary>
+      <p class="reading-focus">Asimilación · Formas débiles · Entonación · Flap T/D · Glotalización · Combinación consonántica</p>
+      <div class="info-box"><strong>Qué practicar:</strong> Did you y don&#39;t you muestran asimilación. Want me ejemplifica la sustitución de /t/ por [ʔ] en una variante conversacional. Las preguntas sí/no ascienden; las afirmaciones descienden.</div>
+    </details>
+    <p class="ipa-preview-hint">Pasa el ratón, enfoca o toca una palabra para ver sus marcas fonéticas. Cierra la ficha con Escape o tocando fuera.</p>
+    <div class="read-block reading-interlinear" lang="en-US">
 <div class="rp">
 <span class="speaker">ALEX:</span>
 <span class="wt" data-preview-word="Hey" data-preview-ipa="heɪ" data-preview-effects="stress" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">Hey</span>,</span><span class="fl"><span class="sp-stress" data-mark="stress">heɪ</span>,</span></span>
@@ -3639,7 +3704,7 @@ oclusiva final.</p>
 <span class="wt" data-preview-word="the" data-preview-ipa="ðə" data-preview-effects="weak-form" tabindex="0" role="button"><span class="el">the</span><span class="fl"><span class="sp-weak" data-mark="weak-form">ðə</span></span></span>
 <span class="wt" data-preview-word="world" data-preview-ipa="wɜːrld" data-preview-effects="stress rhotic tone-fall" tabindex="0" role="button"><span class="el"><span class="sp-stress" data-mark="stress">world</span>.</span><span class="fl"><span class="int-fall"><span class="sp-rhotic" data-mark="rhotic"><span class="sp-stress" data-mark="stress">wɜːrld</span></span></span>.</span></span>
 </div>    </div>
-    <div class="read-block reading-full">
+    <div class="read-block reading-full" lang="en-US">
       <div class="reading-full-text"><p class="reading-full-paragraph">
 <span class="speaker">ALEX:</span>&#32;
 <span class="ipa-line-word el" data-preview-word="Hey" data-preview-ipa="heɪ" data-preview-effects="stress" tabindex="0" role="button"><span class="sp-stress" data-mark="stress">Hey</span>,</span>
@@ -3919,6 +3984,7 @@ oclusiva final.</p>
   </div>
 </section>
 </section>
+    </main>
   </div>
   <script>(() => {
   "use strict";
@@ -4077,8 +4143,10 @@ oclusiva final.</p>
     let definitions;
     try { definitions = JSON.parse(controls.dataset.previewDefinitions); } catch (_) { return; }
     let active = null;
+    let closeTimer;
 
     function close() {
+      clearTimeout(closeTimer);
       if (active) active.removeAttribute("aria-describedby");
       active = null;
       preview.hidden = true;
@@ -4086,6 +4154,7 @@ oclusiva final.</p>
 
     function position() {
       if (!active || preview.hidden) return;
+      if (!active.getClientRects().length) { close(); return; }
       const rect = active.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) { close(); return; }
       const width = preview.getBoundingClientRect().width;
@@ -4096,11 +4165,18 @@ oclusiva final.</p>
 
     function show(word) {
       if (!word || !word.closest(".tab-panel:not([hidden]) .reading-section")) return;
+      clearTimeout(closeTimer);
       if (active) active.removeAttribute("aria-describedby");
       active = word;
       preview.replaceChildren();
       const heading = document.createElement("strong");
-      heading.textContent = `${word.dataset.previewWord} · [${word.dataset.previewIpa}]`;
+      const spelling = document.createElement("span");
+      spelling.lang = "en-US";
+      spelling.textContent = word.dataset.previewWord;
+      const transcription = document.createElement("span");
+      transcription.className = "preview-ipa";
+      transcription.textContent = `[${word.dataset.previewIpa}]`;
+      heading.append(spelling, " · ", transcription);
       preview.append(heading);
       const effects = word.dataset.previewEffects.split(" ").filter(Boolean);
       if (effects.length) {
@@ -4133,7 +4209,11 @@ oclusiva final.</p>
     document.addEventListener("pointerout", (event) => {
       if (event.pointerType !== "mouse" || !active || !active.contains(event.target)) return;
       if (active.contains(event.relatedTarget) || preview.contains(event.relatedTarget)) return;
-      if (document.activeElement !== active) close();
+      if (document.activeElement !== active) closeTimer = setTimeout(close, 180);
+    });
+    preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+    preview.addEventListener("pointerleave", (event) => {
+      if (active && !active.contains(event.relatedTarget) && document.activeElement !== active) close();
     });
     document.addEventListener("focusin", (event) => {
       const word = event.target.closest(".read-block [data-preview-word]");
@@ -4149,6 +4229,7 @@ oclusiva final.</p>
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") close();
+      if (event.target.closest('[role="tab"]')) close();
       if ((event.key === "Enter" || event.key === " ") && event.target.matches(".read-block [data-preview-word]")) {
         event.preventDefault();
         show(event.target);
@@ -4158,6 +4239,8 @@ oclusiva final.</p>
       if (event.target.matches("[data-ipa-layout], [data-show-ipa]")) close();
     });
     window.addEventListener("scroll", position, { passive: true });
+    window.addEventListener("resize", position);
+    window.addEventListener("hashchange", close);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

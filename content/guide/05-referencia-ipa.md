@@ -2,7 +2,9 @@
 
 Un **fonema** es una unidad sonora abstracta que distingue significados. Un **alófono** es una
 realización fonética concreta de ese fonema, que no cambia el significado aunque sí suena
-diferente. La distribución de los alófonos es predecible (complementaria): nunca contrastiva.
+diferente. Muchos alófonos tienen una distribución condicionada por el contexto; otros
+pueden solaparse o presentar variación. No establecen un contraste de significado entre
+sí como realizaciones del mismo fonema.
 
 ### El caso de /t/ en inglés americano
 
@@ -17,8 +19,8 @@ El fonema /t/ tiene al menos cinco realizaciones en GA:
 | Glotal          | [ʔ]     | Ante nasal o en final absoluto        | bu**tt**on /ˈbʌʔən/ · wha**t** /wʌʔ/ |
 
 > Ninguno de estos alófonos cambia el significado: siempre es el fonema /t/. El contexto
-> fonológico determina cuál se usa — el hablante nativo lo hace de forma automática e
-> inconsciente.
+> fonológico favorece unas realizaciones u otras; también influyen el hablante, el estilo
+> y la velocidad del habla. No siempre hay una única realización posible.
 
 ### Otros pares fonema/alófono importantes
 

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from tools.phon_parser import parse_reading
 from tools.validator import load_phenomena, validate_readings
 
@@ -66,3 +68,25 @@ def test_unreleased_stop_must_contain_the_no_release_diacritic(tmp_path: Path) -
     reading, parse_diagnostics = parse_reading(path, PHENOMENA["marks"])
     assert parse_diagnostics == []
     assert "V028" in {item.code for item in validate_readings([reading], PHENOMENA, SCHEMA)}
+
+
+@pytest.mark.parametrize("body", [
+    "lighthouse{ˈlaɪthaʊsː}~[gemination]stood{tʊd}",
+    "las[elision:t]{læsː}~[gemination]summer{ˈʌmər}",
+    "makes{meɪksː}~[gemination]scrambled{ˈkræmbəld}",
+    "about{əˈbaʊtː}~[gemination]ten{ɛmː}~[assimilation+gemination]minutes{ˈɪnɪts}",
+])
+def test_gemination_uses_surface_ipa_not_spelling(tmp_path: Path, body: str) -> None:
+    path = source(tmp_path / "gemination.phon.md", ident="gemination", order=1,
+                  focus="gemination", body=f"::: block\n@phrase\n{body}\n:::\n")
+    reading, diagnostics = parse_reading(path, PHENOMENA["marks"])
+    assert diagnostics == []
+    assert validate_readings([reading], PHENOMENA, SCHEMA) == []
+
+
+def test_marks_need_not_all_be_pedagogical_focus(tmp_path: Path) -> None:
+    path = source(tmp_path / "focus.phon.md", ident="focus", order=1,
+                  body="::: block\n@phrase\nabout{əˈbaʊtː}~[gemination]ten{ɛn}\n:::\n")
+    reading, diagnostics = parse_reading(path, PHENOMENA["marks"])
+    assert diagnostics == []
+    assert validate_readings([reading], PHENOMENA, SCHEMA) == []

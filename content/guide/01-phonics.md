@@ -66,8 +66,9 @@ hablantes nativos.
 
 ### 3. Equipos de Vocales (Vowel Teams) y Diptongos Especiales
 
-**Regla general:** *"Cuando dos vocales caminan juntas, la primera habla y la segunda calla."*
-Esta regla tiene excepciones, pero cubre la mayoría de los casos.
+Dos letras vocálicas pueden representar juntas un sonido, pero no hay una regla general
+según la cual siempre «habla la primera». Conviene aprender cada patrón con sus ejemplos
+y excepciones: una misma grafía puede tener pronunciaciones diferentes.
 
 #### Vowel Teams regulares
 
@@ -79,7 +80,11 @@ Esta regla tiene excepciones, pero cubre la mayoría de los casos.
 | ie (fin.)  | /aɪ/  | p**ie** /paɪ/ · t**ie** /taɪ/ · l**ie** /laɪ/       |
 | ue / ui    | /uː/  | bl**ue** /bluː/ · s**ui**t /suːt/                    |
 
-#### Diptongos Especiales — Ambas vocales suenan simultáneamente
+#### Otros patrones vocálicos — Diptongos y vocales simples
+
+En un diptongo la lengua se desplaza de una calidad vocálica a otra dentro de la misma
+sílaba; no son dos vocales simultáneas. Los patrones *au/aw* de esta tabla representan
+una vocal simple en la transcripción seleccionada.
 
 | Grafía     | IPA   | Ejemplos                                            | Nota                          |
 |------------|-------|-----------------------------------------------------|-------------------------------|
@@ -128,10 +133,11 @@ esta R siempre se pronuncia (rhoticidad — ver Parte 2).
 |------------|---------------------------|-------------------------------------------------------------|
 | K          | Antes de N                | **k**nee /niː/ · **k**nife /naɪf/ · **k**now /noʊ/          |
 | W          | Antes de R                | **w**rite /raɪt/ · **w**rong /rɑŋ/ · **w**rap /ræp/         |
-| B          | Después de M, antes de T  | com**b** /koʊm/ · lam**b** /læm/ · dou**bt** /daʊt/         |
+| B          | En -mb final             | com**b** /koʊm/ · lam**b** /læm/                            |
+| B          | Ante T en palabras como doubt | dou**b**t /daʊt/                                      |
 | L          | En -alk, -alf, -alm       | wa**l**k /wɔːk/ · ha**l**f /hæf/ · ca**l**m /kɑːm/          |
 | GH         | En -ight, -ough (varios)  | ri**gh**t /raɪt/ · ni**gh**t /naɪt/ · thou**gh** /ðoʊ/      |
-| H          | En who-, wh-              | **h**our /aʊr/ · **h**onest /ˈɑnɪst/                        |
+| H          | Inicial en palabras como hour y honest | **h**our /aʊr/ · **h**onest /ˈɑnɪst/             |
 
 ---
 

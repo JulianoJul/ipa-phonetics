@@ -1,5 +1,21 @@
 # Historial del proyecto
 
+## Lectura y accesibilidad — 2026-10-02
+
+- Documentado el público y uso offline en `PRODUCT.md`; revisión visual inicial archivada en `.impeccable/critique/` y comprobaciones en `audit/interface-review.md`.
+- Priorizada la selección de lectura; simbología y objetivos detallados inicialmente plegados. Ayuda de fichas visible junto al texto.
+- IPA de práctica con base de 16 px, sin reducción móvil ni encogimiento de formas débiles; escala 100–200% también en límites y fichas.
+- Añadidos área principal, enlace para saltar al contenido, idioma de las lecturas y tablas desplazables con acceso por teclado. Controles principales de al menos 44 px de alto.
+- Separados términos y definiciones de la leyenda, ajustado el contraste de letras mudas y acotada la anchura de la prosa de la guía.
+- Fichas con margen de tiempo para pasar el ratón a su contenido, reposicionamiento al redimensionar y cierre al cambiar de pestaña con teclado. Movimiento reducido con reglas específicas.
+
+## Revisión fonética — 2026-10-02
+
+- Añadidas las cinco geminaciones aprobadas en lighthouse stood, Last summer, makes scrambled, about ten y ten minutes; esta última conserva la asimilación y se realiza con [mː]. Variantes registradas con historial enlazado en `audit/approved_changes.yml`.
+- Documentado el IPA por token como fragmento de habla conectada y la política de marcas didácticas seleccionadas. La validación de geminación comprueba la duración explícita, sin exigir letras iguales; `focus` recoge objetivos, no todas las marcas presentes.
+- Añadido `make audit-boundaries` para inventariar todos los límites en `audit/boundaries.md` sin imponer variantes ni marcas.
+- Corregidas las generalizaciones sobre vowel teams, schwa, sílabas de family, distribución de alófonos y contextos de B/H mudas. Eliminadas las transcripciones duplicadas de los ejemplos 5 y 6, conservando las realizaciones GA iniciales.
+
 ## En desarrollo — 2026-09-29
 
 - Integradas intrusión [j]/[w], geminación y oclusiva sin liberación en la guía y ejemplos seleccionados de Daily Life, Science y Travel; IPA y marcas nuevas registradas en `audit/approved_changes.yml`.

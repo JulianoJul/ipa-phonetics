@@ -72,7 +72,7 @@ Estos ejemplos combinan transcripción fonémica, realizaciones frecuentes y con
 
 **GA natural:**
 
-`jə ˈeɪt ðə ˈhoʊl θɪŋ /jə eɪt ðə ˈhoʊl θɪŋ/`
+`jə ˈeɪt ðə ˈhoʊl θɪŋ`
 
 **Notas de pronunciación:**
 - High-rise: subida muy alta → sorpresa, incredulidad.
@@ -87,7 +87,7 @@ Estos ejemplos combinan transcripción fonémica, realizaciones frecuentes y con
 
 **GA natural:**
 
-`ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ… /ðə ˈstɔːri wəz ˈɪntrəstɪŋ/`
+`ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ…`
 
 **Notas de pronunciación:**
 - Caída-subida: implica "pero no todo lo demás me gustó".

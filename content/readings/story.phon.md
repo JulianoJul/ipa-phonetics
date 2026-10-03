@@ -19,11 +19,12 @@ focus:
 - flap
 - elision
 - cluster
-instructions: El sufijo -ed tiene tres pronunciaciones. Practica también dos flaps entre palabras, la elisión de /h/ en her, el grupo /kt/ y el refuerzo glotal [ʔt] en out.
+- gemination
+instructions: El sufijo -ed tiene tres pronunciaciones. Practica también dos flaps entre palabras, la elisión de /h/ en her, el grupo /kt/ y el refuerzo glotal [ʔt] en out. En lighthouse stood se selecciona [sː] compartida entre las dos palabras; se prolonga /s/, no todo el grupo /st/.
 ---
 ::: block
 @phrase tone=fall
-The{[weak-form:ðə]}~[stress:old]{[stress:oʊld]} [stress:light]house{[stress:ˈlaɪt][weak-form:haʊs]} [stress:stood]{[stress:stʊd]}~a[stress:lone]{[weak-form:ə][stress:ˈloʊn]}~at{[weak-form:ət]} the{[weak-form:ðə]}~[stress:edge]{[stress:ɛdʒ]}~of{[weak-form:əv]} the{[weak-form:ðə]} [stress:cliff]{[stress:klɪf]}.
+The{[weak-form:ðə]}~[stress:old]{[stress:oʊld]} [stress:light]house{[stress:ˈlaɪt][weak-form:haʊsː]}~[gemination][stress:stood]{[stress:tʊd]}~a[stress:lone]{[weak-form:ə][stress:ˈloʊn]}~at{[weak-form:ət]} the{[weak-form:ðə]}~[stress:edge]{[stress:ɛdʒ]}~of{[weak-form:əv]} the{[weak-form:ðə]} [stress:cliff]{[stress:klɪf]}.
 :::
 
 ::: block

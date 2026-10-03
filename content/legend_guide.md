@@ -11,6 +11,11 @@ Esta guía explica cada elemento que aparece en la simbología de Práctica y en
 
 El color ayuda a localizar patrones, pero el significado debe poder entenderse por el símbolo y su descripción. Una marca no debe añadirse solo porque el contexto permita una pronunciación posible: debe corresponder a lo que efectivamente representa la transcripción.
 
+**Cobertura didáctica:** las marcas, incluida `combination`, destacan ejemplos seleccionados.
+La ausencia de marca no afirma que un límite carezca de continuidad o de consonantes
+conservadas. La auditoría mecánica revisa todos los límites sin añadir marcas ni imponer
+variantes. `focus` enumera objetivos pedagógicos, no un inventario exhaustivo de procesos.
+
 ## Vocales y acento
 
 | Clave | Muestra | Alcance | Qué significa |
@@ -80,8 +85,15 @@ Los contornos describen el movimiento tonal de la frase. Son patrones frecuentes
 
 | Elemento | Descripción |
 |---|---|
-| `IPA` | Cada palabra tiene una transcripción fonética asociada. El control de Práctica permite mostrarla u ocultarla. |
+| `IPA` | Cada palabra tiene asociado su fragmento de la realización conectada seleccionada, no necesariamente su forma aislada. El control de Práctica permite mostrarlo u ocultarlo. |
 | Puntuación | Se conserva en ambas líneas, ortográfica y fonética, para que la pausa y la estructura sean fáciles de comparar. |
+
+En geminación se escribe [Cː] una sola vez, al final del token izquierdo, y no se repite
+esa consonante al principio del derecho: *sleep* [sliːpː] + *plays* [leɪz]. La consonante
+es compartida, no elidida. En *about ten minutes*, los fragmentos [əˈbaʊtː], [ɛmː] y
+[ˈɪnɪts] representan dos articulaciones compartidas consecutivas. La asimilación de /n/
+a [m] se mantiene anotada junto con la geminación. Los glides de intrusión también se
+asignan al token izquierdo. Esta segmentación es una convención de presentación.
 
 ## Puntos de control para una auditoría
 

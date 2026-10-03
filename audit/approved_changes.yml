@@ -6,6 +6,7 @@ changes:
     text: ten minutes
     before: /tɛn ˈmɪnɪts/
     after: /tɛm ˈmɪnɪts/
+    supersededBy: daily-ten-minutes-gemination
     phenomenon: assimilation
     marks: [assimilation]
     category: selected-variant
@@ -50,6 +51,7 @@ changes:
     text: last summer
     before: /læst ˈsʌmər/
     after: /læs ˈsʌmər/
+    supersededBy: travel-last-summer-gemination
     phenomenon: elision
     marks: [elision]
     category: selected-variant
@@ -331,4 +333,82 @@ changes:
     marks: [unreleased-stop]
     category: selected-variant
     rationale: Se conserva la /t/ final del grupo /kt/ y la relación t+d; [t̚] indica solo ausencia de liberación audible.
+    status: approved
+
+  # Aprobación explícita del usuario: 2026-10-02. Se conserva el historial;
+  # supersededBy enlaza una selección anterior con su nueva realización.
+  - id: story-lighthouse-stood-gemination
+    reading: story
+    block: 1
+    text: lighthouse stood
+    before: /ˈlaɪthaʊs stʊd/
+    after: /ˈlaɪthaʊsː tʊd/
+    phenomenon: gemination
+    marks: [gemination]
+    category: selected-variant
+    rationale: Se selecciona una sola [sː] compartida; la e escrita final de lighthouse no determina el sonido. No se gemina /st/.
+    status: approved
+
+  - id: travel-last-summer-gemination
+    reading: travel
+    block: 1
+    text: last summer
+    before: /læs ˈsʌmər/
+    after: /læsː ˈʌmər/
+    phenomenon: gemination
+    marks: [elision, gemination]
+    category: selected-variant
+    rationale: La elisión ya seleccionada de /t/ crea /s#s/; se selecciona [sː] y se conserva la marca de elisión.
+    status: approved
+
+  - id: daily-makes-scrambled-gemination
+    reading: daily-life
+    block: 4
+    text: makes scrambled
+    before: /meɪks ˈskræmbəld/
+    after: /meɪksː ˈkræmbəld/
+    phenomenon: gemination
+    marks: [gemination]
+    category: selected-variant
+    rationale: /s#s/ se realiza como [sː], escrita una vez al final del token izquierdo.
+    status: approved
+
+  - id: daily-about-ten-gemination
+    reading: daily-life
+    block: 6
+    text: about ten
+    before: /əˈbaʊt tɛm/
+    after: /əˈbaʊtː ɛmː/
+    phenomenon: gemination
+    marks: [gemination]
+    category: selected-variant
+    rationale: Se selecciona [tː] compartida. El fragmento de ten también acaba en [mː] por la geminación aprobada en el límite siguiente; no es la forma aislada de ten.
+    status: approved
+
+  - id: daily-ten-minutes-gemination
+    reading: daily-life
+    block: 6
+    text: ten minutes
+    before: /tɛm ˈmɪnɪts/
+    after: /ɛmː ˈɪnɪts/
+    phenomenon: gemination
+    marks: [assimilation, gemination]
+    category: selected-variant
+    rationale: Tras /n/ → [m], se selecciona una sola [mː]. La /t/ inicial de ten está compartida con about en [tː]; las tres palabras juntas quedan /əˈbaʊtː ɛmː ˈɪnɪts/.
+    status: approved
+
+editorialChanges:
+  - date: '2026-10-02'
+    path: content/guide/04-ejemplos.md
+    text: Ejemplo 5
+    before: 'jə ˈeɪt ðə ˈhoʊl θɪŋ /jə eɪt ðə ˈhoʊl θɪŋ/'
+    after: 'jə ˈeɪt ðə ˈhoʊl θɪŋ'
+    rationale: Se elimina la segunda transcripción pegada y se conserva íntegra la primera.
+    status: approved
+  - date: '2026-10-02'
+    path: content/guide/04-ejemplos.md
+    text: Ejemplo 6
+    before: 'ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ… /ðə ˈstɔːri wəz ˈɪntrəstɪŋ/'
+    after: 'ðə ˈstɔ˞ri wəz ˈɪntrəstɪŋ…'
+    rationale: Se elimina el duplicado pegado y se conserva la primera transcripción rótica GA.
     status: approved

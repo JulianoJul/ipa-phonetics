@@ -9,6 +9,7 @@
   <style>{{ css|safe }}</style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-wrap">
     <header class="site-header">
       <div>
@@ -17,7 +18,9 @@
       </div>
       <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
     </header>
-    {% block page_content %}{% endblock %}
+    <main id="main-content" tabindex="-1">
+      {% block page_content %}{% endblock %}
+    </main>
   </div>
   <script>{{ js|safe }}</script>
 </body>

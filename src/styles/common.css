@@ -8,15 +8,17 @@ body {
   padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
 }
 button, input { font: inherit; }
-button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 200; padding: 8px 14px; background: var(--surface); color: var(--accent); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, .tw:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .page-wrap { max-width: 980px; margin: 0 auto; padding: 26px 20px 64px; }
 .site-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; border-bottom: 2.5px solid var(--accent); padding-bottom: 13px; margin-bottom: 24px; }
 .site-header h1 { margin: 0; color: var(--accent); font-size: 1.5rem; line-height: 1.25; }
 .site-header .subtitle { margin: 4px 0 0; color: var(--muted); font-size: .82rem; font-style: italic; }
-.theme-btn { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); padding: 5px 12px; cursor: pointer; font-size: .82rem; }
+.theme-btn { min-height: 44px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); padding: 5px 12px; cursor: pointer; font-size: .82rem; }
 .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 .tab-nav { display: flex; flex-wrap: wrap; gap: 3px; border-bottom: 2px solid var(--border); margin: 0 0 24px; }
-.tab-btn { color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 13px; cursor: pointer; font-size: .84rem; font-weight: 650; white-space: nowrap; }
+.tab-btn { min-height: 44px; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 13px; cursor: pointer; font-size: .84rem; font-weight: 650; white-space: nowrap; }
 .tab-btn:hover, .tab-btn[aria-selected="true"] { color: var(--accent); }
 .tab-btn[aria-selected="true"] { border-bottom-color: var(--accent); }
 .tab-panel[hidden] { display: none !important; }
@@ -35,4 +37,3 @@ code { font-family: "Source Code Pro", "DejaVu Sans Mono", monospace; font-size:
   .tab-nav { gap: 0; }
   .tab-btn { padding: 8px 9px; font-size: .78rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

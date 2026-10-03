@@ -72,8 +72,8 @@ vocales) en ciertos entornos:
 
 #### 3.1 El Schwa /ə/ — La vocal más frecuente del inglés
 
-El **schwa** es un sonido neutro, central, sin tensión. Aparece en cualquier vocal que se
-encuentra en sílaba **no acentuada**. Es el sonido más frecuente en inglés hablado.
+El **schwa** es un sonido neutro, central, sin tensión. Una vocal en sílaba **no acentuada**
+puede reducirse a schwa, pero no todas lo hacen. Es muy frecuente en inglés hablado.
 
 | Palabra    | Ortografía | Sílaba con schwa | IPA           |
 |------------|-----------|-----------------|---------------|
@@ -83,7 +83,7 @@ encuentra en sílaba **no acentuada**. Es el sonido más frecuente en inglés ha
 | *family*   | fam-i-ly  | -**i**-          | /ˈfæməlɪ/     |
 | *support*  | sup-port  | **sup**-         | /səˈpɔːrt/    |
 
-> En *family* /ˈfæməlɪ/, la vocal media puede reducirse completamente: /ˈfæmlɪ/ — tres sílabas.
+> En *family* /ˈfæməlɪ/ — tres sílabas — puede elidirse la vocal media: /ˈfæmlɪ/ — dos sílabas.
 > El habla rápida comprime las sílabas átonas más aún que el habla cuidadosa.
 
 #### 3.2 Tensas vs. Relajadas — Resumen completo
@@ -166,8 +166,9 @@ La influencia de un sonido vecino puede manifestarse como **coalescencia** o com
 
 #### 4.5 Geminación
 
-Cuando dos consonantes **idénticas** se encuentran en los límites de dos palabras, se fusionan
-en un sonido **único y alargado**, no se pronuncian dos veces separadas:
+Cuando dos consonantes **idénticas** se encuentran en los límites de dos palabras, pueden
+realizarse como una articulación **única y alargada**, en vez de dos articulaciones separadas.
+Es una realización posible, no una obligación en todos los contextos:
 
 La duración [ː] debe figurar en el IPA para marcar `gemination`; no se trata de elisión.
 
@@ -177,6 +178,16 @@ La duración [ː] debe figurar en el IPA para marcar `gemination`; no se trata d
 | *bad dog*     | /bæ**dː**ɑg/    | Una sola /d/ larga        |
 | *black cat*   | /blæ**kː**æt/   | Una sola /k/ larga        |
 
+En las lecturas se seleccionan [sː] en *lighthouse stood*, *Last summer* (tras elidir /t/)
+y *makes scrambled*, [tː] en *about ten*, y [mː] en *ten minutes* tras la asimilación
+/n/ → [m]. En *lighthouse stood* se prolonga /s/, no el grupo /st/.
+
+El IPA por palabra es un **fragmento de la realización conectada**, no necesariamente
+la pronunciación aislada. Escribimos [Cː] una sola vez al final del token izquierdo:
+*sleep* [sliːpː] + *plays* [leɪz] representa [sliːpːleɪz], sin elidir /p/.
+La misma convención asigna los glides [j]/[w] al token izquierdo. Los espacios entre
+tokens y las marcas de acento no indican una pausa.
+
 #### 4.6 Oclusiva sin liberación
 
 Una oclusiva [p̚], [t̚] o [k̚] conserva su cierre ante otra consonante, pero no tiene una
@@ -185,9 +196,15 @@ confundirse con la elisión de /t/ ni con una sustitución glotal [ʔ].
 
 #### 4.7 Combinación Consonántica
 
-Cuando dos consonantes **diferentes** se encuentran en límites de palabras y **no hay
-asimilación ni elisión**, ambas deben conservarse. La primera puede no tener liberación audible;
+La marca señala dos consonantes **diferentes** conservadas a ambos lados de un límite
+conectado en la realización seleccionada. La primera puede no tener liberación audible;
 esto no la convierte en una consonante omitida. Es diferente de la geminación.
+
+La relación se evalúa después de los procesos seleccionados: en *best barbecue*, tras
+elidir /t/, quedan /s#b/. En *longest stretch*, /st#str/ enfrenta /t#s/, no dos grupos
+/st/ geminados. Ambos son candidatos a `combination`, no a `gemination`.
+Las marcas destacan **ejemplos didácticos seleccionados**, no todos los límites C→C.
+La auditoría recorre todos los límites, pero no añade variantes ni marcas automáticamente.
 
 | Ejemplo        | Pronunciación            | Nota                          |
 |----------------|--------------------------|-------------------------------|

@@ -12,7 +12,7 @@
     <div class="lgd-card">
       <h3>{{ group.label }}</h3>
       {% for item in group["items"] %}
-      <div class="lgd-row"><span class="{{ item.cssClass }}">{{ item.legend.text }}</span><span class="desc">{{ item.label }} <span class="legend-explanation">{{ item.legend.explanation }}</span></span></div>
+      <div class="lgd-row"><span class="{{ item.cssClass }}">{{ item.legend.text }}</span><span class="desc"><strong>{{ item.label }}</strong> — <span class="legend-explanation">{{ item.legend.explanation }}</span></span></div>
       {% endfor %}
     </div>
     {% endfor %}
@@ -31,6 +31,6 @@
 
 {% for section in guide_sections %}
 <section class="tab-panel" id="guide-panel-{{ section.id }}" role="tabpanel" aria-labelledby="guide-tab-{{ section.id }}" data-tab-panel hidden>
-  <article class="guide-content">{{ section.html }}</article>
+  <article class="guide-content">{{ section.html|replace('<table>', '<div class="tw" role="region" tabindex="0" aria-label="Tabla de la guía; desplazamiento horizontal"><table>'|safe)|replace('</table>', '</table></div>'|safe) }}</article>
 </section>
 {% endfor %}

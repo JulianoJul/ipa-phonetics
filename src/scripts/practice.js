@@ -32,8 +32,10 @@
     let definitions;
     try { definitions = JSON.parse(controls.dataset.previewDefinitions); } catch (_) { return; }
     let active = null;
+    let closeTimer;
 
     function close() {
+      clearTimeout(closeTimer);
       if (active) active.removeAttribute("aria-describedby");
       active = null;
       preview.hidden = true;
@@ -41,6 +43,7 @@
 
     function position() {
       if (!active || preview.hidden) return;
+      if (!active.getClientRects().length) { close(); return; }
       const rect = active.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) { close(); return; }
       const width = preview.getBoundingClientRect().width;
@@ -51,11 +54,18 @@
 
     function show(word) {
       if (!word || !word.closest(".tab-panel:not([hidden]) .reading-section")) return;
+      clearTimeout(closeTimer);
       if (active) active.removeAttribute("aria-describedby");
       active = word;
       preview.replaceChildren();
       const heading = document.createElement("strong");
-      heading.textContent = `${word.dataset.previewWord} · [${word.dataset.previewIpa}]`;
+      const spelling = document.createElement("span");
+      spelling.lang = "en-US";
+      spelling.textContent = word.dataset.previewWord;
+      const transcription = document.createElement("span");
+      transcription.className = "preview-ipa";
+      transcription.textContent = `[${word.dataset.previewIpa}]`;
+      heading.append(spelling, " · ", transcription);
       preview.append(heading);
       const effects = word.dataset.previewEffects.split(" ").filter(Boolean);
       if (effects.length) {
@@ -88,7 +98,11 @@
     document.addEventListener("pointerout", (event) => {
       if (event.pointerType !== "mouse" || !active || !active.contains(event.target)) return;
       if (active.contains(event.relatedTarget) || preview.contains(event.relatedTarget)) return;
-      if (document.activeElement !== active) close();
+      if (document.activeElement !== active) closeTimer = setTimeout(close, 180);
+    });
+    preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+    preview.addEventListener("pointerleave", (event) => {
+      if (active && !active.contains(event.relatedTarget) && document.activeElement !== active) close();
     });
     document.addEventListener("focusin", (event) => {
       const word = event.target.closest(".read-block [data-preview-word]");
@@ -104,6 +118,7 @@
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") close();
+      if (event.target.closest('[role="tab"]')) close();
       if ((event.key === "Enter" || event.key === " ") && event.target.matches(".read-block [data-preview-word]")) {
         event.preventDefault();
         show(event.target);
@@ -113,6 +128,8 @@
       if (event.target.matches("[data-ipa-layout], [data-show-ipa]")) close();
     });
     window.addEventListener("scroll", position, { passive: true });
+    window.addEventListener("resize", position);
+    window.addEventListener("hashchange", close);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

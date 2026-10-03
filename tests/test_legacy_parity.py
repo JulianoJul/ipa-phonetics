@@ -57,6 +57,21 @@ def _approved_change(changes: list[dict], reading: str, block: int, mark: str | 
     ]
 
 
+def _latest_after(change: dict, changes: list[dict]) -> str:
+    """Follow explicit approved history rather than rewriting its original IPA."""
+    seen = set()
+    while "supersededBy" in change:
+        ident = change["supersededBy"]
+        assert ident not in seen, "Ciclo en el historial de variantes"
+        seen.add(ident)
+        replacement = next(item for item in changes if item.get("id") == ident)
+        assert replacement["status"] == "approved"
+        assert (replacement["reading"], replacement["block"]) == (change["reading"], change["block"])
+        assert replacement["before"] == change["after"]
+        change = replacement
+    return change["after"]
+
+
 def test_migrated_readings_match_legacy_except_manifest_approved_changes() -> None:
     html = _legacy_html()
     if html is None:
@@ -132,7 +147,7 @@ def test_migrated_readings_match_legacy_except_manifest_approved_changes() -> No
                         item
                         for item in _approved_change(changes, new_id, block_index)
                         if _plain(old_ipa) in _plain(item["before"])
-                        and _plain(new_ipa) in _plain(item["after"])
+                        and _plain(new_ipa) in _plain(_latest_after(item, changes))
                     ]
                     assert matches, f"IPA cambió sin aprobación en {new_id}, bloque {block_index}: {old_ipa} → {new_ipa}"
 

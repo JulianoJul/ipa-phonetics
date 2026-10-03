@@ -8,6 +8,7 @@
   --accent: #173c70;
   --radius: 6px;
   --radius-lg: 10px;
+  --ipa-font-size: 1rem;
   --col-short: #146b36;
   --col-long: #0756a8;
   --col-team: #790078;
@@ -15,7 +16,7 @@
   --col-bossy: #995000;
   --col-hard: #820000;
   --col-soft: #a9005c;
-  --col-silent: #767676;
+  --col-silent: #6e6e6e;
   --col-suffix: #663900;
   --col-stress: #003090;
   --col-weak: #696969;

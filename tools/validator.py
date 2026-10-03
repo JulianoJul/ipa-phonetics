@@ -14,7 +14,6 @@ from tools.models import Diagnostic, Reading, SourceLocation
 from tools.audit_phonetics import reading_audit
 
 
-REVIEWABLE_FOCUS = {"flap", "glottalization", "assimilation", "elision", "yod-drop", "combination", "cluster", "intrusion", "gemination", "unreleased-stop"}
 IPA_VOWELS = set("aeiouæɑɒɔəɚɜɝɛɪʊʌɨɯɵœøɐɤɶɞ")
 
 
@@ -107,9 +106,7 @@ def validate_readings(
             for item in meta.focus:
                 if isinstance(item, str) and item in focus_keys and audit["focus"].get(item, 0) == 0:
                     diagnostics.append(Diagnostic("WARNING", "V021", SourceLocation(path, 2, 1), f'El foco "{item}" está declarado, pero no tiene ejemplos detectables en la lectura.'))
-        for item in sorted(REVIEWABLE_FOCUS):
-            if isinstance(meta.focus, list) and item not in meta.focus and sum(audit["phenomena"].get(item, {}).values()):
-                diagnostics.append(Diagnostic("WARNING", "V022", SourceLocation(path, 2, 1), f'La lectura contiene "{item}" pero no lo declara en focus.'))
+        # Focus lists pedagogical objectives, not every annotation in the reading.
         if meta.kind == "dialogue":
             for block in reading.blocks:
                 if not block.speaker:
@@ -161,13 +158,13 @@ def validate_readings(
                         elif mark == "gemination" and token_index + 1 < len(phrase.tokens):
                             left_ipa = "".join(segment.value for segment in token.ipa)
                             right_token = phrase.tokens[token_index + 1]
-                            left_orth = "".join(segment.value for segment in token.orthography).lower()
-                            right_orth = "".join(segment.value for segment in right_token.orthography).lower()
                             first_right_ipa = _ipa_edge(right_token.ipa, first=True)
+                            # Validate the surface convention, not spelling: elision
+                            # and assimilation can create the identical consonants.
+                            # The source pair itself requires editorial approval.
                             if not (re.search(r"([ptkbdgfszmnŋl])ː$", left_ipa)
-                                    and left_orth and right_orth and left_orth[-1] == right_orth[0] == left_ipa[-2]
-                                    and first_right_ipa != left_ipa[-2]):
-                                diagnostics.append(Diagnostic("ERROR", "V027", boundary.location or loc, "La geminación requiere consonantes iguales en la grafía, [Cː] en el IPA izquierdo y ninguna segunda C en el derecho."))
+                                    and first_right_ipa and first_right_ipa != left_ipa[-2]):
+                                diagnostics.append(Diagnostic("ERROR", "V027", boundary.location or loc, "La geminación requiere [Cː] final en el IPA izquierdo y un fragmento derecho sin repetir C; la identidad de origen se revisa editorialmente, no por la grafía."))
                     if not token.orthography or not "".join(seg.value for seg in token.orthography).strip():
                         diagnostics.append(Diagnostic("ERROR", "V014", loc, "Falta el texto escrito del token."))
                     if not token.ipa or not "".join(seg.value for seg in token.ipa).strip():

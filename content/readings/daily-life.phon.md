@@ -20,7 +20,8 @@ focus:
 - elision
 - assimilation
 - intrusion
-instructions: Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. En ten minutes, /n/ se asimila opcionalmente a [m]. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA. En She always y window and se seleccionan glides [j] y [w] entre vocales.
+- gemination
+instructions: Las palabras funcionales se reducen a formas débiles. La /h/ de her no se realiza en tres puntos. Se seleccionan [sː] en makes scrambled y [tː] en about ten; en ten minutes, la asimilación /n/ → [m] se combina con geminación [mː]. No son realizaciones obligatorias. Los flaps aparecen en water y eating; news ejemplifica la omisión de /j/ en GA. En She always y window and se seleccionan glides [j] y [w] entre vocales.
 ---
 ::: block
 @phrase tone=fall
@@ -43,7 +44,7 @@ She{[weak-form:ʃi]j}~[intrusion][stress:al]ways{[stress:ˈɔːl][weak-form:weɪ
 @phrase tone=fall
 [stress:Break]fast{[stress:ˈbrɛk][weak-form:fəst]}~is{[weak-form:ɪz]}~[elision:h]er{[weak-form:ər]} [stress:fa]vorite{[stress:ˈfeɪv][weak-form:ərɪt]} [stress:meal]{[tense:miːl]}~of{[weak-form:əv]} the{[weak-form:ðə]} [stress:day]{[stress:deɪ]}.
 @phrase tone=fall pauseBefore=short
-She{[weak-form:ʃi]} [stress:makes]{[stress:meɪks]} [stress:scram]bled{[stress:ˈskræm][weak-form:bəld]}~[stress:eggs]{[stress:ɛgz]}, [stress:toast]{[stress:toʊst]}, and{[weak-form:ən]}~a{[weak-form:ə]} [stress:cup]{[stress:kʌp]}~of{[weak-form:əv]} [stress:cof]fee{[stress:ˈkɔː][weak-form:fi]}.
+She{[weak-form:ʃi]} [stress:makes]{[stress:meɪksː]}~[gemination][stress:scram]bled{[stress:ˈkræm][weak-form:bəld]}~[stress:eggs]{[stress:ɛgz]}, [stress:toast]{[stress:toʊst]}, and{[weak-form:ən]}~a{[weak-form:ə]} [stress:cup]{[stress:kʌp]}~of{[weak-form:əv]} [stress:cof]fee{[stress:ˈkɔː][weak-form:fi]}.
 :::
 
 ::: block
@@ -55,5 +56,5 @@ She{[weak-form:ʃi]} [stress:sits]{[stress:sɪts]} by{[weak-form:baɪ]} the{[wea
 @phrase tone=fall
 [stress:Af]ter{[stress:ˈæf][weak-form:tər]}~[stress:eat]ing{[stress:ˈiː][flap:ɾ][weak-form:ɪŋ]}, she{[weak-form:ʃi]} [stress:walks]{[stress:wɔːks]} to{[weak-form:tə]} the{[weak-form:ðə]} [stress:sub]way{[stress:ˈsʌb][weak-form:ˌweɪ]}.
 @phrase tone=fall pauseBefore=short
-The{[weak-form:ðə]} [stress:walk]{[stress:wɔːk]} [stress:takes]{[stress:teɪks]}~a[stress:bout]{[weak-form:ə][stress:ˈbaʊt]} [stress:ten]{[stress:tɛm]}~[assimilation][stress:min]utes{[stress:ˈmɪn][weak-form:ɪts]}.
+The{[weak-form:ðə]} [stress:walk]{[stress:wɔːk]} [stress:takes]{[stress:teɪks]}~a[stress:bout]{[weak-form:ə][stress:ˈbaʊtː]}~[gemination][stress:ten]{[stress:ɛmː]}~[assimilation+gemination][stress:min]utes{[stress:ˈɪn][weak-form:ɪts]}.
 :::
